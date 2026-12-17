@@ -1,0 +1,647 @@
+/* ==========================================
+   FRIENDZONÉ REBORN
+   choix.css
+========================================== */
+
+
+/* ==========================================
+   BOUTON "FAIRE UN CHOIX"
+========================================== */
+
+.bouton-ouvrir-choix {
+
+    display: block;
+
+    width: fit-content;
+    min-width: 220px;
+    max-width: 90%;
+
+    margin: 24px auto 12px;
+    padding: 15px 30px;
+
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 16px;
+
+    background: rgba(255, 255, 255, 0.08);
+
+    color: white;
+
+    font-family: inherit;
+    font-size: 17px;
+    font-weight: 600;
+
+    text-align: center;
+
+    cursor: pointer;
+
+    backdrop-filter: blur(8px);
+
+    box-shadow:
+        0 8px 24px rgba(0, 0, 0, 0.25);
+
+    transition:
+        transform 0.20s,
+        background 0.20s,
+        border-color 0.20s,
+        box-shadow 0.20s;
+
+    animation:
+        apparitionBoutonChoix 0.35s ease forwards;
+
+}
+
+
+/* Icône */
+
+.bouton-ouvrir-choix::before {
+
+    content: "➜";
+
+    margin-right: 10px;
+
+    color: #66b5ff;
+
+    font-weight: bold;
+
+}
+
+
+/* Survol */
+
+.bouton-ouvrir-choix:hover {
+
+    transform: translateY(-2px);
+
+    background: rgba(77, 163, 255, 0.16);
+
+    border-color: #4da3ff;
+
+    box-shadow:
+        0 8px 28px rgba(77, 163, 255, 0.25);
+
+}
+
+
+/* Clic */
+
+.bouton-ouvrir-choix:active {
+
+    transform: scale(0.98);
+
+}
+
+
+/* Navigation clavier */
+
+.bouton-ouvrir-choix:focus-visible {
+
+    outline: 2px solid #66b5ff;
+
+    outline-offset: 4px;
+
+}
+
+
+/* Désactivé */
+
+.bouton-ouvrir-choix:disabled {
+
+    opacity: 0.45;
+
+    cursor: not-allowed;
+
+    transform: none;
+
+    box-shadow: none;
+
+}
+
+
+/* Apparition du bouton */
+
+@keyframes apparitionBoutonChoix {
+
+    from {
+
+        opacity: 0;
+
+        transform: translateY(15px);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: translateY(0);
+
+    }
+
+}
+
+
+/* ==========================================
+   POPUP DES CHOIX
+========================================== */
+
+.popup-choix {
+
+    position: fixed;
+
+    inset: 0;
+
+    display: none;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding: 20px;
+
+    background: rgba(0, 0, 0, 0.7);
+
+    backdrop-filter: blur(5px);
+
+    z-index: 5000;
+
+}
+
+
+/* Popup ouverte */
+
+.popup-choix.ouverte {
+
+    display: flex;
+
+}
+
+
+/* Contenu de la popup */
+
+.popup-choix-contenu {
+
+    width: min(600px, 95%);
+
+    max-height: 80vh;
+
+    overflow-y: auto;
+
+    padding: 28px;
+
+    background: rgba(24, 27, 34, 0.96);
+
+    border: 1px solid rgba(255, 255, 255, 0.15);
+
+    border-radius: 22px;
+
+    box-shadow:
+        0 25px 60px rgba(0, 0, 0, 0.55);
+
+    animation:
+        apparitionPopupChoix 0.25s ease;
+
+}
+
+
+/* Titre */
+
+.popup-choix-contenu h2 {
+
+    margin-top: 0;
+    margin-bottom: 22px;
+
+    text-align: center;
+
+    font-size: 22px;
+
+    color: white;
+
+}
+
+
+/* ==========================================
+   ZONE DES CHOIX
+========================================== */
+
+#choix {
+
+    width: 100%;
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 12px;
+
+    padding: 0;
+
+    box-sizing: border-box;
+
+}
+
+
+/* ==========================================
+   BOUTONS DE CHOIX
+========================================== */
+
+#choix button {
+
+    width: 100%;
+
+    padding: 18px 22px;
+
+    border: 1px solid rgba(255, 255, 255, 0.15);
+
+    border-radius: 18px;
+
+    background: rgba(255, 255, 255, 0.08);
+
+    color: white;
+
+    cursor: pointer;
+
+    text-align: left;
+
+    font-family: inherit;
+
+    font-size: 17px;
+
+    backdrop-filter: blur(8px);
+
+    opacity: 0;
+
+    transition:
+        transform 0.20s,
+        background 0.20s,
+        border-color 0.20s,
+        box-shadow 0.20s;
+
+    animation:
+        apparitionChoix 0.35s forwards;
+
+}
+
+
+/* Icône */
+
+#choix button::before {
+
+    content: "➜";
+
+    margin-right: 12px;
+
+    color: #66b5ff;
+
+    font-weight: bold;
+
+}
+
+
+/* ==========================================
+   SURVOL
+========================================== */
+
+#choix button:hover:not(:disabled) {
+
+    transform: translateX(8px);
+
+    background: rgba(47, 128, 237, 0.25);
+
+    border-color: #4da3ff;
+
+    box-shadow:
+        0 0 15px rgba(77, 163, 255, 0.35);
+
+}
+
+
+/* ==========================================
+   CLIC
+========================================== */
+
+#choix button:active:not(:disabled) {
+
+    transform: scale(0.98);
+
+}
+
+
+/* ==========================================
+   NAVIGATION CLAVIER
+========================================== */
+
+#choix button:focus-visible {
+
+    outline: 2px solid #66b5ff;
+
+    outline-offset: 3px;
+
+}
+
+
+/* ==========================================
+   DÉSACTIVÉ
+========================================== */
+
+#choix button:disabled {
+
+    opacity: 0.45;
+
+    cursor: not-allowed;
+
+}
+
+
+/* ==========================================
+   CHOIX IMPORTANT
+========================================== */
+
+#choix button.important {
+
+    border: 2px solid #ffcc33;
+
+    background: rgba(255, 204, 51, 0.12);
+
+}
+
+
+/* ==========================================
+   CHOIX ROMANTIQUE
+========================================== */
+
+#choix button.romance {
+
+    border: 2px solid #ff6ba5;
+
+    background: rgba(255, 107, 165, 0.12);
+
+}
+
+
+/* ==========================================
+   CHOIX DANGEREUX
+========================================== */
+
+#choix button.danger {
+
+    border: 2px solid #ff5555;
+
+    background: rgba(255, 85, 85, 0.12);
+
+}
+
+
+/* ==========================================
+   CHOIX VERROUILLÉ
+========================================== */
+
+#choix button.locked {
+
+    opacity: 0.35;
+
+    pointer-events: none;
+
+}
+
+
+/* ==========================================
+   CHOIX SÉLECTIONNÉ
+========================================== */
+
+#choix button.selection {
+
+    border-color: #66b5ff;
+
+    background: rgba(77, 163, 255, 0.22);
+
+}
+
+
+/* ==========================================
+   APPARITION PROGRESSIVE DES CHOIX
+========================================== */
+
+#choix button:nth-child(1) {
+
+    animation-delay: 0.10s;
+
+}
+
+#choix button:nth-child(2) {
+
+    animation-delay: 0.18s;
+
+}
+
+#choix button:nth-child(3) {
+
+    animation-delay: 0.26s;
+
+}
+
+#choix button:nth-child(4) {
+
+    animation-delay: 0.34s;
+
+}
+
+#choix button:nth-child(5) {
+
+    animation-delay: 0.42s;
+
+}
+
+
+/* Les choix supplémentaires continuent
+   avec le délai défini par choix.js */
+
+
+/* ==========================================
+   ANIMATION DES CHOIX
+========================================== */
+
+@keyframes apparitionChoix {
+
+    from {
+
+        opacity: 0;
+
+        transform: translateY(20px);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: translateY(0);
+
+    }
+
+}
+
+
+/* ==========================================
+   ANIMATION DE LA POPUP
+========================================== */
+
+@keyframes apparitionPopupChoix {
+
+    from {
+
+        opacity: 0;
+
+        transform:
+            translateY(18px)
+            scale(0.97);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform:
+            translateY(0)
+            scale(1);
+
+    }
+
+}
+
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media (max-width: 900px) {
+
+    .popup-choix-contenu {
+
+        width: min(560px, 95%);
+
+        padding: 22px;
+
+    }
+
+
+    #choix button {
+
+        font-size: 16px;
+
+        padding: 16px 18px;
+
+    }
+
+
+    .bouton-ouvrir-choix {
+
+        min-width: 200px;
+
+        padding: 14px 24px;
+
+        font-size: 16px;
+
+    }
+
+}
+
+
+/* ==========================================
+   TRÈS PETITS ÉCRANS
+========================================== */
+
+@media (max-width: 600px) {
+
+    .popup-choix {
+
+        padding: 12px;
+
+    }
+
+
+    .popup-choix-contenu {
+
+        width: 100%;
+
+        max-height: 85vh;
+
+        padding: 18px;
+
+        border-radius: 18px;
+
+    }
+
+
+    .popup-choix-contenu h2 {
+
+        font-size: 20px;
+
+        margin-bottom: 18px;
+
+    }
+
+
+    #choix {
+
+        gap: 10px;
+
+    }
+
+
+    #choix button {
+
+        font-size: 15px;
+
+        padding: 14px 16px;
+
+        border-radius: 14px;
+
+    }
+
+
+    .bouton-ouvrir-choix {
+
+        width: calc(100% - 24px);
+
+        min-width: 0;
+        max-width: none;
+
+        margin:
+            18px 12px
+            10px;
+
+        padding:
+            14px 18px;
+
+        font-size: 15px;
+
+    }
+
+}
+
+
+/* ==========================================
+   RÉDUCTION DES ANIMATIONS
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .bouton-ouvrir-choix,
+    #choix button,
+    .popup-choix-contenu {
+
+        animation: none;
+
+        transition: none;
+
+    }
+
+
+    #choix button {
+
+        opacity: 1;
+
+    }
+
+}
