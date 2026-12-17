@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="description"
+        content="Friendzoné Reborn, une histoire interactive dont vous êtes le héros."
+    >
+
+    <title>
+        Friendzoné Reborn
+    </title>
+
+
+    <!--=================================================
+     FEUILLE DE STYLE DU MENU
+    ==================================================-->
+
+    <link
+        rel="stylesheet"
+        href="css/menu.css"
+    >
+
+</head>
+
+
+<body>
+
+    <!--=================================================
+     FOND DU MENU
+    ==================================================-->
+
+    <div
+        id="background"
+        aria-hidden="true"
+    ></div>
+
+
+    <!--=================================================
+     VOILE SOMBRE
+    ==================================================-->
+
+    <div
+        id="overlay"
+        aria-hidden="true"
+    ></div>
+
+
+    <!--=================================================
+     MENU PRINCIPAL
+    ==================================================-->
+
+    <main id="menu">
+
+        <!--=============================================
+         LOGO
+        ==============================================-->
+
+        <div id="logo">
+
+            <h1>
+                FRIENDZONÉ
+            </h1>
+
+            <h2>
+                REBORN
+            </h2>
+
+            <p>
+                Une histoire dont vous êtes le héros
+            </p>
+
+        </div>
+
+
+        <!--=============================================
+         NAVIGATION
+        ==============================================-->
+
+        <nav>
+
+            <button
+                id="nouvellePartie"
+                type="button"
+            >
+                Nouvelle partie ▶
+            </button>
+
+
+            <button
+                id="continuer"
+                type="button"
+            >
+                Continuer ▶
+            </button>
+
+
+            <button
+                id="charger"
+                type="button"
+            >
+                Charger une sauvegarde ▶
+            </button>
+
+
+            <button
+                id="galerie"
+                type="button"
+            >
+                Galerie ▶
+            </button>
+
+
+            <button
+                id="succes"
+                type="button"
+            >
+                Succès ▶
+            </button>
+
+
+            <button
+                id="parametres"
+                type="button"
+            >
+                Paramètres ▶
+            </button>
+
+
+            <button
+                id="credits"
+                type="button"
+            >
+                Crédits ▶
+            </button>
+
+        </nav>
+
+
+        <!--=============================================
+         VERSION
+        ==============================================-->
+
+        <footer>
+
+            <p>
+                Version 0.1
+            </p>
+
+        </footer>
+
+    </main>
+
+
+    <!--=================================================
+     FENÊTRE MULTI-SAUVEGARDE
+    ==================================================-->
+
+    <div
+        id="fenetreSauvegardes"
+        class="popup"
+        aria-hidden="true"
+    >
+
+        <div
+            class="contenuPopup contenuSauvegardes"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="titreFenetreSauvegardes"
+        >
+
+            <h2 id="titreFenetreSauvegardes">
+                Sauvegardes
+            </h2>
+
+
+            <p id="descriptionFenetreSauvegardes">
+                Choisis un emplacement.
+            </p>
+
+
+            <div id="listeSauvegardes">
+
+                <!--
+                    Les emplacements sont générés
+                    automatiquement par menu.js.
+                -->
+
+            </div>
+
+
+            <button
+                id="fermerSauvegardes"
+                type="button"
+            >
+                Fermer
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!--=================================================
+     FENÊTRE DES PARAMÈTRES
+    ==================================================-->
+
+    <div
+        id="fenetreParametres"
+        class="popup"
+        aria-hidden="true"
+    >
+
+        <div
+            class="contenuPopup contenuParametres"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="titreParametres"
+        >
+
+            <h2 id="titreParametres">
+                Paramètres
+            </h2>
+
+
+            <!--=========================================
+             AUDIO
+            ==========================================-->
+
+            <div class="groupe-parametres">
+
+                <h3>
+                    Audio
+                </h3>
+
+
+                <!--=====================================
+                 MUSIQUE
+                ======================================-->
+
+                <div class="parametre-ligne">
+
+                    <div class="parametre-entete">
+
+                        <label for="volumeMusique">
+                            Musique
+                        </label>
+
+
+                        <span
+                            id="valeurVolumeMusique"
+                            class="parametre-valeur"
+                        >
+                            60 %
+                        </span>
+
+                    </div>
+
+
+                    <input
+                        id="volumeMusique"
+                        class="parametre-slider"
+                        type="range"
+                        min="0"
+                        max="100"
+                        step="1"
+                        value="60"
+                        aria-label="Volume de la musique"
+                    >
+
+                </div>
+
+
+                <!--=====================================
+                 AMBIANCE
+                ======================================-->
+
+                <div class="parametre-ligne">
+
+                    <div class="parametre-entete">
+
+                        <label for="volumeAmbiance">
+                            Ambiance
+                        </label>
+
+
+                        <span
+                            id="valeurVolumeAmbiance"
+                            class="parametre-valeur"
+                        >
+                            20 %
+                        </span>
+
+                    </div>
+
+
+                    <input
+                        id="volumeAmbiance"
+                        class="parametre-slider"
+                        type="range"
+                        min="0"
+                        max="100"
+                        step="1"
+                        value="15"
+                        aria-label="Volume de l'ambiance"
+                    >
+
+                </div>
+
+
+                <!--=====================================
+                 EFFETS
+                ======================================-->
+
+                <div class="parametre-ligne">
+
+                    <div class="parametre-entete">
+
+                        <label for="volumeEffets">
+                            Effets sonores
+                        </label>
+
+
+                        <span
+                            id="valeurVolumeEffets"
+                            class="parametre-valeur"
+                        >
+                            15 %
+                        </span>
+
+                    </div>
+
+
+                    <input
+                        id="volumeEffets"
+                        class="parametre-slider"
+                        type="range"
+                        min="0"
+                        max="100"
+                        step="1"
+                        value="15"
+                        aria-label="Volume des effets sonores"
+                    >
+
+                </div>
+
+            </div>
+
+
+            <!--=========================================
+             AFFICHAGE
+            ==========================================-->
+
+            <div class="groupe-parametres">
+
+                <h3>
+                    Affichage
+                </h3>
+
+
+                <div class="parametre-ligne">
+
+                    <div class="parametre-entete">
+
+                        <label for="assombrissementFond">
+                            Assombrissement du fond
+                        </label>
+
+
+                        <span
+                            id="valeurAssombrissementFond"
+                            class="parametre-valeur"
+                        >
+                            35 %
+                        </span>
+
+                    </div>
+
+
+                    <input
+                        id="assombrissementFond"
+                        class="parametre-slider"
+                        type="range"
+                        min="0"
+                        max="100"
+                        step="1"
+                        value="35"
+                        aria-label="Assombrissement du fond"
+                    >
+
+                </div>
+
+            </div>
+
+
+            <p class="parametre-information">
+                Les paramètres sont sauvegardés automatiquement.
+            </p>
+
+
+            <div class="parametres-actions">
+
+                <button
+                    id="reinitialiserParametres"
+                    type="button"
+                >
+                    Réinitialiser
+                </button>
+
+
+                <button
+                    type="button"
+                    onclick="fermerPopup()"
+                >
+                    Fermer
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!--=================================================
+     FENÊTRE GALERIE MULTIMÉDIA
+    ==================================================-->
+
+    <div
+        id="fenetreGalerie"
+        class="popup"
+        aria-hidden="true"
+    >
+
+        <div
+            class="contenuPopup contenuGalerie"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="titreGalerie"
+        >
+
+            <!--=========================================
+             TITRE
+            ==========================================-->
+
+            <h2 id="titreGalerie">
+                Galerie
+            </h2>
+
+
+            <!--=========================================
+             PROGRESSION
+            ==========================================-->
+
+            <div
+                id="progressionGalerie"
+                class="galerie-progression"
+            >
+                0 / 0 médias — 0 %
+            </div>
+
+
+            <!--=========================================
+             FILTRES
+            ==========================================-->
+
+            <div
+                id="filtresGalerie"
+                class="galerie-filtres"
+                aria-label="Filtres de la galerie"
+            >
+
+                <!--
+                    Générés automatiquement
+                    par galerie.js.
+                -->
+
+            </div>
+
+
+            <!--=========================================
+             LISTE DES MÉDIAS
+            ==========================================-->
+
+            <div id="listeGalerie">
+
+                <!--
+                    Les médias sont générés
+                    automatiquement par galerieManager.
+                -->
+
+            </div>
+
+
+            <!--=========================================
+             INFORMATION RÉINITIALISATION
+            ==========================================-->
+
+            <p class="galerie-information-reinitialisation">
+
+                Réinitialiser la galerie supprimera uniquement
+                les médias débloqués.
+
+                Les sauvegardes, les succès et les paramètres
+                seront conservés.
+
+            </p>
+
+
+            <!--=========================================
+             ACTIONS GALERIE
+            ==========================================-->
+
+            <div class="galerie-actions">
+
+                <button
+                    id="reinitialiserGalerie"
+                    type="button"
+                >
+                    Réinitialiser la galerie
+                </button>
+
+
+                <button
+                    type="button"
+                    onclick="fermerPopup()"
+                >
+                    Fermer
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!--=================================================
+     VISIONNEUSE DE LA GALERIE
+    ==================================================-->
+
+    <div
+        id="visionneuseGalerie"
+        class="popup visionneuse-galerie"
+        aria-hidden="true"
+    >
+
+        <div
+            class="contenuPopup visionneuse-galerie-contenu"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="visionneuseGalerieTitre"
+        >
+
+            <!--=========================================
+             TITRE
+            ==========================================-->
+
+            <h2 id="visionneuseGalerieTitre">
+                Média
+            </h2>
+
+
+            <!--=========================================
+             CONTENU
+            ==========================================-->
+
+            <div id="visionneuseGalerieContenu">
+
+                <!--
+                    galerie.js ajoute ici :
+                    - <img>
+                    - <audio>
+                    - <video>
+                -->
+
+            </div>
+
+
+            <!--=========================================
+             DESCRIPTION
+            ==========================================-->
+
+            <p
+                id="visionneuseGalerieDescription"
+                class="visionneuse-galerie-description"
+            ></p>
+
+
+            <!--=========================================
+             FERMETURE
+            ==========================================-->
+
+            <button
+                id="fermerVisionneuseGalerie"
+                type="button"
+            >
+                Fermer
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!--=================================================
+     FENÊTRE SUCCÈS
+    ==================================================-->
+
+    <div
+        id="fenetreSucces"
+        class="popup"
+        aria-hidden="true"
+    >
+
+        <div
+            class="contenuPopup contenuSucces"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="titreSucces"
+        >
+
+            <!--=========================================
+             TITRE
+            ==========================================-->
+
+            <h2 id="titreSucces">
+                Succès
+            </h2>
+
+
+            <!--=========================================
+             LISTE DES SUCCÈS
+            ==========================================-->
+
+            <div id="listeSucces">
+
+                <!--
+                    Les succès sont générés
+                    automatiquement par succesManager.
+                -->
+
+            </div>
+
+
+            <!--=========================================
+             INFORMATION RÉINITIALISATION
+            ==========================================-->
+
+            <p class="succes-information-reinitialisation">
+
+                Réinitialiser les succès supprimera uniquement
+                leur progression.
+
+                Les sauvegardes, la galerie et les paramètres
+                seront conservés.
+
+            </p>
+
+
+            <!--=========================================
+             ACTIONS SUCCÈS
+            ==========================================-->
+
+            <div class="succes-actions">
+
+                <button
+                    id="reinitialiserSucces"
+                    type="button"
+                >
+                    Réinitialiser les succès
+                </button>
+
+
+                <button
+                    type="button"
+                    onclick="fermerPopup()"
+                >
+                    Fermer
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!--=================================================
+     FENÊTRE CRÉDITS
+    ==================================================-->
+
+    <div
+        id="fenetreCredits"
+        class="popup"
+        aria-hidden="true"
+    >
+
+        <div
+            class="contenuPopup"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="titreCredits"
+        >
+
+            <h2 id="titreCredits">
+                Crédits
+            </h2>
+
+
+            <p>
+                Développement
+            </p>
+
+
+            <p>
+                Blockforge173
+            </p>
+
+
+            <br>
+
+
+            <p>
+                Friendzoné Reborn
+            </p>
+
+
+            <p>
+                Version Alpha 0.5
+            </p>
+
+
+            <button
+                type="button"
+                onclick="fermerPopup()"
+            >
+                Fermer
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!--=================================================
+     TRANSITION
+    ==================================================-->
+
+    <div
+        id="transition"
+        aria-hidden="true"
+    ></div>
+
+
+    <!--=================================================
+     SCRIPTS
+
+     ORDRE IMPORTANT :
+
+     audioManager
+         ↓
+     sauvegardeManager
+         ↓
+     succesManager
+         ↓
+     parametresManager
+         ↓
+     galerieManager
+         ↓
+     menu
+    ==================================================-->
+
+    <script src="js/audioManager.js"></script>
+
+    <script src="js/sauvegarde.js"></script>
+
+    <script src="js/succes.js"></script>
+
+    <script src="js/parametres.js"></script>
+
+    <script src="js/galerie.js"></script>
+
+    <script src="js/menu.js"></script>
+    
+    <script src="verificationAcces.js"></script>
+
+</body>
+
+</html>
