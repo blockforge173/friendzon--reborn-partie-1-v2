@@ -1,0 +1,1653 @@
+{
+    "titre":"Chapitre 4 - La conversation de 22 heures",
+    "musique":"chapitre4",
+    "volumeMusique":0.50,
+    "debut":"attente22h",
+    "scenes":{
+        "attente22h":{
+            "fond":"discussion_eva_message",
+            "ambiance":"appartement_joueur",
+            "volumeAmbiance":0.85,
+            "transitionAmbiance": 1500,
+            "dialogues":[
+                {
+                    "personnage":"narrateur",
+                    "texte":"Il est 22 h. In stallé chez toi, tu reprends ton téléphine."
+                },
+                {
+                    "personnage":"narrateur",
+                    "texte":"Eva t'avait proposé de lui écrire à cette heure-ci pour reprendre votre conversation."
+                },
+                {
+                    "personnage":"narrateur",
+                    "texte":"Tu ouvres votre échange privé et hésites un instant avant d'écrire.",
+                    "galirie":"chaMomentRelationnel"
+                }
+            ],
+            "choix":[
+                {
+                    "texte":"Lui demander si elle est rentrée",
+                    "message":{
+                        "personnage":"joueur",
+                        "texte":"Tu es bien rentrée ?"
+                    },
+                    "next":"evaRepondRetour"
+                },
+                {
+                    "texte":"Lui écrire siplement bonsoir",
+                    "message":{
+                        "personnage":"joueur",
+                        "texte":"Bonsoir :)"
+                    },
+                    "next":"evaRepondBonsoir"
+                },
+                {
+                    "texte":"Lui dire que tu as retenu l'heure",
+                    "message":{
+                        "personnage":"joueur",
+                        "texte":"22 h, j'ai retenu. Tu es disponible ?"
+                    },
+                    "next":"evaRepondPonctualite"
+                }
+            ],
+            "effet":{
+                "evaFroideApresChapitre4":false
+            }
+        },
+        "evaRepondRetour":{
+            "dialogues":[
+                {
+                    "personnage":"eva",
+                    "texte":"Oui, je viens de rentrer.",
+                    "son":"eva",
+                    "volumeSon":"0.30"
+                },
+                {
+                    "personnage":"eva",
+                    "variantes":{
+                        "negative":"J'ai vu ton message. Laisse-moi juste le temps de poser mes affaires.",
+                        "neutre":"Tu tombes bien, je viens de poser mes affaires.",
+                        "amicale":"Tu tombes pile au bon moment, :) Je pose mes affaires et je suis à toi.",
+                        "proche":"à peine le temps de poser mes affaires et ton message arrive. Bien calculé :)."
+                    }
+                }
+            ],
+            "choix":[
+                {
+                    "texte":"Lui demander comment s'est passée sa soirée",
+                    "message":{
+                        "personnage":"joueur",
+                        "texte":"Alors, comment s'est passée ta soirée ?"
+                    },
+                    "next":"evaRaconteSoiree",
+                    "effet":{
+                        "confianceEva":1
+                    }
+                },
+                {
+                    "texte":"Lui dire que tu voulais vérifier qu'elle était bien rentrée",
+                    "message":{
+                        "personnage":"joueur",
+                        "texte":"Je voulais juste savoir si le retour s'était bien passé."
+                    },
+                    "effet":{
+                        "confianceEva":1
+                    },
+                    "next":"evaToucheeAttention"
+                }
+            ]
+        },
+        "evaReponBonsoir":{
+            "dialogues":[
+                {
+                    "personnage":"eva",
+                    "variantes":{
+                        "negative":"Bonsoir",
+                        "neutre":"Bonsoir :)",
+                        "amicale":"Bonsoir, {{nomJoueur}} :)",
+                        "proche":"Bonsoir :) Contente de retrouver ton message."
+                    },
+                    "son":"eva",
+                    "volumeSon":"0.30"
+                },
+                {
+                    "personnage":"eva",
+                    "texte":"Je viens de rentrer."
+                },
+                {
+                    "personnage":"eva",
+                    "variantesConfiance":{
+                        "negative":"Je peux discuter un moment.",
+                        "neutre":"Tu as trouvé un moment pour m'écrire.",
+                        "amicale":"Je me demandais si tu avait toujours envie de discuter.",
+                        "proche":"J'espérais qu'on aurait encore un peu de temps pour parler."
+                    }
+                }
+            ],
+            "choix":[
+                {
+                    "texte":"Dire que tu n'avais pas oublié",
+                    "message":{
+                        "personnage":"joueur",
+                        "texte":"Oui, j'avais envie de reprendre notre discussion."
+                    },
+                    "effet":{
+                        "relationEva":1
+                    },
+                    "next":"evaRaconteSoiree"
+                },
+                {
+                    "texte":"La taquiner",
+                    "message":{
+                        "personnage":"joueur",
+                        "texte":"J'allais quand même pas oublier l'heur :) Une vraie performance de ma part."
+                    },
+                    "effet":{
+                        "humour":1
+                    },
+                    "next":"evaReagitTaquinerie"
+                }
+            ]
+        },
+        "evaRepondPonctualite":{
+            "dialogues":[
+                {
+                    "personnage":"eva",
+                    "variantes":{
+                        "negative":"Oui, j'ai un moment.",
+                        "neutre":"Je vois que tu as retenu l'heure.",
+                        "amicale":"à la minute près même :)",
+                        "proche":"Tu as une alarme spéciale ou quoi ? :)"
+                    },
+                    "son":"eva",
+                    "volumeSon":0.30
+                },
+                {
+                    "personnage":"eva",
+                    "texte":"Je suis rentrée il y a quelques minutes."
+                },
+                {
+                    "personnage":"eva",
+                    "variantesConfiance":{
+                        "negative":"On peut discuter, oui. Tranquillement.",
+                        "faible":"J'ai encore un peu de temps avant de dormir.",
+                        "moyenne":"ça me va bien de finir la soirée en discutant.",
+                        "haute":"ça me fait plaisir que tu aie eu envie de reprendre la conversation."
+                    }
+                }
+            ],
+            "choix":[
+                {
+                    "texte":"Dire que tu attendais cette conversation.",
+                    "message":{
+                        "personnage":"joueur",
+                        "texte":"J'avais envie de te reparler, je l'avoue."
+                    },
+                    "effet":{
+                        "relationEva":1
+                    },
+                    "next":"evaReagitAttente"
+                },
+                {
+                    "texte":"Rester détendu",
+                    "message":{
+                        "personnage":"joueur",
+                        "texte":"Je venais simplement voir si tu étais disponible."
+                    },
+                    "effet":{
+                        "confianceEva":1
+                    },
+                    "next":"evaRaconteSoiree"
+                }
+            ]
+        },
+        "evaToucheeAttention":{
+            "dialogues":[
+                {
+                    "personage":"eva",
+                    "variantesConfiance":{
+                        "negative":"Oui, tout s'est bien passé.",
+                        "faible":"Oui, merci de demander.",
+                        "moyenne":"C'est gentil. Le retour s'est bien passé.",
+                        "haute":"Merci :) C'est une attention qui me fait plaisir."
+                    },
+                    "son":"eva",
+                    "volumeSon":0.30
+                },
+                {
+                    "personnage":"eva",
+                    "texte":"Bryan m'a raccompagnée sur une partie du chemin, puis on s'est séparés."
+                }
+            ],
+            "choix":[
+                {
+                    "texte":"Lui demander comment s'est passée la sortie.",
+                    "message":{
+                        "personnage":"joueur",
+                        "texte":"Et votre sortie, ça s'est bien passé ?"
+                    },
+                    "next":"evaRaconteSoiree",
+                    "effet":{
+                        "confianceEva":1
+                    }
+                },
+                {
+                    "texte":"Faire une remarque sur Bryan",
+                    "message":{
+                        "personnage":"joueur",
+                        "texte":"C'était sympa de sa part."
+                    },
+                    "next":"evaParleBryan"
+                }
+            ]
+        },
+        "evaReagitTaquinerie":{
+            "dialogues":[
+                {
+                    "personnage":"eva",
+                    "variantes":{
+                        "negative":"Pour une fois que regarder son téléphone sert à quelque chose.",
+                        "neutre":"Je note la performance.",
+                        "amicale":"Un message à l'heure. Quel exploit :)",
+                        "proche":"Je te ferai un diplôme demain. N'en prends pas l'habitude :)"
+                    },
+                    "son":"eva",
+                    "volumeSon":0.30
+                },
+                {
+                    "personnage":"eva",
+                    "texte":"Enfin, tu arrives bien. Je peux souffler un peu."
+                }
+            ],
+            "choix":[
+                {
+                    "texte":"Lui demander de raconter sa soirée",
+                    "message":{
+                        "personnage":"joueur",
+                        "texte":"Alors, cette soirée ?"
+                    },
+                    "next":"evaRaconteSoiree",
+                    "effet":{
+                        "confianceEva":1
+                    }
+                }
+            ]
+        },
+        "evaReagitAttente":{
+            "dialogues":[
+                {
+                    "personnage":"eva",
+                    "variantes":{
+                        "negative":"D'accord. Je préfère qu'on prenne les choses tranquillement.",
+                        "neutre":"Ah oui ? On a encore un peu de temps pour discuter.",
+                        "amicale":"ça me fait plaisir :)",
+                        "proche":"J'avais envie de reprendre notre conversation aussi."
+                    },
+                    "son":"eva",
+                    "volumeSon":0.30
+                },
+                {
+                    "personnage":"eva",
+                    "texte":"Tu as quand même fait autre chose que regarder l'heure ?"
+                }
+            ],
+            "choix":[
+                {
+                    "texte":"Parler de ta promenade avec émelyne",
+                    "message":{
+                        "personnage":"joueur",
+                        "texte":"Oui je suis sortie prendre l'air. J'ai croisé émelyne et on a marché un moment."
+                    },
+                    "condition":{
+                        "variable":"baladeEmelyne",
+                        "operateur":"===",
+                        "valeur":true
+                    },
+                    "effet":{
+                        "confianceEva":1
+                    },
+                    "next":"evaReagitEmelyne"
+                },
+                {
+                    "texte":"Dire que tu as simplement continuer ta soirée.",
+                    "message":{
+                        "personnage":"joueur",
+                        "texte":"Oui, j'ai continué ma soirée. Je ne suis pas resté devant le téléphone."
+                    },
+                    "next":"evaRaconteSoiree"
+                }
+            ]
+        },
+        "evaReagitEmelyne":{
+            "dialogues":[
+                {
+                    "personnage":"eva",
+                    "texte":"Emelyne ?",
+                    "son":"eva",
+                    "volumeSon":0.30
+                },
+                {
+                    "personnage":"eva",
+                    "variantes":{
+                        "negative":"Vous avez discuté un peu, alors ?",
+                        "neutre":"Vous vous connaissez depuis longtemps ?",
+                        "amicale":"Ah, vous ave eu l'occasion de faire connaissance ?",
+                        "proche":"Ta soirée était bien remplie :) vous avez pu discuter ?"
+                    }
+                },
+                {
+                    "personnage":"narrateur",
+                    "texte":"Tu réponds sans entrer dans le détail de ce qu'Emelyne a pu te confier."
+                }
+            ],
+            "choix":[
+                {
+                    "texte":"Dire que vous avez simplement discuté",
+                    "message":{
+                        "personnage":"joueur",
+                        "texte":"On se connaît encore peu. On a juste discuter et marcher ensemble."
+                    },
+                    "effet":{
+                        "confianceEva":1
+                    },
+                    "next":"evaQuestionEmelyne"
+                },
+                {
+                    "texte":"Dire que tu as apprécié le moment",
+                    "message":{
+                        "personnage":"joueur",
+                        "texte":"On apprend à se connaître. J'ai bien aimé se moment avec elle."
+                    },
+                    "effet":{
+                        "confianceEva":1
+                    },
+                    "next":"evaQuestionEmelyne"
+                }
+            ]
+        },
+        "evaQuestionEmelyne":{
+            "dialogues":[
+                 {
+                    "personnage":"eva",
+                    "texte":"Je vois.",
+                    "son":"eva",
+                    "volumeSon":0.30
+                 },
+                 {
+                    "personnage":"eva",
+                    "variantesConfiance":{
+                        "negative":"Tu as pas besoin de me raconter votre conversation.",
+                        "faible":"C'est agréable de rencontrer du monde en arrivant ici.",
+                        "moyenne":"C'est bien d'avoir pris le temps de discuter sans être entre deux cours.",
+                        "haute":"ça fait du bien, ces moment qui n'étaient pas prévus. Vous aurez peut-être l'occasion de recommencer."
+                    }
+                 }
+            ],
+            "choix":[
+                {
+                    "texte":"Dire que tu l'apprécies",
+                    "message":{
+                        "personnage":"joueur",
+                        "texte":"Oui, je l'apprécie. J'aimerais continuer à la connaître."
+                    },
+                    "next":"retourSujetBryan"
+                },
+                {
+                    "texte":"Revenir à la soirée d'Eva",
+                    "message":{
+                        "personnage":"joueur",
+                        "texte":"Et de ton côté, comment s'est passée la soirée avec Bryan ?"
+                    },
+                    "next":"evaRaconteSoiree",
+                    "effet":{
+                        "confianceEva":1
+                    }
+                }
+            ]
+        },
+        "retourSujetBryan":{
+            "dialogues":[
+                {
+                    "personnage":"eva",
+                    "texte":"Alors laisse-toi le temps de la connaître.",
+                    "son":"eva",
+                    "volumeSon":0.30
+                },
+                {
+                    "personnage":"eva",
+                    "texte":"De mon côté, la soirée avec Bryan s'est bien passée."
+                }
+            ],
+            "choix":[
+                {
+                    "texte":"Lui demander d'en dire plus",
+                    "message":{
+                        "personnage":"joueur",
+                        "texte":"Qu'est-ce que vous avez fait ?"
+                    },
+                    "next":"evaRaconteSoiree",
+                    "effet":{
+                        "confianceEva":1
+                    }
+                }
+            ]
+        },
+        "evaRaconteSoiree":{
+            "dialogues":[
+                {
+                    "personnage":"eva",
+                    "texte":"Avec Bryan, on est allés boire quelque chose, comme prévu.",
+                    "son":"eva",
+                    "volumeSon":0.30
+                },
+                {
+                    "personnage":"eva",
+                    "texte":"Puis on a marché un peu dans la ville."
+                },
+                {
+                    "personnage":"eva",
+                    "variantesConfiance":{
+                        "negative":"On a parlé tranquillement. Je préfère garder les détails pour moi.",
+                        "faible":"Il était plutôt réservé au début. Après, la conversation est venue.",
+                        "moyenne":"Il avait l'air un peu intimidé au début. ça m'a surprise après l'avoir vu en cours.",
+                        "haute":"Au début, il cherchait tellement quoi dire qu'on a par en rire. Après ça, on a discuté plus facilement."
+                    }
+                },
+                {
+                    "personnage":"eva",
+                    "texte":"ça faisait du bien de parler d'autre chose que du travail de groupe."
+                }
+            ],
+            "choix":[
+                {
+                    "texte":"Lui demander si Bryan lui plaît",
+                    "message":{
+                        "personnage":"joueur",
+                        "texte":"Est-ce qu'il te plaît ?"
+                    },
+                    "effet":{
+                        "audace":1
+                    },
+                    "next":"evaRepondAttiranceBryan"
+                },
+                {
+                    "texte":"Evoquer ta réserve en cours",
+                    "message":{
+                        "personnage":"joueur",
+                        "texte":"En cours aussi, il a parfois l'air sur ses gardes. Je le connais encore peu."
+                    },
+                    "effet":{
+                        "confianceEva":1
+                    },
+                    "next":"evaParleBryan"
+                },
+                {
+                    "texte":"Te rejouir que la soirée se soit bien passé",
+                    "message":{
+                        "personnage":"joueur",
+                        "texte":"Tant mieux si vous avez passé une bonne soirée ensemble."
+                    },
+                    "effet":{
+                        "confianceEva":2
+                    },
+                    "next":"evaApprecieReaction"
+                }
+            ]
+        },
+        "evaParleBryan":{
+            "dialogues":[
+                {
+                    "personnage":"eva",
+                    "texte":"Ce soir, j'ai eu l'impression de le découvrir un peu en dehors des cours.",
+                    "son":"eva",
+                    "volumeSon":0.30
+                },
+                {
+                    "personnage":"eva",
+                    "variantesConfiance":{
+                        "negative":"Mais je vais pas parler à sa place.",
+                        "faible":"Il était moins sur la défensive. On était juste là pour passer une soirée tranquille.",
+                        "moyenne":"Il essaie parfois d'avoir l'air très sûr de lui. Là il se permettait d'hésiter.",
+                        "haute":"Il était plus hésitant qu'en groupe, et je l'ai trouvé touchant. Je préfère quand personne n'essaie de jouer un rôle."
+                    }
+                }
+            ],
+            "choix":[
+                {
+                    "texte":"Dire que Bryan n'est pas toujours facile à comprendre",
+                    "message":{
+                        "personnage":"joueur",
+                        "texte":"J'ai encore du mal à le cerner."
+                    },
+                    "next":"evaDemandeAvisBryan"
+                },
+                {
+                    "texte":"Lui demander si elle est plus à l'aise en tête-à-tête",
+                    "message":{
+                        "personnage":"joueur",
+                        "texte":"Et toi, tu te sens différente quand tu parle avec une seule personne ?"
+                    },
+                    "effet":{
+                        "relationEva":1
+                    },
+                    "next":"evaParleDelle"
+                }
+            ]
+        },
+        "evaParleDelle":{
+            "dialogues":[],
+            "choix":[],
+            "confition":[
+                {
+                    "si": {
+                        "variable":"confianceEva",
+                        "operateur":"<",
+                        "valeur":5
+                    },
+                    "next":"evaReserveSurElle"
+                },
+                {
+                    "si":{
+                        "variable":"relationEva",
+                        "operateur":"<",
+                        "valeur":0
+                    },
+                    "next":"evaReserveSurElle"
+                },
+                {
+                    "si":{
+                        "variable":"confianceEva",
+                        "operateur":"<",
+                        "valeur":10
+                    },
+                    "next":"evaParleDelleMesuree"
+                },
+                {
+                    "si":{
+                        "variable":"relationEva",
+                        "operateur":"<",
+                        "valeur":5
+                    },
+                    "next":"evaParleDelleMesuree"
+                },
+                {
+                    "sinon":"evaConfidenceSincere"
+                }
+            ]
+        },
+        "evaReagitOnfession":{
+            "dialogues":[],
+            "choix":[],
+            "condition":[
+                {
+                    "si":{
+                        "variable":"confianceEva",
+                        "operateur":"<",
+                        "valeur":10
+                    },
+                    "next":"evaReagitOuvertureMesuree"
+                },
+                {
+                    "si":{
+                        "variable":"relationEva",
+                        "operateur":"<",
+                        "valeur":5
+                    },
+                    "next":"evaReagitOuvertureMesuree"
+                },
+                {
+                    "sinon":"evaRemerciConfidence"
+                }
+            ]
+        },
+        "evaRepondAttiranceBryan":{
+            "dialogues":[
+                {
+                    "personnage":"eva",
+                    "variantes":{
+                        "negative":"C'est assez direct comme question.",
+                        "neutre":"Tu vas droit au but.",
+                        "amicale":"Tu ne tourne pas autour du pot :)",
+                        "proche":"Je me demandais si tu allais poser la question."
+                    },
+                    "son":"eva",
+                    "volumeSon":0.30
+                },
+                {
+                    "personnage":"eva",
+                    "variantesConfiance":{
+                        "negative":"Je préfère garder ça pour moi.",
+                        "faible":"Je préfère ne pas tirer de conclusion après une sortie.",
+                        "moyenne":"Je ne sais pas encore. J'ai passé un bon moment avec lui.",
+                        "haute":"Je le trouve gentil, et sa timidité m'a fait sourire. Mais c'est trop tôt pour savoir où ça mène." 
+                    }
+                },
+                {
+                    "personnage":"eva",
+                    "texte":"On s'est surtout vus en cours jusque-là. Je veux pouvoir me faire mon idée tranquillement."
+                }
+            ],
+            "choix":[
+                {
+                    "texte":"Dire que tu es un peu jaloux",
+                    "message":{
+                        "personnage":"joueur",
+                        "texte":"Je vais être honnête : je crois que je suis un peu jaloux."
+                    },
+                    "effet":{
+                        "joulisieEva":2
+                    },
+                    "next":"evaReagitJalousie"
+                },
+                {
+                    "texte":"Minimiser ta question",
+                    "message":{
+                        "personnage":"joueur",
+                        "texte":"Je demandais juste comme ça."
+                    },
+                    "next":"evaDouteCuriosite"
+                },
+                {
+                    "texte":"Respecter sa réponse",
+                    "message":{
+                        "personnage":"joueur",
+                        "texte":"D'accord. Tu n'as pas a te justifier devant moi."
+                    },
+                    "effet":{
+                        "confianceEva":2
+                    },
+                    "next":"evaApprecieReaction"
+                }
+            ]
+        },
+        "evaReagitJalousie":{
+            "dialogues":[
+                {
+                    "personnage":"eva",
+                    "variantesConfiance":{
+                        "negative":"On se connaît encore peu. Ta jalousie me met un peu mal à l'aise.",
+                        "faible":"Déjà ? On apprend à peine à se connaître.",
+                        "moyenne":"Merci de me le dire franchement. Mais e ne veux pas avoir à choisir pour te rassurer.",
+                        "haute":"Je préfère que tu me le dises. Seulement, je ne veux pas que ça nous empêche de parler tranquillement."
+                    },
+                    "son":"eva",
+                    "volumeSon":0.30
+                },
+                {
+                    "personnage":"eva",
+                    "texte":"Ce que tu ressens, je peux l'entendre. Mes sorties restent mes choix."
+                }
+            ],
+            "choix":[
+                {
+                    "texte":"Dire que tu ne veux pas luit mettre de préssion",
+                    "message":{
+                        "personnage":"joueur",
+                        "texte":"Je ne veux pas te mettre de pression. Je voulais simplement être honnête."
+                    },
+                    "effet":{
+                        "confianceEva":1
+                    },
+                    "next":"evaRassuree"
+                },
+                {
+                    "texte":"Dire que Bryan ne te semble pas être un bon choix",
+                    "message":{
+                        "personnage":"joueur",
+                        "texte":"Je pense quand même que Bryan n'est pas forcément un bon choix pour toi."
+                    },
+                    "effet":{
+                        "confianceEva":-3,
+                        "relationEva":-1
+                    },
+                    "next":"evaPoseLimiteBryan"
+                }
+            ]
+        },
+        "evaDouteCuriosite":{
+            "dialogues":[
+                {
+                    "personnage":"eva",
+                    "variantesConfiance":{
+                        "negative":"D'accord. Je préfère qu'on en reste là sur ce sujet.",
+                        "faible":"Peut-être. En tout cas, je n'ai pas envie d'en faire un interrogatoire.",
+                        "moyenne":"J'ai eu l'impression que ça te préoccupait un peu. Je peux me tromper.",
+                        "haute":"Tu peux me dire si ça te travaille. Mais tu n'es pas obligé de te justifier."
+                    },
+                    "son":"eva",
+                    "volumeSon":0.30
+                }
+            ],
+            "choix":[
+                {
+                    "texte":"Reconnaître que tu étais jaloux",
+                    "message":{
+                        "personnage":"joueur",
+                        "texte":"D'accord. Peut-être que j'étais un peu jaloux"
+                    },
+                    "effet":{
+                        "confianceEva":1,
+                        "jalousieEva":1
+                    },
+                    "next":"evaReagitJalousie"
+                },
+                {
+                    "texte":"Changer définitivement de sujet",
+                    "message":{
+                        "personnage":"joueur",
+                        "texte":"D'accord, on peut laisser ce sujet de côter."
+                    },
+                    "next":"evareprisePrudente"
+                }
+            ]
+        },
+        "evaApprecieReaction":{
+            "dialogues":[
+                {
+                    "personnage":"eva",
+                    "texte":"Merci.",
+                    "son":"eva",
+                    "volumeSon":0.30
+                },
+                {
+                    "personnage":"eva",
+                    "variantesConfiance":{
+                        "negative":"Je préfère qu'on puisse en parler sans que je doivent me justifier.",
+                        "faible":"ça me va qu'on prenne les choses comme elle viennent.",
+                        "moyenne":"C'est agréable de pouvoir raconter ma soirée simplement.",
+                        "haute":"J'apprécie que tu me laisses trouver mes réponses, même si tu as peut-être ton avis"
+                    }
+                }
+            ],
+            "choix":[
+                {
+                    "texte":"Dire que tu respectes ses choix",
+                    "message":{
+                        "personnage":"joueur",
+                        "texte":"Je peux avoir mon avis, mais ça reste ta vie et tes choix."
+                    },
+                    "effet":{
+                        "confianceEva":2
+                    },
+                    "next":"evaQuestionPersonnelle"
+                },
+                {
+                    "texte":"Dire que tu veux surtout apprendre à la connaître",
+                    "message":{
+                        "personnage":"joueur",
+                        "texte":"J'ai surtout envie d'apprendre à te connaître, tranquillement."
+                    },
+                    "effet":{
+                        "confianceEva":1,
+                        "relationEva":1
+                    },
+                    "next":"evaQuestionPersonnelle"
+                }
+            ]
+        },
+        "evaRassuree":{
+            "dialogues":[
+                {
+                    "personnage":"eva",
+                    "variantesConfiance":{
+                        "negative":"D'accord. J'aurai vesoin de le voir aussi dans la suite de nos échanges.",
+                        "faible":"D'accord. Je préfère que ce soit clair entre nous.",
+                        "moyenne":"Merci. C'est surtout ça qui compte pour moi.",
+                        "haute":"D'accord. Jes suis contente qu'on puisse se le dire sans se disputer."
+                    },
+                    "son":"eva",
+                    "volumeSon":0.30
+                },
+                {
+                    "personnage":"eva",
+                    "texte":"Tu peux être honnête avec moi. Je veux seulement pouvoir prendre mes propres décisions."
+                }
+            ],
+            "choix":[
+                {
+                    "texte":"Accepter",
+                    "message":{
+                        "personnage":"joueur",
+                        "texte":"C'est normal. Je respecterai tes décisions."
+                    },
+                    "effet":{
+                        "confianceEva":1
+                    },
+                    "next":"evaQuestionPersonnelle"
+                }
+            ]
+        },
+        "evaPoseLimiteBryan":{
+            "dialogues":[
+                {
+                    "personnage":"eva",
+                    "texte":"Tu peux avoir des réserves. Mais tu ne peux pas choisir à ma place.",
+                    "son":"eva",
+                    "volumeSon":0.30
+                },
+                {
+                    "personnage":"eva",
+                    "texte":"L'incident en cours a été vérifié. Je ne veux pas qu'on s'en serve pour décider de tout le reste."
+                },
+                {
+                    "personnage":"eva",
+                    "texte":"Je te demande qu'on laisse Bryan de côter pour ce soir."
+                }
+            ],
+            "choix":[
+                {
+                    "texte":"présenter tes Excuses",
+                    "message":{
+                        "personnage":"joueur",
+                        "texte":"Tu as raison. Désolé, je suis allé trop loin."
+                    },
+                    "effet":{
+                        "confianceEva":1
+                    },
+                    "next":"evaAccepteExcuses"
+                },
+                {
+                    "texte":"Insister malgré sa demande d'arrêter",
+                    "message":{
+                        "personnage":"joueur",
+                        "texte":"Je mintins ce que je pense. Tu devrais quand même m'écouter au sujet de Bryan."
+                    },
+                    "effet":{
+                        "confianceEva":-4,
+                        "relationEva":-3,
+                        "evaFroideApresChapitre4":true
+                    },
+                    "next":"evaMetFinConversation"
+                }
+            ]
+        },
+        "evaAccepteExcuses":{
+            "dialogues":[
+                {
+                    "personnage":"eva",
+                    "texte":"Merci de le reconnaître.",
+                    "son":"eva",
+                    "volumeSon":0.30
+                },
+                {
+                    "personnage":"eva",
+                    "variantesConfiance":{
+                        "negative":"ça ma agacée? Je veux bien continuer un peu, mais sur autre chose.",
+                        "faible":"D'accord. j'ai encore besoin qu'on ralentisse un peu.",
+                        "moyenne":"D'accord. ça ne fait pas disparaître ce qui vient d'être dit, mais on peut changer de sujet.",
+                        "haute":"J'accepte tes excuses. J'aimerais qu'on fasse attention à ça la prochaine fois."
+                    }
+                },
+                {
+                    "personnage":"eva",
+                    "texte":"Je préfère rester sur des choses simple pour le reste de la soirée."
+                }
+            ],
+            "choix":[
+                {
+                    "texte":"continuer sans poser de question intime",
+                    "message":{
+                        "personnage":"joueur",
+                        "texte":"D'accord. On peut juste discuter un peu."
+                    },
+                    "next":"evareprisePrudente"
+                }
+            ]
+        },
+        "evaMetFinConversation":{
+            "dialogues":[
+                {
+                    "personnage":"eva",
+                    "texte":"Je viens de te demander d'arrêter, et tu insistes encore.",
+                    "son":"eva",
+                    "volumeSon":0.30
+                },
+                {
+                    "personnage":"eva",
+                    "texte":"On va en rester là pour ce soir. Bonne soirée."
+                },
+                {
+                    "personnage":"narrateur",
+                    "texte":"Eva se déconnecte. Tu n'envoies pas d'autre message."
+                }
+            ],
+            "choix":[
+                {
+                    "texte":"Poser le téléphone",
+                    "message":{
+                        "personnage":"narrateur",
+                        "texte":"Tu poses ton téléphone, conscient d'avoir peut-être été trop loin."
+                    },
+                    "next":"finChapitre4Froide"
+                }
+            ],
+            "effet":{
+                "evaFroideApresChapitre4":true,
+                "evaAParleABryanChapitre4": true
+            }
+        },
+        "evaDemandeAvisBryan":{
+            "dialogues":[
+                {
+                    "personnage":"eva",
+                    "texte":"Tout à l'heure, tu lui as laissé la possibillité de se défendre.",
+                    "condition":{
+                        "variable":"reactionAccusationBryan",
+                        "operateur":"===",
+                        "valeur":"défense"
+                    },
+                    "son":"eva",
+                    "volumeSon":0.30
+                },
+                {
+                    "personnage":"eva",
+                    "texte":"Tout à l'heure, tu avais préféré attendre avant de te prononcer.",
+                    "condition":{
+                        "variable":"reactionAccusationBryan",
+                        "operateur":"===",
+                        "valeur":"attente"
+                    }
+                },
+                {
+                    "personnage":"eva",
+                    "texte":"Tout à l'heure, tu lui avais demandé de montrer ses calculs.",
+                    "condition":{
+                        "variable":"reactionAccusationBryan",
+                        "operateur":"===",
+                        "valeur":"explication"
+                    }
+                },
+                {
+                    "personnage":"eva",
+                    "texte":"Maintenant que le professeur a vérifié son travail, qu'est-ce que tu penses de lui ?"
+                }
+            ],
+            "choix":[
+                {
+                    "texte":"Refuser de le juger sur cet incident",
+                    "message":{
+                        "personnage":"joueur",
+                        "texte":"Je n'ai pas de raison de le condamner. Je préfère apprendre à le connaître."
+                    },
+                    "effet":{
+                        "confianceEva":2
+                    },
+                    "next":"evaQuestionPersonnelle"
+                },
+                {
+                    "texte":"Dire que tu ne lui fait pas confiance",
+                    "message":{
+                        "personnage":"joueur",
+                        "texte":"Je ne lui fais pas totalement confiance."
+                    },
+                    "effet":{
+                        "confianceEva":-1
+                    },
+                    "next":"evaDemandeRaisonBryan"
+                }
+            ]
+        },
+        "eaDemandeRaisonBryan":{
+            "dialogues":[
+                {
+                    "personnage":"eva",
+                    "texte":"à cause de ce quei s'est passé en cours  ? Le professeur a pourtant vérifié son travail.",
+                    "son":"eva",
+                    "volumeSon":0.30
+                },
+                {
+                    "personnage":"eva",
+                    "texte":"Tu as une autre raison précise de te méfier de lui ?"
+                }
+            ],
+            "choix":[
+                {
+                    "texte":"Reconnaître que tu n'as pas de preuve",
+                    "message":{
+                        "personnage":"joueur",
+                        "texte":"Non, rien de précis. C'est une impression, et l'incident ne suffit pas à la justifier."
+                    },
+                    "effet":{
+                        "confianceEva":1
+                    },
+                    "next":"evaQuestionPersonnelle"
+                },
+                {
+                    "texte":"Insister sans explication",
+                    "message":{
+                        "personnage":"joueur",
+                        "texte":"Je le sens mal, c'est tout."
+                    },
+                    "effet":{
+                        "confianceEva":-2
+                    },
+                    "next":"evaPoseLimiteBryan"
+                }
+            ]
+        },
+        "evaQuestionPersonnelle":{
+            "dialogues":[
+                {
+                    "personnage":"eva",
+                    "texte":"On a surtout parlé de ma soirée. J'aimerais te demander quelque chose.",
+                    "son":"eva",
+                    "volumeSon":0.30
+                },
+                {
+                    "personnage":"eva",
+                    "variantesConfiance":{
+                        "negative":"Je préfère qu'on soit clairs : tu attends quoi de nos messages ?",
+                        "faible":"Qu'est-ce qui te donne envie de venir me parler ?",
+                        "moyenne":"Et toi, tu attends quelque chose de particulier de nos échanges, ou tu as envie qu'on se connaisse mieux ?",
+                        "haute":"Tu peux me dire franchement ce que tu attends de nos échanges. J'aimerais savoir."
+                    }
+                }
+            ],
+            "choix":[
+                {
+                    "texte":"Dire que tu veux devenir son ami",
+                    "message":{
+                        "personnage":"joueur",
+                        "texte":"J'aimerais qu'on devienne amis et qu'on apprenne à se connaître."
+                    },
+                    "effet":{
+                        "confianceEva":2,
+                        "relationEva":1
+                    },
+                    "next":"evaApprecieHonnêteté"
+                },
+                {
+                    "texte":"Dire qu'elle te plaît réellement",
+                    "message":{
+                        "personnage":"joueur",
+                        "texte":"Tu me plais. Mais j'ai envie de prendre le temps de te connaître."
+                    },
+                    "effet":{
+                        "relationEva":2,
+                        "confianceEva":1,
+                        "audace":1
+                    },
+                    "next":"evaReagitSentiments"
+                },
+                {
+                    "texte":"Dire que tu ne sais pas encore",
+                    "message":{
+                        "personnage":"joueur",
+                        "texte":"Je ne sais pas encore. J'aime simplement discuter avec toi."
+                    },
+                    "effet":{
+                        "confianceEva":1
+                    },
+                    "next":"evaApprecieHonnêteté"
+                }
+            ]
+        },
+        "evaApprecieHonnêteté":{
+            "dialogues":[
+                {
+                    "personnage":"eva",
+                    "texte":"D'accord. On n'a pas besoin de décider de toute la suite ce soir.",
+                    "son":"eva",
+                    "volumeSon":0.30
+                },
+                {
+                    "personnage":"eva",
+                    "variantes":{
+                        "negative":"On peut continuer à discuter. J'ai encore besoin de temps pour etre à l'aise.",
+                        "neutre":"ça me va d'apprendre à se connaître tranquillement.",
+                        "amicale":"Moi aussi, j'aime bien disctuter avec toi.",
+                        "proche":"Moi aussi, j'ai envie qu'on continue à se connaître. J'aime bien nos échanges"
+                    }
+                },
+                {
+                    "personnage":"eva",
+                    "variantesConfiance":{
+                        "negative":"Et j'aimerais qu'on respecte ce rythme.",
+                        "faible":"Sans se mettre de pression.",
+                        "moyenne":"On peut laisser les chose se construire.",
+                        "haute":"C'est agréable de pouvoir en parler franchement."
+                    }
+                }
+            ],
+            "choix":[
+                {
+                    "texte":"Lui proposer de reparler demain",
+                    "message":{
+                        "personnage":"joueur",
+                        "texte":"On pourra continuer demain su tu veux."
+                    },
+                    "next":"finConversationCalme"
+                },
+                {
+                    "texte":"Continuer encore un peu",
+                    "message":{
+                        "personnage":"joueur",
+                        "texte":"Tu es déjà fatiguée ou on peut encore discuter un peu ?"
+                    },
+                    "next":"evaFatigue"
+                }
+            ]
+        },
+        "evaReagitSentiments":{
+            "dialogues":[
+                {
+                    "personnage":"eva",
+                    "variantes":{
+                        "negative":"Je ne m'attendais pas à ce que tu le dises aussi vite.",
+                        "neutre":"Merci de me le dire franchement.",
+                        "amicale":"Je me doutais un peu que je te plaisais.",
+                        "proche":"Je m'en doutais un peu :) Merci de me le dire clairement."
+                    },
+                    "son":"eva",
+                    "volumeSon":0.30
+                },
+                {
+                    "personnage":"eva",
+                    "texte":"Je ne  peux pas te promettre de ressentir la même chose."
+                },
+                {
+                    "personnage":"eva",
+                    "variantesConfiance":{
+                        "negative":"Pour l'instant, j'ai surtout besoin qu'on apprenne à se parler sans pression.",
+                        "faible":"Je préfère qu'on continue simplement à se connaître.",
+                        "moyenne":"J'ai envie de continuer à te connaître, sans me sentir pbligée de te donner une réponse tout de suite.",
+                        "haute":"Nos échanges comptent pour moi. J'ai envie de voir comment on s'entend, en prenant notre temps."
+                    }
+                }
+            ],
+            "choix":[
+                {
+                    "texte":"Respecter son rythme",
+                    "message":{
+                        "personnage":"joueur",
+                        "texte":"ça me va. Je ne veux rien précipiter."
+                    },
+                    "effet":{
+                        "confianceEva":2
+                    },
+                    "next":"finConversationCalme"
+                },
+                {
+                    "texte":"Demander si Bryan a plus de chances",
+                    "message":{
+                        "personnage":"joueur",
+                        "texte":"Et Bryan ? Tu penses qu'il a plus de chances."
+                    },
+                    "effet":{
+                        "confianceEva":-2,
+                        "relationEva":-1,
+                        "jalousieEva":2
+                    },
+                    "next":"evaRefuseComparaison"
+                }
+            ]
+        },
+        "evaRefuseComparaison":{
+            "dialogues":[
+                {
+                    "personnage":"eva",
+                    "texte":"Je ne veux pas vous comparer",
+                    "son":"eva",
+                    "volumeSon":0.30
+                },
+                {
+                    "personnage":"eva",
+                    "texte":"Ce n'est pas un concours, et je ne veux pas que chaque discussion revienne à Bryan."
+                },
+                {
+                    "personnage":"eva",
+                    "texte":"Je viens de te demander du temps. pour ce soir, on va laisser ce sujet de côté."
+                }
+            ],
+            "choix":[
+                {
+                    "texte":"présenter tes Excuses",
+                    "message":{
+                        "personnage":"joueur",
+                        "texte":"Tu as raison. D'ésolé, ma question était déplacée."
+                    },
+                    "effet":{
+                        "confianceEva":1
+                    },
+                    "next":"evareprisePrudente"
+                }
+            ]
+        },
+        "evaFatigue":{
+            "dialogues":[
+                {
+                    "personnage":"eva",
+                    "texte":"Je commence à être un peut fatiguée, oui.",
+                    "son":"eva",
+                    "volumeSon":0.30
+                },
+                {
+                 "personnage":"eva",
+                 "variantes":{
+                    "negative":"Je vais m'arrêter là pour ce soir.",
+                    "neutre":"On pourra reparler un e autre fois.",
+                    "amicale":"On reprendra demain, si tu veux",
+                    "proche":"J'aurais bien continué, mais je vais finir par m'endormir sur mon téléphone :)"
+                 }   
+                },
+                {
+                    "personnage":"eva",
+                    "texte":"On se verra à l'université demain."
+                }
+            ],
+            "choix":[
+                {
+                    "texte":"Lui souhaiter bonne nuit",
+                    "message":{
+                        "personnage":"joueur",
+                        "texte":"Alors repose-toi. Bonne nuit, Eva."
+                    },
+                    "effet":{
+                        "confianceEva":1
+                    },
+                    "next":"evaBonneNuit"
+                }
+            ]
+        },
+        "finConversationCalme":{
+            "dialogues":[
+                {
+                    "personnage":"eva",
+                    "variantes":{
+                        "negative":"Je vais m'arrêterlà pour ce soir. On se croisera demain.",
+                        "neutre":"On pourra reprendre une autre fois.",
+                        "amicale":"On pourra continuer demain :) Je vais aller dormir.",
+                        "proche":"j'aimerais bien qu'on reprenne demain.là, mes yeux commencent à se fermer :)"
+                    },
+                    "son":"eva",
+                    "volumeSon":0.30
+                }
+            ],
+            "choix":[
+                {
+                    "texte":"Lui souhaiter bonne nuit simplement",
+                    "message":{
+                        "personnage":"joueur",
+                        "texte":"BonneNuit"
+                    },
+                    "next":"evaBonneNuit"
+                },
+                {
+                    "texte":"Lui souhaiter une bonne nuit affectueusement.",
+                    "message":{
+                        "personnage":"joueur",
+                        "texte":"Dors bien. ça m'a fait plaisir de discuter avec toi."
+                    },
+                    "next":"evaBonneNuitAffectueuse"
+                }
+            ]
+        },
+        "evaBonneNuit":{
+            "dialogues":[
+                {
+                    "personnage":"eva",
+                    "variantes":{
+                        "negative":"Bonne nuit. à demain.",
+                        "neutre":"Bonne nuit, {{nomJoueur}}. à damain.",
+                        "amicale":"Bonne nuit :) à demain.",
+                        "proche":"Bonne nuit, {{nomJoueur}} ;) à demain."
+                    },
+                    "son":"eva",
+                    "volumeSon":0.30
+                }
+            ],
+            "choix":[
+                {
+                    "texte":"terminer la conversation",
+                    "message":{
+                        "personnage":"narrateur",
+                        "texte":"Eva se déconnecte quelques instants plus tard."
+                    },
+                    "next":"finChapitre4"
+                }
+            ]
+        },
+        "evaBonneNuitAffectueuse":{
+            "dialogues":[
+                {
+                    "personnage":"eva",
+                    "variantes":{
+                        "negative":"Merci. Bonne nuit.",
+                        "neutre":"Merci pour la conversation. Bonne nuit.",
+                        "amicale":"Moi aussi, a m'a fait plaisir. Dors bien :)",
+                        "proche":"Moi aussi. Je suis contente qu'on ait pris ce moment. Bonne nuit :)"
+                    },
+                    "son":"eva",
+                    "volumeSon":0.30
+                    
+                }
+            ],
+            "choix":[
+                {
+                    "texte":"terminer la conversation",
+                    "message":{
+                        "personnage":"joueur",
+                        "texte":"Tu poses ton téléphone après ce dernier message."
+                    },
+                    "next":"finChapitre4"
+                }
+            ]
+        },
+        "finChapitre4":{
+            "dialogues":[
+                {
+                    "personnage":"narrateur",
+                    "texte":"La conversation entre toi et Eva ce termine. Tu poses ton téléphone."
+                },
+                {
+                    "personnage":"narrateur",
+                    "texte":"L'échange s'est achevé calmement, même si Eva reste encore sur la réserve.",
+                    "condition":{
+                        "variable":"confianceEva",
+                        "operateur":"<",
+                        "valeur":5
+                    }
+                },
+                {
+                    "personnage":"narrateur",
+                    "texte":"Vous avez pu parler plus librement, sans tout régler ni tout définir ce soir.",
+                    "condition":{
+                        "variable":"confianceEva",
+                        "operateur":">=",
+                        "valeur":5
+                    }
+                },
+                {
+                    "personnage":"narrateur",
+                    "texte":"La suite se construira aussi dans la façon dont vous vous retrouverez demain."
+                },
+                {
+                    "personnage":"narrateur",
+                    "texte":"Chapitre 4 terminé."
+                }
+            ],
+            "choix":[
+                {
+                    "texte":"Continuer",
+                    "message":{
+                        "personnage":"narrateur",
+                        "texte":"Une nouvelle journée commence bientôt..."
+                    },
+                    "next":"chapitre5"
+                }
+            ],
+            "effet":{
+                "evaFroideApresChapitre4":false
+            }
+        },
+        "finChapitre4Froide":{
+            "dialogues":[
+                {
+                    "personnage":"narrateur",
+                    "texte":"La conversation s'est arrêtée plus tôt que prévu."
+                },
+                {
+                    "personnage":"narrateur",
+                    "texte":"Eva t'avait demendé de ne plus insister au sujet de Bryan. Tu as continué malgré sa demande."
+                },
+                {
+                    "personnage":"narrateur",
+                    "texte":"Demain, de simples salutations ne suffiront peut-être pas à dessiper ce malaise. Il faudra lui montrer que tu sais l'écouter."
+                },
+                {
+                    "personnage":"narrateur",
+                    "texte":"Chapitre 4 terminé."
+                }
+            ],
+            "choix":[
+                {
+                    "texte":"Continuer vers le chapitre 5",
+                    "message":{
+                        "personnage":"narrateur",
+                        "texte":"Le lendemain;, il faudra faire face aux conséquences de cette conversation."
+                    },
+                    "next":"chapitre5"
+                }
+            ],
+            "effet":{
+                "evaFroideApresChapitre4":true
+            }
+        },
+        "evaReserveSurElle":{
+            "dialogues":[
+                {
+                    "personnage":"eva",
+                    "texte":"ça dépend surtout de la personne.",
+                    "son":"eva",
+                    "volumeSon":0.30
+                },
+                {
+                    "personnage":"eva",
+                    "texte":"J'observe un peu avant de me sentir à l'aise. Je préfère ne pas trop parler de moi ce soir."
+                }
+            ],
+            "choix":[
+                {
+                    "texte":"Respecter sa réserve",
+                    "message":{
+                        "personnage":"joueur",
+                        "texte":"D'accord. On n'est pas obligés de tout se raconter ce soir."
+                    },
+                    "effet":{
+                        "confianceEva":2
+                    },
+                    "next":"evareprisePrudente"
+                },
+                {
+                    "texte":"Dire que tu aimerais la connaître à son rythme",
+                    "message":{
+                        "personnage":"joueur",
+                        "texte":"J'aimerais apprendre à te connaître, mais on peut prendre notre temps."
+                    },
+                    "effet":{
+                        "confianceEva":1,
+                        "relationEva":1
+                    },
+                    "next":"evareprisePrudente"
+                }
+            ]
+        },
+        "evaParleDelleMesuree":{
+            "dialogues":[
+                {
+                    "personnage":"eva",
+                    "texte":"Oui, un peu. Dans un groupe, je parle parfois juste pour éviter les blanc.",
+                    "son":"eva",
+                    "volumeSon":0.30
+                },
+                {
+                    "personnage":"eva",
+                    "texte":"à deux, je suis plus tranquille. Mais il me faut quand même du temps pour être vraiment à l'aise."
+                },
+                {
+                    "personnage":"eva",
+                    "texte":"Après, je plaisante davantage. ça vient petit à petit."
+                }
+            ],
+            "choix":[
+                {
+                    "texte":"Dire que tu aimerais découvrir cette facette",
+                    "message":{
+                        "personnage":"joueur",
+                        "texte":"J'aimerais apprendre à connaître cette Eva-là. Sans aller trop vite."
+                    },
+                    "effet":{
+                        "confianceEva":1,
+                        "relationEva":1
+                    },
+                    "next":"evaReagitOuvertureMesuree"
+                },
+                {
+                    "texte":"Lui dire que tu comprends",
+                    "message":{
+                        "personnage":"joueur",
+                        "texte":"Je comprends. On n'est pas toujours aussi à l'aise qu'on en a l'air."
+                    },
+                    "effet":{
+                        "confianceEva":2
+                    },
+                    "next":"evaReagitOuvertureMesuree"
+                }
+            ]
+        },
+        "evaConfidenceSincere":{
+            "dialogues":[
+                {
+                    "personnage":"narrateur",
+                    "texte":"Le message suivant met un peu plus de temps à arriver."
+                },
+                {
+                    "personnage":"eva",
+                    "texte":"Oui. Les gens pensent souvent que je suis à l'aise avec tout le monde.",
+                    "son":"eva",
+                    "volumeSon":0.30
+                },
+                {
+                    "personnage":"eva",
+                    "texte":"En réalité, j'observe beauoup avant d'accorder ma confiance."
+                },
+                {
+                    "personnage":"eva",
+                    "texte":"J'ai parfois peur de dire quelque chose de travers, ou de décevoir. Alors je garde pas mal de choses pour moi."
+                },
+                {
+                    "personnage":"eva",
+                    "texte":"Quand je me sens en confiance, je parle plus, je plaisante... Je surveille moins chaque mot."
+                },
+                {
+                    "personnage":"eva",
+                    "texte":"Peu de personnes me voient comme ça. J'aimerais que ça reste entre nous."
+                }
+            ],
+            "choix":[
+                {
+                    "texte":"Dire que tu aimerais découvrir cette facette",
+                    "message":{
+                        "personnage":"joueur",
+                        "texte":"J'aimerais apprendre à connaître cette Eva-là. Et je garderai ça pour moi."
+                    },
+                    "effet":{
+                        "confianceEva":1,
+                        "relationEva":2
+                    },
+                    "next":"evaReagitConfession"
+                },
+                {
+                    "texte":"La rassurer sans minimiser sa confidence",
+                    "message":{
+                        "personnage":"joueur",
+                        "texte":"Je comprends. Tu n'as pas besoin de trouver la phrase parfaite avec moi. ça reste entre nous."
+                    },
+                    "effet":{
+                        "confianceEva":2
+                    },
+                    "next":"evaReagitConfession"
+                }
+            ]
+        },
+        "evaRemercieConfidence":{
+            "dialogues":[
+                {
+                    "personnage":"eva",
+                    "texte":"Merci. Je ne parle pas souvent de ça.",
+                    "son":"eva",
+                    "volumeSon":0.30
+                },
+                {
+                    "personnage":"eva",
+                    "texte":"Et toi, je peux  te poser une question ?"
+                }
+            ],
+            "choix":[
+                {
+                    "texte":"L'écouter",
+                    "message":{
+                        "personnage":"joueur",
+                        "texte":"Je t'écoute"
+                    },
+                    "next":"evaQuestionPersonnelle"
+                }
+            ]
+        },
+        "evaReagitOuvertureMesuree":{
+            "dialogues":[
+                {
+                    "personnage":"eva",
+                    "texte":"Merci de comprendre. J'aime bien pouvoir prendre mon temps.",
+                    "son":"eva",
+                    "volumeSon":0.30
+                },
+                {
+                    "personnage":"eva",
+                    "texte":"Et toi, je peux  te poser une question ?"
+                }
+            ],
+            "choix":[
+                {
+                    "texte":"L'écouter",
+                    "message":{
+                        "personnage":"joueur",
+                        "texte":"Oui, vas-y"
+                    },
+                    "next":"evaQuestionPersonnelle"
+                }
+            ]
+        },
+        "evaReprisePrudente":{
+            "dialogues":[
+                {
+                    "personnage":"eva",
+                    "texte":"On peut parler de quelque chose de plus simple. Tu prends tes marques à l'université ?",
+                    "son":"eva",
+                    "volumeSon":0.30
+                }
+            ],
+            "choix":[
+                {
+                    "texte":"Parler dde ton adaptation à l'université",
+                    "message":{
+                        "personnage":"joueur",
+                        "texte":"Petit à petit. Je trouve mes repères, mais ça fait beaucoup de nouvelles choses en deux jours."
+                    },
+                    "effet":{
+                        "confianceEva":1
+                    },
+                    "next":"evaFinEchangeSimple"
+                }
+            ]
+        },
+        "evaFinEchangeSimple":{
+            "dialogues":[
+                {
+                    "personnage":"eva",
+                    "texte":"C'est normal, ça ne fait que deux jours. Les habitudes viennent avec le temps.",
+                    "son":"eva",
+                    "volumeSon":0.30
+                },
+                {
+                    "personnage":"narrateur",
+                    "texte":"Vous échangez encore quelques messages sur les cours et les repères à trouver sur le campus."
+                },
+                {
+                    "personnage":"eva",
+                    "texte":"Je commence à fatiguer. Je vais aller dormir."
+                }
+            ],
+            "choix":[
+                {
+                    "texte":"Lui souhaiter bonne nuit",
+                    "message":{
+                        "personnage":"joueur",
+                        "texte":"Bonne nuit, Eva. Repose-toi bien."
+                    },
+                    "next":"evaBonneNuit"
+                }
+            ]
+        }
+    }
+}

@@ -1,0 +1,4130 @@
+{
+    "titre": "Chapitre 6 - Le déjeuner",
+    "musique": "chapitre6",
+    "volumeMusique": 0.5,
+    "debut": "debutRepas",
+    "scenes": {
+        "debutRepas": {
+            "dialogues": [
+                {
+                    "personnage": "narrateur",
+                    "texte": "Le lendemain, la matinée de cours s'achève. Les chaises reclent le sol et chacun commence à ranger ses affaires."
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "à midi, {{nomJoueur}} retrouve un peu de temps pour souffler. la pause dépendra de ce qui a été décidé la veille."
+                }
+            ],
+            "choix": [],
+            "fond": "universite",
+            "effet": {
+                "typeRepasChapitre6": "",
+                "origineRepasChapitre6": "",
+                "sujetEvaChapitre6": "",
+                "tonRepasEvaChapitre6": "ouvert",
+                "partageJoueurChapitre6": "",
+                "issueInterventionBryanChapitre6": "aucune",
+                "placeRepasGroupeChapitre6": "",
+                "sujetGroupeChapitre6": "",
+                "reactionJeuGroupeChapitre6": "",
+                "pauseDejeunerChapitre6": "",
+                "bilanRepasChapitre6": "",
+                "evaFroideApresChapitre6": false,
+                "repasEvaRate": false,
+                "repasEvaReussi": false,
+                "repasGroupeReussi": false
+            },
+            "next": "routeDebutRepas"
+        },
+        "routeDebutRepas": {
+            "dialogues": [],
+            "choix": [],
+            "conditions": [
+                {
+                    "si": {
+                        "variable": "refusRepasEva",
+                        "operateur": "===",
+                        "valeur": true
+                    },
+                    "next": "routeOrigineRefus"
+                },
+                {
+                    "si": {
+                        "variable": "rendezVousEva",
+                        "operateur": "===",
+                        "valeur": true
+                    },
+                    "next": "routeTypeRepasEva"
+                },
+                {
+                    "si": {
+                        "variable": "repasGroupe",
+                        "operateur": "===",
+                        "valeur": true
+                    },
+                    "next": "routeOrigineGroupe"
+                },
+                {
+                    "sinon": "dejeunerSansRendezVous"
+                }
+            ]
+        },
+        "arriveeRepasEva": {
+            "musique": "repas_eva",
+            "volumeMusique": 0.5,
+            "fond": "rue_parisienne",
+            "ambiance": "rue_parisienne",
+            "volumeAmbiance": 0.85,
+            "dialogues": [
+                {
+                    "personnage": "narrateur",
+                    "texte": "Tu retrouves Eva devant le restaurant proche de l'université. Elle relève les yeux en  te voyant arriver."
+                },
+                {
+                    "personnage": "eva",
+                    "texte": "Salut, {{nomJoueur}}. On entre ?",
+                    "son": "eva",
+                    "volumeSon": 0.3
+                },
+                {
+                    "personnage": "eva",
+                    "texte": "ça me fait plaisir qu'on ait trouvé le temps de manger ensemble.",
+                    "condition": {
+                        "variable": "typeRepasChapitre6",
+                        "operateur": "===",
+                        "valeur": "amical"
+                    }
+                },
+                {
+                    "personnage": "eva",
+                    "texte": "J'avais envie de cette pause calme avec toi.",
+                    "condition": {
+                        "variable": "typeRepasChapitre6",
+                        "operateur": "===",
+                        "valeur": "proche"
+                    }
+                },
+                {
+                    "personnage": "eva",
+                    "texte": "Je pensais à ce que je t'ai écrit hier. je suis conte d'être ici avec toi.",
+                    "condition": {
+                        "variable": "typeRepasChapitre6",
+                        "operateur": "===",
+                        "valeur": "tresProche"
+                    }
+                },
+                {
+                    "personnage": "eva",
+                    "texte": "J'ai repéré une table à l'écart du passage. On regardera si elle est libre."
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Dire que tu es content de la retouver",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Moi aussi, je suis content qu'on ait ce  moment."
+                    },
+                    "effet": {
+                        "relationEva": 1
+                    },
+                    "next": "installationRepasEva"
+                },
+                {
+                    "texte": "Entrer simplement avec elle",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Oui, allons voir."
+                    },
+                    "next": "installationRepasEva"
+                },
+                {
+                    "texte": "La taquiner sur le choix de la table",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Une table choisie avec autant de soin, ça mérite une insperction."
+                    },
+                    "effet": {
+                        "humour": 1
+                    },
+                    "next": "evaReagitTable"
+                }
+            ]
+        },
+        "evaReagitTable": {
+            "dialogues": [
+                {
+                    "personnage": "eva",
+                    "texte": "L'inspection est autorisée. Les réclamations, on verra.",
+                    "son": "eva",
+                    "volumeSon": 0.3,
+                    "condition": {
+                        "variable": "relationEva",
+                        "operateur": ">=",
+                        "valeur": 16
+                    }
+                },
+                {
+                    "personnage": "eva",
+                    "texte": "On peut en prendre une autre si tu préfère.",
+                    "condition": {
+                        "variable": "relationEva",
+                        "operateur": "<",
+                        "valeur": 16
+                    }
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Elle te laisse passer pour que vous puissiez choisir ensemble."
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "La suivre sans  prolonger la plaisanterie",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "ça me va très bien."
+                    },
+                    "next": "installationRepasEva"
+                }
+            ]
+        },
+        "installationRepasEva": {
+            "dialogues": [
+                {
+                    "personnage": "narrateur",
+                    "texte": "Vous entrez dans le restaurant. Eva te désigne la table près de la fenêtre.",
+                    "fond": "dans_le_restaurant"
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Une fois installés face à face, vous choisissez vos plats. les convesations des  autres tables se mêlent au bruit des couverts.",
+                    "fond": "restaurant"
+                },
+                {
+                    "personnage": "eva",
+                    "texte": "On a une heure avant le prochain cours. Autant en profiter sans se presser.",
+                    "son": "eva",
+                    "volumeSon": 0.3
+                }
+            ],
+            "choix": [],
+            "fond": "restaurant",
+            "ambiance": "restaurant",
+            "volumeAmbiance": 0.85,
+            "next": "routeConversationEva"
+        },
+        "evaReagitComplimentRepas": {
+            "dialogues": [
+                {
+                    "personnage": "eva",
+                    "texte": "Merci de le dire. j'ai envie d'être là, mais je n'ai pas besoin qu'on décide aujourd'hui ce que ça voudra dire demain.",
+                    "son": "eva",
+                    "volumeSon": 0.3
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Elle reprend sa fourchette. Le silence qui suit n'a rien d'une invitation à insister."
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Accepter de ne pas définir votre lien",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "ça me va. J'ai surtout envie d'apprendre à te connaître."
+                    },
+                    "effet": {
+                        "confianceEva": 1
+                    },
+                    "next": "conversationPersonnelleEva"
+                },
+                {
+                    "texte": "Revenir à des choses simples",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Alors racontons-nous quelque chose de moins compliqué."
+                    },
+                    "effet": {
+                        "tonRepasEvaChapitre6": "simple"
+                    },
+                    "next": "evaLegerChoisi"
+                }
+            ]
+        },
+        "conversationPersonnelleEva": {
+            "dialogues": [
+                {
+                    "personnage": "eva",
+                    "texte": "Il y a des choses dont je parle plus facilement quand je sais qu'on ne va pas tirer une conclusion à chaque phrase.",
+                    "son": "eva",
+                    "volumeSon": 0.3
+                },
+                {
+                    "personnage": "eva",
+                    "texte": "Tu peux me poser une question. Et je te dirai si je préfère la garder pour une autre fois."
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Lui demander ce qui l'inquiète dans la confiance",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Qu'est-ce qui te faire peur quand quelqu'un devient important pour toi ?"
+                    },
+                    "effet": {
+                        "sujetEvaChapitre6": "peur"
+                    },
+                    "condition": {
+                        "relationEva": {
+                            "min": 45
+                        },
+                        "confianceEva": {
+                            "min": 45
+                        },
+                        "typeRepasChapitre6": "tresProche"
+                    },
+                    "next": "evaParlePeur"
+                },
+                {
+                    "texte": "Lui demander ce qui lui permet de se sentir comprise.",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Comment tu sais que tu peux vraiment être toi-même avec quelqu'un ?"
+                    },
+                    "effet": {
+                        "sujetEvaChapitre6": "confiance"
+                    },
+                    "next": "evaParleConfiance"
+                },
+                {
+                    "texte": "Lui demander ce qu'elle voudrait choisir pour elle",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Quand tu imagines l'avenir, qu'est-ce que tu voudrais décider  pour toi ?"
+                    },
+                    "effet": {
+                        "sujetEvaChapitre6": "avenir"
+                    },
+                    "next": "evaParleAvenir"
+                },
+                {
+                    "texte": "Laisser les question personnelles pour une autre fois",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Je n'ai pas besoin d'une grande confidence. On peut parler  d'une bonne pause."
+                    },
+                    "effet": {
+                        "tonRepasEvaChapitre6": "simple"
+                    },
+                    "next": "evaLegerChoisi"
+                }
+            ]
+        },
+        "evaParlePeur": {
+            "dialogues": [],
+            "choix": [],
+            "conditions": [
+                {
+                    "si": {
+                        "relationEva": {
+                            "min": 45
+                        },
+                        "confianceEva": {
+                            "min": 45
+                        },
+                        "typeRepasChapitre6": "tresProche"
+                    },
+                    "next": "evaConfidencePeur"
+                },
+                {
+                    "sinon": "evaSujetReserve"
+                }
+            ]
+        },
+        "evaParleConfiance": {
+            "dialogues": [],
+            "choix": [],
+            "conditions": [
+                {
+                    "si": {
+                        "relationEva": {
+                            "min": 30
+                        },
+                        "confianceEva": {
+                            "min": 30
+                        }
+                    },
+                    "next": "evaConfianceExpliquee"
+                },
+                {
+                    "sinon": "evaSujetReserve"
+                }
+            ]
+        },
+        "evaParleAvenir": {
+            "dialogues": [],
+            "choix": [],
+            "conditions": [
+                {
+                    "si": {
+                        "relationEva": {
+                            "min": 45
+                        },
+                        "confianceEva": {
+                            "min": 45
+                        },
+                        "typeRepasChapitre6": "tresProche"
+                    },
+                    "next": "evaAvenirIntime"
+                },
+                {
+                    "si": {
+                        "relationEva": {
+                            "min": 30
+                        },
+                        "confianceEva": {
+                            "min": 30
+                        }
+                    },
+                    "next": "evaAvenirProche"
+                },
+                {
+                    "sinon": "evaSujetReserve"
+                }
+            ]
+        },
+        "verificationInterventionBryan": {
+            "dialogues": [],
+            "conditions": [
+                {
+                    "si": {
+                        "variable": "relationBryan",
+                        "operateur": "<=",
+                        "valeur": 0
+                    },
+                    "next": "bryanInterromptRepas"
+                },
+                {
+                    "sinon": "verificationConfianceBryan"
+                }
+            ],
+            "choix": []
+        },
+        "verificationConfianceBryan": {
+            "dialogues": [],
+            "conditions": [
+                {
+                    "si": {
+                        "variable": "confianceBryan",
+                        "operateur": "<=",
+                        "valeur": 0
+                    },
+                    "next": "bryanInterromptRepas"
+                },
+                {
+                    "sinon": "suiteRepasEvaCalme"
+                }
+            ],
+            "choix": []
+        },
+        "bryanInterromptRepas": {
+            "musique": "tension_bryan",
+            "volumeMusique": 0.5,
+            "dialogues": [
+                {
+                    "personnage": "narrateur",
+                    "texte": "Une silhouette s'arrpete soudain près de votre table."
+                },
+                {
+                    "personnage": "bryan",
+                    "son": "bryan",
+                    "volumeSon": 0.3,
+                    "variantes": {
+                        "negative": "Je vois que vous êtes occupés.",
+                        "neutre": "Salut. Je ne pensais pas vous trouvez ici.",
+                        "proche": "Salut vous deux. je ne veux pas  vous  déranger.",
+                        "amicale": "Salut. Je passais simplement dire bonjour."
+                    }
+                },
+                {
+                    "personnage": "eva",
+                    "son": "eva",
+                    "volumeSon": 0.3,
+                    "variantes": {
+                        "negative": "Salut, Bryan",
+                        "neutre": "Salut, Bryan. On déjeune ensemble.",
+                        "proche": "Salut, Bryan. on avait prévu de passer ce moment tous les deux.",
+                        "amicale": "Salut, Bryan. On profitait du repas  pour discuter."
+                    }
+                },
+                {
+                    "personnage": "bryan",
+                    "son": "bryan",
+                    "volumeSon": 0.3,
+                    "variantes": {
+                        "negative": "J'avais compris.",
+                        "neutre": "Oui, je vois.",
+                        "proche": "Je comprends. Je vous  laisse profiter de votre repas.",
+                        "amicale": "D'accord. Je ne vais  vous retenir."
+                    }
+                },
+                {
+                    "personnage": "narrateur",
+                    "relationAvec": "bryan",
+                    "variantes": {
+                        "negative": "Bryan regarde {{nomJoueur}} avec une hostilité difficile  à dissimuler.",
+                        "neutre": "Un léger malaise s'installe autour de la table.",
+                        "proche": "Bryan paraît sincèrement vouloir éviter de créer un conflit.",
+                        "amicale": "Bryan samble hésiter, mais garde un ton correct."
+                    }
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Rester calme et poli",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Salut, Bryan. On se retrouve plus tard."
+                    },
+                    "effet": {
+                        "confianceBryan": 2,
+                        "confianceEva": 3
+                    },
+                    "next": "bryanReagitCalmement"
+                },
+                {
+                    "texte": "Lui demander directement ce qu'il veut",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Tu voulais quelque chose en particulier ?"
+                    },
+                    "effet": {
+                        "relationBryan": -1,
+                        "confianceBryan": -1
+                    },
+                    "next": "bryanProvoqueRepas"
+                },
+                {
+                    "texte": "Laisser Eva décider",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Eva, tu préfère qu'il reste un moment ou qu'on continue seuls ?"
+                    },
+                    "effet": {
+                        "confianceEva": 4,
+                        "relationBryan": 1
+                    },
+                    "next": "evaPoseLimiteRepas"
+                },
+                {
+                    "texte": "Provoquer Bryan",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Tu as l'habitude d'interrompre les repas privés ?"
+                    },
+                    "effet": {
+                        "relationBryan": -4,
+                        "confianceBryan": -2,
+                        "confianceEva": -2,
+                        "relationEva": -2
+                    },
+                    "next": "bryanProvoqueRepas"
+                }
+            ],
+            "effet": {
+                "issueInterventionBryanChapitre6": "interruption"
+            }
+        },
+        "bryanReagitCalmement": {
+            "dialogues": [
+                {
+                    "personnage": "bryan",
+                    "son": "bryan",
+                    "variantes": {
+                        "negative": "Oui. Plus tard.",
+                        "neutre": "D'accord. Bon repas.",
+                        "amicale": "D'accord. Profitez bien.",
+                        "proche": "Aucun problème. On se reparle après."
+                    }
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Bryan s'éloigne sans  ajouter un mot."
+                },
+                {
+                    "personnage": "eva",
+                    "son": "eva",
+                    "volumeSon": 0.3,
+                    "variantes": {
+                        "negative": "Au moins, ça ne s'est pas transformé en dispute.",
+                        "neutre": "Merci d'être resté calme.",
+                        "amicale": "Merci. Je n'avais vraiment pas envie d'une dispute.",
+                        "proche": "Merci d'avoir gérer ça calmement. ça compte beaucoup pour moi."
+                    }
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Reprendre le repas",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Je préfère profiter du moment avec toi."
+                    },
+                    "effet": {
+                        "relationEva": 3,
+                        "confianceEva": 2
+                    },
+                    "next": "suiteRepasEvaApresBryan"
+                }
+            ],
+            "effet": {
+                "issueInterventionBryanChapitre6": "calme"
+            }
+        },
+        "evaPoseLimiteRepas": {
+            "dialogues": [
+                {
+                    "personnage": "eva",
+                    "son": "eva",
+                    "volumeSon": 0.3,
+                    "variantes": {
+                        "negative": "Je préfère qu'on continue seuls.",
+                        "neutre": "On avait prévu de manger tous les deux.",
+                        "amicale": "Désolée, Bryan, mais j'aimerais continuer ce repas seule avec {{nomJoueur}}.",
+                        "proche": "Bryan, ce moment était important pour moi. j'aimerais vraiment qu'on reste seuls."
+                    }
+                },
+                {
+                    "personnage": "bryan",
+                    "son": "bryan",
+                    "volumeSon": 0.3,
+                    "variantes": {
+                        "negative": "Très bien.",
+                        "neutre": "D'accord. Je comprends.",
+                        "amicale": "Aucun problème. Bon repas.",
+                        "proche": "Bien sûr. Je vous laisse tranquille."
+                    }
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Bryan s'éloigne de la table."
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Remercier Eva d'avoir été claire",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Merci d'avoir été claire."
+                    },
+                    "effet": {
+                        "confianceEva": 3,
+                        "relationEva": 2
+                    },
+                    "next": "suiteRepasEvaApresBryan"
+                }
+            ],
+            "effet": {
+                "issueInterventionBryanChapitre6": "limite"
+            }
+        },
+        "bryanQuitteRepas": {
+            "dialogues": [
+                {
+                    "personnage": "bryan",
+                    "son": "bryan",
+                    "volumeSon": 0.3,
+                    "variantes": {
+                        "negative": "Laisse tomber.",
+                        "neutre": "D'accord. Je vous  laisse.",
+                        "amicale": "D'accors. On en reparlera calmement.",
+                        "proche": "Ce n'est rien. Profitez de votre repas."
+                    }
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Bryan finit par s'éloigner."
+                },
+                {
+                    "personnage": "eva",
+                    "son": "eva",
+                    "volumeSon": 0.3,
+                    "variantes": {
+                        "negative": "Je déteste ce genre de situation.",
+                        "neutre": "J'espère que ça ne recommencera pas.",
+                        "amicale": "Je suis contente que tu aies reconnu ton erreur.",
+                        "proche": "Merci d'avoir désamorcé la situation."
+                    }
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Reprendre calmement la conversation.",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Je préfère qu'on profite du temps qu'il nous reste."
+                    },
+                    "effet": {
+                        "confianceEva": 2,
+                        "relationEva": 2
+                    },
+                    "next": "suiteRepasEvaApresBryan"
+                }
+            ],
+            "effet": {
+                "issueInterventionBryanChapitre6": "excuses"
+            }
+        },
+        "evaMetFinRepas": {
+            "dialogues": [
+                {
+                    "personnage": "eva",
+                    "son": "eva",
+                    "volumeSon": 0.3,
+                    "variantes": {
+                        "negative": "Je crois que je vais partir.",
+                        "neutre": "Je préfère arrêter le repas ici.",
+                        "amicale": "Je suis désoler, mais je n'ai plus envie de continuer ce repas.",
+                        "proche": "Ce moment comptait vraiment pour moi. Je suis déçue que tu aies choisi de le transformer en conflit."
+                    }
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Eva rassemble ses affaires et quitte la table."
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "La laisser partir",
+                    "message": {
+                        "personnage": "narrateur",
+                        "texte": "{{nomJoueur}} reste seul à la table, conscient d'avoir aggravé la situation."
+                    },
+                    "effet": {
+                        "repasEvaRate": true
+                    },
+                    "next": "finChapitre6Froide"
+                }
+            ],
+            "effet": {
+                "issueInterventionBryanChapitre6": "conflit"
+            }
+        },
+        "suiteRepasEvaCalme": {
+            "dialogues": [
+                {
+                    "personnage": "narrateur",
+                    "texte": "Le repas se poursuit sans interruption."
+                }
+            ],
+            "choix": [],
+            "next": "routeRepriseEva"
+        },
+        "suiteRepasEvaApresBryan": {
+            "dialogues": [
+                {
+                    "personnage": "narrateur",
+                    "texte": "Bryan s'est éloigné. Vous reprenez vos couverts, et l'atmosphère met un moment à se détendre."
+                },
+                {
+                    "personnage": "eva",
+                    "texte": "Mersi d'avoir fini par m'écouter. J'ai besoin que ça se voie aussi la prochaine fois.",
+                    "son": "eva",
+                    "volumeSon": 0.3,
+                    "condition": {
+                        "variable": "issueInterventionBryanChapitre6",
+                        "operateur": "===",
+                        "valeur": "excuses"
+                    }
+                },
+                {
+                    "personnage": "eva",
+                    "texte": "On peut continuer notre repas.",
+                    "son": "eva",
+                    "volumeSon": 0.3,
+                    "condition": {
+                        "variable": "issueInterventionBryanChapitre6",
+                        "operateur": "!==",
+                        "valeur": "excuses"
+                    }
+                }
+            ],
+            "choix": [],
+            "musique": "repas_eva",
+            "volumeMusique": 0.5,
+            "next": "routeRepriseEva"
+        },
+        "finRepasEva": {
+            "dialogues": [
+                {
+                    "personnage": "narrateur",
+                    "texte": "Eva  regarde l'heure sur son téléphone."
+                },
+                {
+                    "personnage": "eva",
+                    "texte": "Il faut qu'on y aille. Merci d'être venu.",
+                    "son": "eva",
+                    "volumeSon": 0.3
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Vous réglez chacun votre repas, puis vous récupérez vous affaires."
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Retourner à l'unicersité avec Eva",
+                    "message": {
+                        "personnage": "narrateur",
+                        "texte": "Vous quittez le restaurant ensemble."
+                    },
+                    "effet": {
+                        "repasEvaReussi": true,
+                        "repasEvaRate": false,
+                        "bilanRepasChapitre6": "individuelTermine"
+                    },
+                    "next": "finChapitre6"
+                }
+            ]
+        },
+        "arriveeRepasGroupe": {
+            "dialogues": [
+                {
+                    "personnage": "narrateur",
+                    "texte": "à midi, tu rejoins le restaurant. Eva, oé, émelyne et Bryan ont trouvé une grande table.",
+                    "galerie": "chap6MomentGroupe"
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Tu avais préféré partager ce déjeuner avec tout le groupe plutôt que rester en tête-à-tête. C'est bien ce qui a été organisé.",
+                    "condition": {
+                        "variable": "origineRepasChapitre6",
+                        "operateur": "===",
+                        "valeur": "groupeApresIndividuel"
+                    }
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "L'invitation de la veille a réuni tout le monde pour cette pause.",
+                    "condition": {
+                        "variable": "origineRepasChapitre6",
+                        "operateur": "===",
+                        "valeur": "groupeDirect"
+                    }
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Le repas avec le groupe a bien été confirmé la veille.",
+                    "condition": {
+                        "variable": "origineRepasChapitre6",
+                        "operateur": "===",
+                        "valeur": "groupeOrigineInconnue"
+                    }
+                },
+                {
+                    "personnage": "emelyne",
+                    "texte": "Au fait, moi c' est émelyne. On n'a peut-ête pas encore vraiment eu le temps de se  présenter.",
+                    "condition": {
+                        "variable": "rencontreEmelyne",
+                        "operateur": "!==",
+                        "valeur": true
+                    },
+                    "effet": {
+                        "rencontreEmelyne": true
+                    }
+                },
+                {
+                    "personnage": "zoe",
+                    "texte": "Il reste de la place. Installe-toi avant que Bryan nous distribue un ordre du jour.",
+                    "son": "zoe",
+                    "volumeSon": 0.3
+                },
+                {
+                    "personnage": "bryan",
+                    "texte": "J'ai seulement demandé si on avait tous commandé.",
+                    "son": "bryan",
+                    "volumeSon": 0.3
+                },
+                {
+                    "personnage": "eva",
+                    "texte": "Salut, {{nomJoueur}}. Viens, on vient juste d'arriver.",
+                    "son": "eva",
+                    "volumeSon": 0.3
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "T'assoir près d'Eva",
+                    "message": {
+                        "personnage": "narrateur",
+                        "texte": "{{nomJoueur}} choisit la place près d'Eva."
+                    },
+                    "condition": {
+                        "variable": "confianceEva",
+                        "operateur": ">=",
+                        "valeur": 3
+                    },
+                    "effet": {
+                        "relationEva": 2,
+                        "placeRepasGroupeChapitre6": "eva"
+                    },
+                    "next": "discussionRepasGroupe"
+                },
+                {
+                    "texte": "T'assoir près d'Emelyne",
+                    "message": {
+                        "personnage": "narrateur",
+                        "texte": "{{nomJoueur}} choisit la place près d'Emelyne."
+                    },
+                    "effet": {
+                        "relationEmelyne": 2,
+                        "placeRepasGroupeChapitre6": "emelyne"
+                    },
+                    "next": "discussionRepasGroupe"
+                },
+                {
+                    "texte": "T'assoir près de Bryan",
+                    "message": {
+                        "personnage": "narrateur",
+                        "texte": "{{nomJoueur}} choisit la place près de Bryan."
+                    },
+                    "effet": {
+                        "relationBryan": 2,
+                        "placeRepasGroupeChapitre6": "bryan"
+                    },
+                    "next": "discussionRepasGroupe"
+                },
+                {
+                    "texte": "T'assoir près de Zoé",
+                    "message": {
+                        "personnage": "narrateur",
+                        "texte": "{{nomJoueur}} choisit la place près de Zoé."
+                    },
+                    "effet": {
+                        "relationZoe": 2,
+                        "placeRepasGroupeChapitre6": "zoe"
+                    },
+                    "next": "discussionRepasGroupe"
+                }
+            ],
+            "musique": "chapitre6",
+            "volumeMusique": 0.5,
+            "fond": "restaurant_groupe",
+            "ambiance": "restaurant",
+            "volumeAmbiance": 0.85
+        },
+        "discussionRepasGroupe": {
+            "dialogues": [
+                {
+                    "personnage": "zoe",
+                    "son": "zoe",
+                    "volumeSon": 0.3,
+                    "variantes": {
+                        "negative": "Il faut choisir un sujet.",
+                        "neutre": "J'ai une question importante.",
+                        "amicale": "J'ai une question extrèmement importante.",
+                        "proche": "J'ai préparer une question capable de détruire définitivement notre groupe."
+                    }
+                },
+                {
+                    "personnage": "emelyne",
+                    "son": "emelyne",
+                    "volumeSon": 0.3,
+                    "variantes": {
+                        "negative": "ça commence mal.",
+                        "neutre": "Je sens déjà que c'est une mauvaise idée.",
+                        "amicale": "Quand tu précises  que c'est importent. C'est généralement inquiétant.",
+                        "proche": "Je propose qu'on l'empêche de parler avant qu'il ne soit trop tard."
+                    }
+                },
+                {
+                    "personnage": "zoe",
+                    "son": "zoe",
+                    "volumeSon": 0.3,
+                    "variantes": {
+                        "negative": "Quel est le pire défaut de la personne à votre droite ?",
+                        "neutre": "Quel est le pire défaut de la personne assise à votre droite ?",
+                        "amicale": "Quel est le défaut le plus insupportable de la personne à votre droite ?",
+                        "proche": "Quel est le défaut secret de la personne à vortre droite ? Soyez cruel, mais honnêtes."
+                    }
+                },
+                {
+                    "personnage": "bryan",
+                    "son": "bryan",
+                    "volumeSon": 0.3,
+                    "variantes": {
+                        "negative": "Je refuse",
+                        "neutre": "Je pense que personne ne devrait répondre.",
+                        "amicale": "Je suis presque certain que cette  question va mal finir.",
+                        "proche": "On peut encore sauver ce repas en faisant semblant de ne pas avoir entendu."
+                    }
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Joueur le jeu sans être blessant",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Je dirais surtout qu'on ne se connaît pas encore assez pour répondre sérieusement."
+                    },
+                    "effet": {
+                        "confianceEva": 2,
+                        "confianceEmelyne": 2,
+                        "confianceBryan": 2,
+                        "relationZoe": 1,
+                        "confianceZoe": 1,
+                        "reactionJeuGroupeChapitre6": "prudence"
+                    },
+                    "next": "reactionsRepasGroupe"
+                },
+                {
+                    "texte": "Taquiner Zoé",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Le pire défaut de Zoé, c'est qu'elle pose ce genre de question pendant qu'on mange."
+                    },
+                    "effet": {
+                        "relationZoe": 3,
+                        "humour": 1,
+                        "confianceZoe": 1,
+                        "reactionJeuGroupeChapitre6": "taquinerie"
+                    },
+                    "next": "reactionsRepasGroupe"
+                },
+                {
+                    "texte": "Complimenter discrètement Eva",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Je n'ai pas encore trouvé de défaut vraiment gênant chez Eva."
+                    },
+                    "effet": {
+                        "relationEva": 3,
+                        "audace": 1,
+                        "confianceEva": 1,
+                        "reactionJeuGroupeChapitre6": "compliment"
+                    },
+                    "next": "reactionsRepasGroupe"
+                },
+                {
+                    "texte": "Défendre Bryan",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Bryan a peut-être raison. on peut éviter de transformer le repas en règlement de comptes."
+                    },
+                    "effet": {
+                        "relationBryan": 3,
+                        "confianceBryan": 2,
+                        "reactionJeuGroupeChapitre6": "bryan"
+                    },
+                    "next": "reactionsRepasGroupe"
+                }
+            ]
+        },
+        "finRepasGroupe": {
+            "dialogues": [
+                {
+                    "personnage": "narrateur",
+                    "texte": "Eva regarde l'heure. Il est bientôt treize heure, il faut repartir vers l'université."
+                },
+                {
+                    "personnage": "zoe",
+                    "texte": "Je proteste officiellement contre la durée des pauses du midi.",
+                    "son": "zoe",
+                    "volumeSon": 0.3
+                },
+                {
+                    "personnage": "bryan",
+                    "texte": "Tu peux rédiger ta réclamation en marcahnt.",
+                    "son": "bryan",
+                    "volumeSon": 0.3
+                },
+                {
+                    "personnage": "emelyne",
+                    "texte": "Je relirait les arguments. Pas vingt pages.",
+                    "son": "emelyne",
+                    "volumeSon": 0.3
+                },
+                {
+                    "personnage": "eva",
+                    "texte": "Allez, on y va. On finira la discussion une autre fois.",
+                    "son": "eva",
+                    "volumeSon": 0.3
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Vous réglez vos repas et reprenez vos affaires."
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Retourner en cours avec  le groupe",
+                    "message": {
+                        "personnage": "narrateur",
+                        "texte": "Vous quittez le restaurant ensemble."
+                    },
+                    "effet": {
+                        "repasGroupeReussi": true,
+                        "bilanRepasChapitre6": "groupeTermine"
+                    },
+                    "next": "finChapitre6"
+                }
+            ]
+        },
+        "finChapitre6Froide": {
+            "dialogues": [
+                {
+                    "personnage": "narrateur",
+                    "texte": "Le repas s'est terminé beaucoup plutôt que prévu."
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "l'intervention de Bryan et la réaction de {{nomJoueur}} ont profondément déçu Eva."
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Il faudra probablement regagenr sa confiance."
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Tu termines ta pause sans elle. Le fait d'avoir appris des choses sur Eva ne dispense pas de respecter ce qu'elle vient de demander."
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Vous reprendrez les cours cet après-mmidi. Aucun message ni aucune promesse ne règle cette tension à sa place."
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Chapitre 6 terminé."
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Continuer vers le chapitre 7",
+                    "message": {
+                        "personnage": "narrateur",
+                        "texte": "Les  semaines suivantes vous mèneront jusqu'aux vacances."
+                    },
+                    "next": "chapitre7"
+                }
+            ],
+            "fond": "restaurant",
+            "ambiance": "restaurant",
+            "volumeAmbiance": 0.85,
+            "effet": {
+                "repasEvaRate": true,
+                "repasEvaReussi": false,
+                "repasGroupeReussi": false,
+                "evaFroideApresChapitre6": true,
+                "bilanRepasChapitre6": "froid"
+            }
+        },
+        "routeTypeRepasEva": {
+            "dialogues": [],
+            "choix": [],
+            "conditions": [
+                {
+                    "si": {
+                        "variable": "repasEvaTresProche",
+                        "operateur": "===",
+                        "valeur": true
+                    },
+                    "next": "memoriserRepasTresProche"
+                },
+                {
+                    "si": {
+                        "relationEva": {
+                            "min": 32
+                        },
+                        "confianceEva": {
+                            "min": 31
+                        }
+                    },
+                    "next": "memoriserRepasProche"
+                },
+                {
+                    "sinon": "memoriserRepasAmical"
+                }
+            ]
+        },
+        "memoriserRepasTresProche": {
+            "dialogues": [],
+            "choix": [],
+            "effet": {
+                "typeRepasChapitre6": "tresProche",
+                "origineRepasChapitre6": "individuel"
+            },
+            "next": "arriveeRepasEva"
+        },
+        "memoriserRepasProche": {
+            "dialogues": [],
+            "choix": [],
+            "effet": {
+                "typeRepasChapitre6": "proche",
+                "origineRepasChapitre6": "individuel"
+            },
+            "next": "arriveeRepasEva"
+        },
+        "routeOrigineGroupe": {
+            "dialogues": [],
+            "choix": [],
+            "conditions": [
+                {
+                    "si": {
+                        "variable": "evaRapprochementChapitre5",
+                        "operateur": "!==",
+                        "valeur": true
+                    },
+                    "next": "groupeInvitationDirecte"
+                },
+                {
+                    "si": {
+                        "relationEva": {
+                            "min": 17
+                        },
+                        "confianceEva": {
+                            "min": 16
+                        }
+                    },
+                    "next": "groupeApresPropositionIndividuelle"
+                },
+                {
+                    "si": {
+                        "relationEva": {
+                            "min": 16
+                        },
+                        "confianceEva": {
+                            "min": 17
+                        }
+                    },
+                    "next": "groupeOrigineIndeterminee"
+                },
+                {
+                    "sinon": "groupeInvitationDirecte"
+                }
+            ]
+        },
+        "groupeInvitationDirecte": {
+            "dialogues": [],
+            "choix": [],
+            "effet": {
+                "typeRepasChapitre6": "groupe",
+                "origineRepasChapitre6": "groupeDirect"
+            },
+            "next": "arriveeRepasGroupe"
+        },
+        "groupeApresPropositionIndividuelle": {
+            "dialogues": [],
+            "choix": [],
+            "effet": {
+                "typeRepasChapitre6": "groupe",
+                "origineRepasChapitre6": "groupeApresIndividuel"
+            },
+            "next": "arriveeRepasGroupe"
+        },
+        "routeOrigineRefus": {
+            "dialogues": [],
+            "choix": [],
+            "conditions": [
+                {
+                    "si": {
+                        "relationEva": {
+                            "min": 16
+                        },
+                        "confianceEva": {
+                            "min": 16
+                        },
+                        "evaRapprochementChapitre5": true
+                    },
+                    "next": "dejeunerRefusIndividuel"
+                },
+                {
+                    "sinon": "dejeunerRefusGroupe"
+                }
+            ]
+        },
+        "routeConversationEva": {
+            "dialogues": [],
+            "choix": [],
+            "conditions": [
+                {
+                    "si": {
+                        "relationEva": {
+                            "min": 45
+                        },
+                        "confianceEva": {
+                            "min": 45
+                        },
+                        "typeRepasChapitre6": "tresProche"
+                    },
+                    "next": "repasTresProcheEva"
+                },
+                {
+                    "si": {
+                        "relationEva": {
+                            "min": 30
+                        },
+                        "confianceEva": {
+                            "min": 30
+                        },
+                        "typeRepasChapitre6": "proche"
+                    },
+                    "next": "repasProcheEva"
+                },
+                {
+                    "si": {
+                        "variable": "typeRepasChapitre6",
+                        "operateur": "===",
+                        "valeur": "amical"
+                    },
+                    "next": "repasAmicalEva"
+                },
+                {
+                    "sinon": "evaRetrouveRythme"
+                }
+            ]
+        },
+        "evaRetrouveRythme": {
+            "dialogues": [
+                {
+                    "personnage": "eva",
+                    "texte": "J'avais envie de ce déjeuner, mais aujourd'hui je préfère commencer par des choses simples.",
+                    "son": "eva",
+                    "volumeSon": 0.3
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Tu prends sa réserve comme elle vient. L'invitation ne l'oblige pas à se livrer davantage."
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Respecter ce rythme",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "On peut juste manger et discuter tranquillement."
+                    },
+                    "effet": {
+                        "tonRepasEvaChapitre6": "simple"
+                    },
+                    "next": "repasAmicalEva"
+                }
+            ]
+        },
+        "repasAmicalEva": {
+            "dialogues": [
+                {
+                    "personnage": "eva",
+                    "texte": "Je me rends compte qu'on se voit souvent entre deux cours. On connaît mieux nos horaires que nos habitudes.",
+                    "son": "eva",
+                    "volumeSon": 0.3
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Elle décale le menu pour que vous puissiez vous voir sans vous pencher."
+                },
+                {
+                    "personnage": "eva",
+                    "texte": "Par quoi tu commencerais pour connaître quelqu'un, sans lui demander toute sa vie ?"
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Lui demander à quoi ressemble une bonne pause",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Quand tu as une heure rien qu'à toi, qu'est-ce que tu en fais ?"
+                    },
+                    "effet": {
+                        "sujetEvaChapitre6": "pause"
+                    },
+                    "next": "evaPauseOrdinaire"
+                },
+                {
+                    "texte": "Lui demander ce qui la fait rire",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Qu'est-ce qui te fait rire, en dehors des histoires de Zoé ?"
+                    },
+                    "effet": {
+                        "sujetEvaChapitre6": "humour"
+                    },
+                    "next": "evaHumourOrdinaire"
+                },
+                {
+                    "texte": "Commencer par parler de toi",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Moi, j'aime avoir un moment sans devoir courir. Même si je finis souvent par regarder l'heure."
+                    },
+                    "effet": {
+                        "partageJoueurChapitre6": "calme",
+                        "sujetEvaChapitre6": "pause",
+                        "confianceEva": 1
+                    },
+                    "next": "evaPauseOrdinaire"
+                }
+            ]
+        },
+        "evaPauseOrdinaire": {
+            "dialogues": [
+                {
+                    "personnage": "eva",
+                    "texte": "J'aime marcher un peu sans préparer tout le trajet. parfois je fais juste le tour du quartier avent de rentrer.",
+                    "son": "eva",
+                    "volumeSon": 0.3,
+                    "effet": {
+                        "infoEvaPauseSansProgramme": true
+                    }
+                },
+                {
+                    "personnage": "systeme",
+                    "texte": "Nouvelle information sur Eva",
+                    "son": "systeme",
+                    "volumeSon": 0.3
+                },
+                {
+                    "personnage": "eva",
+                    "texte": "Ce n'est pas tès spectaculaire comme réponse."
+                },
+                {
+                    "personnage": "eva",
+                    "texte": "Mais si on me demaande se qu'on va faire à chaque minute, ça ne ressemble plus vraiment à une pause.",
+                    "condition": {
+                        "relationEva": {
+                            "min": 20
+                        },
+                        "confianceEva": {
+                            "min": 20
+                        }
+                    }
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Elle attend ton avis, sans chercher à te convaincre d'aimer la même chose."
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Partager ce goût pour les pauses libres",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "ça me plaît aussi, de ne pas devoir rentabiliser chaque minutes."
+                    },
+                    "effet": {
+                        "confianceEva": 1,
+                        "partageJoueurChapitre6": "calme"
+                    },
+                    "next": "evaReponseHabitudes"
+                },
+                {
+                    "texte": "Dire que tu préfères prévoir",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Je suis plus à l'aise avec un petit programme. Je crois que je passerais la balade à choisir où aller."
+                    },
+                    "effet": {
+                        "partageJoueurChapitre6": "organisation"
+                    },
+                    "next": "evaReponseHabitudes"
+                },
+                {
+                    "texte": "Lui demander aussi ce qui la fait rire",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Et quand tu veux rire un peu, tu cherche plutôt quoi ?"
+                    },
+                    "effet": {
+                        "sujetEvaChapitre6": "humour"
+                    },
+                    "next": "evaHumourOrdinaire"
+                }
+            ]
+        },
+        "evaHumourOrdinaire": {
+            "dialogues": [
+                {
+                    "personnage": "eva",
+                    "texte": "Souvent, ce sont les petits détails. Quelqu'un qui est très organisé et qui cherche son stylo pendant cinq minutes, par exemple.",
+                    "son": "eva",
+                    "volumeSon": 0.3,
+                    "effet": {
+                        "infoEvaHumourObservation": true
+                    }
+                },
+                {
+                    "personnage": "systeme",
+                    "texte": "Nouvelle information sur Eva",
+                    "son": "eva",
+                    "volumeSon": 0.3
+                },
+                {
+                    "personnage": "eva",
+                    "texte": "Je préfère quond on peut rire avec la personne. Si elle a l'air gênée, la blague ne m'amuse plus."
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Elle regarde le stylo que tu viens de sortir de ta poche. Puis le deuxième, que tu avais oublié dans ton sac."
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Rire de toi aussi",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "C'est un système de secours. très élaboré."
+                    },
+                    "effet": {
+                        "relationEva": 1,
+                        "humour": 1,
+                        "partageJoueurChapitre6": "humour"
+                    },
+                    "next": "evaReponseHabitudes"
+                },
+                {
+                    "texte": "Reconnaître que tu préfère un autre humour",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Je ris plus facilement à une blaque absurde. Il faudra que je t'en trouve une bonne."
+                    },
+                    "effet": {
+                        "partageJoueurChapitre6": "absurde"
+                    },
+                    "next": "evaReponseHabitudes"
+                },
+                {
+                    "texte": "Préciser que tu n'aimes pas être taquiné longtemps",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "ça me fait rire aussi, tan qu'on n'y revient pas tout le repas."
+                    },
+                    "effet": {
+                        "partageJoueurChapitre6": "limite"
+                    },
+                    "next": "evaReponseHabitudes"
+                }
+            ]
+        },
+        "evaReponseHabitudes": {
+            "dialogues": [
+                {
+                    "personnage": "eva",
+                    "texte": "Alors on pourra parfois marcher sans décider, et parfois savoir où on va.",
+                    "son": "eva",
+                    "volumeSon": 0.3,
+                    "condition": {
+                        "variable": "partageJoueurChapitre6",
+                        "operateur": "===",
+                        "valeur": "organisation"
+                    }
+                },
+                {
+                    "personnage": "eva",
+                    "texte": "Je te laisse le temps de la trouver. Je jugerais sur pièce.",
+                    "son": "eva",
+                    "volumeSon": 0.3,
+                    "condition": {
+                        "variable": "partageJoueurChapitre6",
+                        "operateur": "===",
+                        "valeur": "absurde"
+                    }
+                },
+                {
+                    "personnage": "eva",
+                    "texte": "D'accord. La blague s'arrête là.",
+                    "son": "eva",
+                    "volumeSon": 0.3,
+                    "condition": {
+                        "variable": "partageJoueurChapitre6",
+                        "operateur": "===",
+                        "valeur": "limite"
+                    }
+                },
+                {
+                    "personnage": "eva",
+                    "texte": "Je note. on a au moins un point commun.",
+                    "son": "eva",
+                    "volumeSon": 0.3,
+                    "condition": {
+                        "variable": "partageJoueurChapitre6",
+                        "operateur": "===",
+                        "valeur": "calme"
+                    }
+                },
+                {
+                    "personnage": "eva",
+                    "texte": "Très élaboré, oui. Je suis impressionnée.",
+                    "son": "eva",
+                    "volumeSon": 0.3,
+                    "condition": {
+                        "variable": "partageJoueurChapitre6",
+                        "operateur": "===",
+                        "valeur": "humour"
+                    }
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Vos plats arrivent. La conversation continue autour de détails ordinaires, mais ils ont maintenant quelque chose de personnel."
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Lui laisser poser une question",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Et toi, qu'est-ce que tu voudrais savoir ?"
+                    },
+                    "next": "evaQuestionAmicale"
+                }
+            ]
+        },
+        "evaQuestionAmicale": {
+            "dialogues": [
+                {
+                    "personnage": "eva",
+                    "texte": "Quand tu rencontres des gens, tu préfère parler tout de suite ou observer d'abord ?",
+                    "son": "eva",
+                    "volumeSon": 0.3
+                },
+                {
+                    "personnage": "eva",
+                    "texte": "Moi, j'observe? ça ne veut pas forcément dire que je m'ennuie."
+                },
+                {
+                    "personnage": "systeme",
+                    "texte": "Nouvelle information sur Eva",
+                    "son": "systeme",
+                    "volumeSon": 0.3
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Dire que tu observes aussi",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "J'ai souvent besoin d'un peu de temps avant de trouver ma place."
+                    },
+                    "effet": {
+                        "partageJoueurChapitre6": "observe",
+                        "confianceEva": 1
+                    },
+                    "next": "verificationInterventionBryan"
+                },
+                {
+                    "texte": "Dire que tu vas facilement vers les autres",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Je parle assez vite? Mais je peux laisser plus de place aux silences."
+                    },
+                    "effet": {
+                        "partageJoueurChapitre6": "vaVersAutres",
+                        "confianceEva": 1
+                    },
+                    "next": "verificationInterventionBryan"
+                }
+            ]
+        },
+        "repasProcheEva": {
+            "dialogues": [
+                {
+                    "personnage": "eva",
+                    "texte": "Ce que j'aime dans le fait de manger à deux, c'est de pouvoir finir une idée. Dans le  groupe, on passe vite à la suivante.",
+                    "son": "eva",
+                    "volumeSon": 0.3
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Elle ne consulte pas son téléphone lorque celui-ci vibre dans sa poche."
+                },
+                {
+                    "personnage": "eva",
+                    "texte": "Je me rends compte que j'ai parfois l'air sûr de moi alors que je cherche encore comment dire les choses."
+                },
+                {
+                    "personnage": "systeme",
+                    "texte": "Nouvelle information sur Eva",
+                    "son": "eva",
+                    "volumeSon": 0.3
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Lui demander comment l'écouter dans ces moments",
+                    "message": {
+                        "personnage": "eva",
+                        "texte": "Qu'est-ce qui t'aide quand tu cherches encore tes mots ?"
+                    },
+                    "effet": {
+                        "sujetEvaChapitre6": "ecoute"
+                    },
+                    "next": "evaTempsPourRepondre"
+                },
+                {
+                    "texte": "Parler de ce qu'elle aimerais construire",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Et en dehors des cours, tu as une idée de ce que tu aimerais pour plus tard ?"
+                    },
+                    "effet": {
+                        "sujetEvaChapitre6": "avenir"
+                    },
+                    "next": "evaParleAvenir"
+                },
+                {
+                    "texte": "Proposer une pause plus légère",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "On peut aussi se raconter des choses simples, si tu as envie de souffler."
+                    },
+                    "effet": {
+                        "tonRepasEvaChapitre6": "simple"
+                    },
+                    "next": "evaLegerChoisi"
+                }
+            ]
+        },
+        "evaTempsPourRepondre": {
+            "dialogues": [
+                {
+                    "personnage": "eva",
+                    "texte": "Qu'on me laisse finir. «Je peux dire je ne sais pas » parce que je cherche encore, pas parce que je veux qu'on choisisse pour moi.",
+                    "son": "eva",
+                    "volumeSon": 0.3,
+                    "effet": {
+                        "infoEvaBesoinTempsPourRepondre": true
+                    }
+                },
+                {
+                    "personnage": "systeme",
+                    "texte": "Nouvelle information sur Eva",
+                    "son": "systeme",
+                    "volumeSon": 0.3
+                },
+                {
+                    "personnage": "eva",
+                    "texte": "Et parfois, j'ai juste besoin qu'on m'écoute. Une solution tout de  suite, même gentille, ça peut me donner l'impression d'avoir mal posé mon problème.",
+                    "son": "eva",
+                    "volumeSon": 0.3,
+                    "effet": {
+                        "infoEvaBesoinEcouteSansSolution": true
+                    },
+                    "condition": {
+                        "relationEva": {
+                            "min": 30
+                        },
+                        "confianceEva": {
+                            "min": 30
+                        }
+                    }
+                },
+                {
+                    "personnage": "eva",
+                    "texte": "Par exemple, quand un cours me décourage, j'aimerais pouvoir le dire avant qu'on m'explique comment mieux travailler."
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Reformuler sans décider pour elle",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Je peux te demander si tu veux un avis ou si tu as surtout besoin de parler."
+                    },
+                    "effet": {
+                        "confianceEva": 2
+                    },
+                    "next": "evaEcouteReconnue"
+                },
+                {
+                    "texte": "Partager une difficulté semblable",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Je fais parfois l'inverse : je propose une solution parce que je ne sais pas quoi répondre."
+                    },
+                    "effet": {
+                        "confianceEva": 1,
+                        "partageJoueurChapitre6": "solutions"
+                    },
+                    "next": "evaEcouteReconnue"
+                },
+                {
+                    "texte": "Insister sur  ton envie de l'aider",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Je comprends, mais si je connais la solution, c'est dommage de  ne pas te la donner."
+                    },
+                    "effet": {
+                        "confianceEva": -1
+                    },
+                    "next": "evaRectifieEcoute"
+                }
+            ]
+        },
+        "evaEcouteReconnue": {
+            "dialogues": [
+                {
+                    "personnage": "eva",
+                    "texte": "Oui. Me poser la question, ça m'aiderait.",
+                    "son": "eva",
+                    "volumeSon": 0.3
+                },
+                {
+                    "personnage": "eva",
+                    "texte": "Et je peux aussi te dire ce dont j'ai besoin, au lieu d'attendre que tu  le devines."
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Vous échangez un exemple chacun. Elle revient sur un exercice difficile, sans transformer le déjeuner en séance de travail."
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Continuer à son rythme",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "ça me va. On peut essayer comme ça."
+                    },
+                    "next": "verificationInterventionBryan"
+                }
+            ]
+        },
+        "evaRectifieEcoute": {
+            "dialogues": [
+                {
+                    "personnage": "eva",
+                    "texte": "Tu peux me la proposer. Ce que je te demande, c'est de me laisser choisir si j'ai envie de  l'entendre maintenant.",
+                    "son": "eva",
+                    "volumeSon": 0.3
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Sa voix reste calme, mais elle tient à ce que la différence soit comprise."
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Accepter la distinction",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "D'accord. Je te demanderai avant."
+                    },
+                    "effet": {
+                        "confianceEva": 1
+                    },
+                    "next": "evaEcouteReconnue"
+                },
+                {
+                    "texte": "Revenir à quelque chose de léger",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Je crois qu'on ne le vit pas pareil. On peut en rester là pour le moment."
+                    },
+                    "effet": {
+                        "tonRepasEvaChapitre6": "reserve"
+                    },
+                    "next": "evaLegerChoisi"
+                }
+            ]
+        },
+        "evaLegerChoisi": {
+            "dialogues": [
+                {
+                    "personnage": "eva",
+                    "texte": "Oui. Je n'ai pas envie que ce repas devienne un entretien.",
+                    "son": "eva",
+                    "volumeSon": 0.3
+                },
+                {
+                    "personnage": "eva",
+                    "texte": "Une pause réussie, pour moi, c'est parfois juste marcher un peu sans  décider à l'avance où aller",
+                    "effet": {
+                        "infoEvaPauseSansProgramme": true
+                    }
+                },
+                {
+                    "personnage": "systeme",
+                    "texte": "Nouvelle information sur Eva",
+                    "son": "systeme",
+                    "volumeSon": 0.3
+                },
+                {
+                    "personnage": "eva",
+                    "texte": "Et toi, tu fais quoi pour couper entre deux journées chargées ?"
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Parler de tes propre habitudes",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Je cherche quelque chose de simple, qui me sorte un peu des  cours."
+                    },
+                    "effet": {
+                        "partageJoueurChapitre6": "calme"
+                    },
+                    "next": "verificationInterventionBryan"
+                },
+                {
+                    "texte": "Reconnaître que tu as du mal à décrocher",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "J'ai tendance à continuer de penser à ce qu'il reste à faire."
+                    },
+                    "effet": {
+                        "partageJoueurChapitre6": "organisation"
+                    },
+                    "next": "verificationInterventionBryan"
+                }
+            ]
+        },
+        "repasTresProcheEva": {
+            "dialogues": [
+                {
+                    "personnage": "narrateur",
+                    "texte": "Eva pose son téléphone, écran contre la  table. Elle commence une phrase, puis s'arrête en souriant."
+                },
+                {
+                    "personnage": "eva",
+                    "texte": "J'avais préparé une façon de te dire pourquoi ce déjeuner me faisait envie. Maintenant, elle me paraît un peu trop solennelle.",
+                    "son": "eva",
+                    "volumeSon": 0.3
+                },
+                {
+                    "personnage": "eva",
+                    "texte": "J'aime bien quand on peut se taire quelques secondes sans que je me demande si j'ai dit quelque chose de travers. Avec toi, là, je peux le faire.",
+                    "effet": {
+                        "infoEvaApprecieSilencePartage": true
+                    }
+                },
+                {
+                    "personnage": "systeme",
+                    "texte": "Nouvelle information sur Eva",
+                    "son": "systeme",
+                    "volumeSon": 0.3
+                },
+                {
+                    "personnage": "eva",
+                    "texte": "ça ne veut pas  dire que j'ai envie de tout raconter aujourd'hui. Mais j'ai envie d'être un peu moins sur mes gardes."
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Lui laisser le choix de ce qu'elle veut partager",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Tu peux choisir ce que tu as envie de dire. On a le temps."
+                    },
+                    "effet": {
+                        "confianceEva": 1
+                    },
+                    "next": "conversationPersonnelleEva"
+                },
+                {
+                    "texte": "Parler toi aussi d'une hésitation",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "J'avais peur d'en attendre trop et de te mettre la pression. Je préfére qu'on voie comment on se sent, maintenant."
+                    },
+                    "effet": {
+                        "confianceEva": 1,
+                        "partageJoueurChapitre6": "hesitation"
+                    },
+                    "next": "evaReagitComplimentRepas"
+                },
+                {
+                    "texte": "Préférer garder le moment légert",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Je suis content d'être avec toi. On peut aussi profiter du repas sans chercher à tout expliquer."
+                    },
+                    "effet": {
+                        "tonRepasEvaChapitre6": "simple"
+                    },
+                    "next": "evaLegerChoisi"
+                }
+            ]
+        },
+        "evaConfidencePeur": {
+            "dialogues": [
+                {
+                    "personnage": "narrateur",
+                    "texte": "Eva réfléchit avant de répondre. Tu ne remplis pas le silence à sa place."
+                },
+                {
+                    "personnage": "eva",
+                    "texte": "J'ai peur de compter pour quelqu'un surtout parce qu'il s'est fait une idée de moi. Puis de le décevoir dès que je ne ressemble plus à cette idée.",
+                    "son": "eva",
+                    "volumeSon": 0.3,
+                    "effet": {
+                        "infoEvaPeurMalEtreConnue": true,
+                        "evaAParleDeSesPeurs": true
+                    }
+                },
+                {
+                    "personnage": "systeme",
+                    "texte": "Nouvelle information sur Eva",
+                    "son": "systeme",
+                    "volumeSon": 0.3
+                },
+                {
+                    "personnage": "eva",
+                    "texte": "Parfois je repense logtemps à une phrase. Je me demande si j'ai été trop froide, ou si j'ai laissé croire quelque chose que je ne voulais pas promettre."
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "La remercier sans faire de promesse absolue",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Merci de me le dire. je peux apprendre à te connaître sans te demander d'être toujours la même."
+                    },
+                    "effet": {
+                        "confianceEva": 2,
+                        "relationEva": 1
+                    },
+                    "next": "evaApresConfidence"
+                },
+                {
+                    "texte": "Lui assurer que tu la comprends déjà parfaitement",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Avec moi, tu n'as pas à t'inquiéter. Je te comprends déjà."
+                    },
+                    "effet": {
+                        "confianceEva": -1
+                    },
+                    "next": "evaRefuseIdealisation"
+                }
+            ]
+        },
+        "evaRefuseIdealisation": {
+            "dialogues": [
+                {
+                    "personnage": "eva",
+                    "texte": "Justement... on apprend encore à se connaître. Je préfère que tu me dises quand tu ne comprends pas.",
+                    "son": "eva",
+                    "volumeSon": 0.3
+                },
+                {
+                    "personnage": "eva",
+                    "texte": "Je ne te demande pas une garentie. Je te demande de continuer à m'écouter."
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Reconnaitre que tu es allé trop vite",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Tu as raison. Je voulais te rassurer et j'ai parlé trop vite."
+                    },
+                    "effet": {
+                        "confianceEva": 1
+                    },
+                    "next": "evaApresConfidence"
+                },
+                {
+                    "texte": "Arrêter là les question personnelles",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "D'accord. On peut laisser ça reposer pour aujourd'hui."
+                    },
+                    "effet": {
+                        "tonRepasEvaChapitre6": "reserve"
+                    },
+                    "next": "evaLegerChoisi"
+                }
+            ]
+        },
+        "evaApresConfidence": {
+            "dialogues": [
+                {
+                    "personnage": "eva",
+                    "texte": "ça me pareît plus juste.",
+                    "son": "eva",
+                    "volumeSon": 0.3
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Elle boit une gorgée d'eau, puis te demande comment tu vis, toi, le fait de rencontrer de nouvelles personnes."
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Dire que tu crains aussi d'être mal compris",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "J'ai parfois du mal à dire ce que je veux sans avoir l'air d'en demander trop."
+                    },
+                    "effet": {
+                        "partageJoueurChapitre6": "hesitation",
+                        "confianceEva": 1
+                    },
+                    "next": "verificationInterventionBryan"
+                },
+                {
+                    "texte": "Garder cette partie pour toi",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Je cherche encore comment en parler."
+                    },
+                    "effet": {
+                        "partageJoueurChapitre6": "reserve"
+                    },
+                    "next": "evaRespecteReserveJoueur"
+                }
+            ]
+        },
+        "evaRespecteReserveJoueur": {
+            "dialogues": [
+                {
+                    "personnage": "eva",
+                    "texte": "D'accord. Tu peux aussi garder des choses pour toi.",
+                    "son": "eva",
+                    "volumeSon": 0.3
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Elle ne traite pas sa confidence comme quelque chose que tu devrais lui rendre immédiatement."
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Reprendre le repas",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Merci. ça me fait du bien que tu le  comprennes."
+                    },
+                    "next": "verificationInterventionBryan"
+                }
+            ]
+        },
+        "evaConfianceExpliquee": {
+            "dialogues": [
+                {
+                    "personnage": "eva",
+                    "texte": "Je le remarque surtout quand on n'est pas d'accord. Si je peux dire non sans devoir passer le reste de la journée à rassurer l'autre, je me sens plus libre.",
+                    "son": "eva",
+                    "volumeSon": 0.3,
+                    "effet": {
+                        "infoEvaConfianceDansDesaccord": true
+                    }
+                },
+                {
+                    "personnage": "systeme",
+                    "texte": "Nouvelle information sur Eva",
+                    "son": "systeme",
+                    "volumeSon": 0.3
+                },
+                {
+                    "personnage": "eva",
+                    "texte": "Avec toi, j'ai evie de voir si cette liberté reste là, même quand on se comprend moins facilement.",
+                    "condition": {
+                        "relationEva": {
+                            "min": 45
+                        },
+                        "confianceEva": {
+                            "min": 45
+                        },
+                        "typeRepasChapitre6": "tresProche"
+                    }
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Respecter sa réponse",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Je comprends. On doit pouvoir se dire les chose sans être obligés de tomber d'accord."
+                    },
+                    "effet": {
+                        "confianceEva": 2
+                    },
+                    "next": "verificationInterventionBryan"
+                },
+                {
+                    "texte": "Dire que tu aimerais construire cela avec elle",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "J'aimerais qu'on arrive à se parler comme ça. Je sais que ça se verra surtout dans ce qu'on fera."
+                    },
+                    "effet": {
+                        "confianceEva": 1,
+                        "relationEva": 1
+                    },
+                    "next": "verificationInterventionBryan"
+                }
+            ]
+        },
+        "evaAvenirProche": {
+            "dialogues": [
+                {
+                    "personnage": "eva",
+                    "texte": "Je n'ai pas encore choisi un métier. Je sais surtout que je voudrais essayer des  choses avant de décider que c'est ma voie.",
+                    "son": "eva",
+                    "volumeSon": 0.3,
+                    "effet": {
+                        "evaAParleDeSonAvenir": true
+                    }
+                },
+                {
+                    "personnage": "eva",
+                    "texte": "J'aimerais construire une vie qui me  ressemble, pas seulement choisir ce qui paraît raisonnable sur le papier.",
+                    "effet": {
+                        "infoEvaAvenirLibre": true
+                    }
+                },
+                {
+                    "personnage": "eva",
+                    "texte": "Pour l'instant, je regarde ce qui me plaît dans les cours. ça reste rès concret, et assez flou à la fois."
+                },
+                {
+                    "personnage": "eva",
+                    "texte": "Et toi, tu cherche encore ou tu as déjà une direction ?"
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Dire que tu cherche encore",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Je cherche encore. Je préfère découvrir ce qui me convient que choisir juste pour avoir  une réponse."
+                    },
+                    "effet": {
+                        "partageJoueurChapitre6": "recherche",
+                        "confianceEva": 1
+                    },
+                    "next": "evaAvenirEchange"
+                },
+                {
+                    "texte": "Dire que tu aimes avoir une direction",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "J'aime avoir un cap, même si je peux le changer. ça m'aide à commencer."
+                    },
+                    "effet": {
+                        "partageJoueurChapitre6": "organisation"
+                    },
+                    "next": "evaAvenirEchange"
+                }
+            ]
+        },
+        "evaAvenirIntime": {
+            "dialogues": [
+                {
+                    "personnage": "eva",
+                    "texte": "J'aimerais avoir une vie dans laquelle je me sans libre. Pas forcément une vie extraordinaire : une vie où je peux changer d'avis sans croire que j'ai tout raté.",
+                    "son": "eva",
+                    "volumeSon": 0.3,
+                    "effet": {
+                        "evaAParleDeSonAvenir": true
+                    }
+                },
+                {
+                    "personnage": "eva",
+                    "texte": "Quand je pense à l'avenir, j'essaie de distinguer ce que je veux de ce qui ferait seulement une bonne réponse pour les autres.",
+                    "effet": {
+                        "infoEvaAvenirLibre": true
+                    }
+                },
+                {
+                    "personnage": "eva",
+                    "texte": "Je peux dire qu'une possibilité me plaît, puis me demander pendant des jours si je l'ai choisie pour moi. ç a m'agace de ne pas savoir tout de suite."
+                },
+                {
+                    "personnage": "eva",
+                    "texte": "Je n'ai pas  besoin que tu trouves un plan pour moi. ça me fait déjà du  bien de pouvoir le dire."
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Acceuillir ses hésitations",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Tu peux chercher et changer  d'avis."
+                    },
+                    "effet": {
+                        "confianceEva": 2,
+                        "partageJoueurChapitre6": "recherche"
+                    },
+                    "next": "evaAvenirEchange"
+                },
+                {
+                    "texte": "Partager ton besoin de repères",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "J'ai plus  besoin d'un cap que toi, je crois. Mais je comprends que tu veuilles savoir d'où vient ton choix."
+                    },
+                    "effet": {
+                        "confianceEva": 1,
+                        "partageJoueurChapitre6": "organisation"
+                    },
+                    "next": "evaAvenirEchange"
+                }
+            ]
+        },
+        "evaAvenirEchange": {
+            "dialogues": [
+                {
+                    "personnage": "eva",
+                    "texte": "C'est peut-être ça, la  différence : toi, le cap t'aide à avancer. Moi, je dois savoir que je peux encore le déplacer.",
+                    "son": "eva",
+                    "volumeSon": 0.3,
+                    "condition": {
+                        "variable": "partageJoueurChapitre6",
+                        "operateur": "===",
+                        "valeur": "organisation"
+                    }
+                },
+                {
+                    "personnage": "eva",
+                    "texte": "Alors on peut chercher sans se comparer à ceux qui semblent déjà avoir tout décider.",
+                    "son": "eva",
+                    "volumeSon": 0.3,
+                    "condition": {
+                        "variable": "partageJoueurChapitre6",
+                        "operateur": "===",
+                        "valeur": "recherche"
+                    }
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "La discussion revient à ce qui vous plaît cette année. Aucun de vous ne transforme ces envies en promesse."
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Poursuivre le déjeuner",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Oui. On verra ce qui se précise avec le temps."
+                    },
+                    "next": "verificationInterventionBryan"
+                }
+            ]
+        },
+        "evaSujetReserve": {
+            "dialogues": [
+                {
+                    "personnage": "eva",
+                    "texte": "Je préfère ne pas entrer dans ce sujet aujourd'hui.",
+                    "son": "eva",
+                    "volumeSon": 0.3
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Sa réponse reste courte. Tu n'as pas appris ce qu'elle pense de ses peurs ou de son avenir."
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Respecter sa réserve",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "D'accord. Parlon de quelque chose de plus  simple."
+                    },
+                    "effet": {
+                        "tonRepasEvaChapitre6": "reserve"
+                    },
+                    "next": "evaLegerChoisi"
+                }
+            ]
+        },
+        "repriseAmicaleEva": {
+            "dialogues": [
+                {
+                    "personnage": "narrateur",
+                    "texte": "La discussion revient aux petites pauses dont Eva t'a parlé.",
+                    "condition": {
+                        "variable": "infoEvaPauseSansProgramme",
+                        "operateur": "===",
+                        "valeur": true
+                    }
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Eva remarque tes deux stylos, puis retient sa plaisanterie. Elle attend de voir si tu veux la reprendre.",
+                    "condition": {
+                        "variable": "infoEvaHumourObservation",
+                        "operateur": "===",
+                        "valeur": true
+                    }
+                },
+                {
+                    "personnage": "eva",
+                    "texte": "Je préfère ces conversation-là aux question où il faut trouver une réponse impressionnante.",
+                    "son": "eva",
+                    "volumeSon": 0.3
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Reprende un détail que tu as retenu",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Je retiens qu'une bonne pause n'a pasbesoin d'être spetaculaire."
+                    },
+                    "effet": {
+                        "confianceEva": 1
+                    },
+                    "next": "finRepasEva",
+                    "condition": {
+                        "variable": "infoEvaPauseSansProgramme",
+                        "operateur": "===",
+                        "valeur": true
+                    }
+                },
+                {
+                    "texte": "La remercier pour ce déjeuner",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "J'ai aimé décourvir ces petites chose. Merci de m'avoir invité."
+                    },
+                    "effet": {
+                        "relationEva": 1
+                    },
+                    "next": "finRepasEva"
+                },
+                {
+                    "texte": "Proposer de recommencer sans fixer de date",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "ça me ferait plaisir qu'on reprenne un déjeuner comme celui-ci un autre jour."
+                    },
+                    "effet": {
+                        "relationEva": 1
+                    },
+                    "next": "finRepasEva"
+                }
+            ]
+        },
+        "repriseProcheEva": {
+            "dialogues": [
+                {
+                    "personnage": "narrateur",
+                    "texte": "Quand Eva hésite sur la fin d'une phrase, tu lui laisses le temps  de la terminer.",
+                    "condition": {
+                        "variable": "infoEvaBesoinTempsPourRepondre",
+                        "operateur": "===",
+                        "valeur": true
+                    }
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Vous revenez à une idée simple : vous n'avez pas besoin de choisir toute votre vie à cette table.",
+                    "condition": {
+                        "variable": "infoEvaAvenirLibre",
+                        "operateur": "===",
+                        "valeur": true
+                    }
+                },
+                {
+                    "personnage": "eva",
+                    "texte": "Je me sens plus à l'aise quand on peut préciser ce qu'on voulait dire au lieu de rester sur une première impression.",
+                    "son": "eva",
+                    "volumeSon": 0.3
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Reprendre ce qu'elle t'a expliquer",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Je retiens que chercher tes mots ne veut pas  dire me demander de répondre à ta place."
+                    },
+                    "effet": {
+                        "confianceEva": 1
+                    },
+                    "condition": {
+                        "variable": "infoEvaBesoinTempsPourRepondre",
+                        "operateur": "===",
+                        "valeur": true
+                    },
+                    "next": "finRepasEva"
+                },
+                {
+                    "texte": "La remarcier sans prolonger les questions",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Merci pour cette discussion. On peut juste finir de manger maintenant."
+                    },
+                    "effet": {
+                        "confianceEva": 1
+                    },
+                    "next": "finRepasEva"
+                },
+                {
+                    "texte": "Proposer un autre déjeuner",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "On pourra reprendre cette conversation une autre fois, si tu en as envie."
+                    },
+                    "effet": {
+                        "relationEva": 1
+                    },
+                    "next": "finRepasEva"
+                }
+            ]
+        },
+        "repriseTresProcheEva": {
+            "dialogues": [
+                {
+                    "personnage": "eva",
+                    "texte": "Je suis  contente d'avoir pu choisir ce que je te racontais. Et de ne pas avoir dû tout expliquer.",
+                    "son": "eva",
+                    "volumeSon": 0.3
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Ce qu'elle a dit sur les désaccords reste présent dans ta façon de reprendre la conversation.",
+                    "condition": {
+                        "variable": "infoEvaPeurMalEtreConnue",
+                        "operateur": "===",
+                        "valeur": true
+                    }
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Tu retiens son inquiétude sans la transformer en explication de chacun de ses gestes.",
+                    "condition": {
+                        "variable": "infoEvaConfianceDansDesaccord",
+                        "operateur": "===",
+                        "valeur": true
+                    }
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Vus terminez queqlues bouchées en silence. Il reste des choses que vous ne connaissez pas l'un de l'autre."
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Garder ce moment entre vous",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Ce que tu m'as confié reste entre nous."
+                    },
+                    "effet": {
+                        "confianceEva": 1
+                    },
+                    "condition": {
+                        "variable": "evaAParleDeSesPeurs",
+                        "operateur": "===",
+                        "valeur": true
+                    },
+                    "next": "finRepasEva"
+                },
+                {
+                    "texte": "Dire que tu as apprécié ce rythme",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "J'ai aimé ce moment comme il était. On n'a pas besoin d'aller plus vite."
+                    },
+                    "effet": {
+                        "relationEva": 1,
+                        "confianceEva": 1
+                    },
+                    "next": "finRepasEva"
+                },
+                {
+                    "texte": "Lui proposer de reprendre une pause ensemble",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "J'aimerais qu'on retrouve un moment comme ça. On se le proposera quand on en aura envie tous  les deux."
+                    },
+                    "effet": {
+                        "relationEva": 1
+                    },
+                    "next": "finRepasEva"
+                }
+            ]
+        },
+        "repriseEvaReservee": {
+            "dialogues": [
+                {
+                    "personnage": "narrateur",
+                    "texte": "Vous restez sur des sujets simples pendant la fin du repas."
+                },
+                {
+                    "personnage": "eva",
+                    "texte": "Je préfère qu'on en reste là pour les questions personnelles aujourd'hui.",
+                    "son": "eva",
+                    "volumeSon": 0.3
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "La pause peut se terminer correctement sans que vous ayez réglé votre désaccord."
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Respecter sa demande",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "D'accord. Merci de me l'avoir dit."
+                    },
+                    "next": "finRepasEva"
+                }
+            ]
+        },
+        "habitudesRepasGroupe": {
+            "dialogues": [
+                {
+                    "personnage": "eva",
+                    "texte": "Moi, j'aime marcher un peu sans organiser tout le trajet. Pas forcément loin, juste sortir du rytme des cours.",
+                    "son": "eva",
+                    "volumeSon": 0.3,
+                    "effet": {
+                        "infoEvaPauseSansProgramme": true
+                    }
+                },
+                {
+                    "personnage": "systeme",
+                    "texte": "Nouvelle information sur Eva",
+                    "son": "systeme",
+                    "volumeSon": 0.3
+                },
+                {
+                    "personnage": "zoe",
+                    "texte": "J'aime les jeux auxquels  on peut jouer à plusieurs. Même quand on perd, il reste quelque  chose à raconter après. Surtout quand quelqu'un prétend que la manette est responsable.",
+                    "son": "zoe",
+                    "volumeSon": 0.3,
+                    "effet": {
+                        "infoZoeAimeJeuxPartages": true
+                    }
+                },
+                {
+                    "personnage": "systeme",
+                    "texte": "Nouvelle information sur Zoé",
+                    "son": "systeme",
+                    "volumeSon": 0.3
+                },
+                {
+                    "personnage": "emelyne",
+                    "texte": "J'aime lire, mais aussi parler d'un passage avec quelqu'un qui ne l'a pas compris comme moi. On remarque des choses différentes.",
+                    "son": "emelyne",
+                    "volumeSon": 0.3,
+                    "effet": {
+                        "infoEmelyneAimeDiscuterLectures": true
+                    }
+                },
+                {
+                    "personnage": "systeme",
+                    "texte": "Nouvelle information sur emelyne",
+                    "son": "emelyne",
+                    "volumeSon": 0.3
+                },
+                {
+                    "personnage": "bryan",
+                    "texte": "Moi, j'aime refaire quelque chose que j'ai raté jusqu'à comprendre où je me trompe. ça peut être un exercice ou un jeu. Je préfère voir que je progresse.",
+                    "son": "bryan",
+                    "volumeSon": 0.3,
+                    "effet": {
+                        "infoBryanAimeProgresser": true
+                    }
+                },
+                {
+                    "personnage": "systeme",
+                    "texte": "Nouvelle information sur Bryan",
+                    "son": "bryan",
+                    "volumeSon": 0.3
+                },
+                {
+                    "personnage": "zoe",
+                    "texte": "Donc tu es exactement la personne qui va demander une revanche."
+                },
+                {
+                    "personnage": "bryan",
+                    "texte": "Seulement si tu me laisse dire que la manette était responsable."
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Rebondir sur la réponse de ton voisin",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Il y a quelque chose dans ta réponse qui m'intrigue."
+                    },
+                    "next": "routeQuestionVoisinGroupe"
+                },
+                {
+                    "texte": "Partager une habitude avant de poursuivre",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Moi, une bonne pause, c'est quand je peux arreter de regarder ce qu'il me reste à faire."
+                    },
+                    "effet": {
+                        "partageJoueurChapitre6": "calme"
+                    },
+                    "next": "sujetSuiteGroupe"
+                }
+            ]
+        },
+        "questionEvaGroupe": {
+            "dialogues": [
+                {
+                    "personnage": "joueur",
+                    "texte": "Tu préfères ces pauses parce qu'on y parle moins ?"
+                },
+                {
+                    "personnage": "eva",
+                    "texte": "Pas forcément moins. Plus tranquillement, surtout.",
+                    "son": "eva",
+                    "volumeSon": 0.3
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Lui laisser préciser",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Qu'est-ce qui change pour toi ?"
+                    },
+                    "next": "routeDetailEvaGroupe"
+                }
+            ]
+        },
+        "routeDetailEvaGroupe": {
+            "dialogues": [],
+            "choix": [],
+            "conditions": [
+                {
+                    "si": {
+                        "relationEva": {
+                            "min": 16
+                        },
+                        "confianceEva": {
+                            "min": 16
+                        }
+                    },
+                    "next": "detailEvaGroupe"
+                },
+                {
+                    "sinon": "reserveEvaGroupe"
+                }
+            ]
+        },
+        "detailEvaGroupe": {
+            "dialogues": [
+                {
+                    "personnage": "eva",
+                    "texte": "J'aime avoir le temps de finir une idée. Quand je dis que je ne sais pas encore, j'aimerais qu'on attende un peu avant de répondre pour moi.",
+                    "son": "eva",
+                    "volumeSon": 0.3,
+                    "effet": {
+                        "infoEvaBesoinTempsPourRepondre": true
+                    }
+                },
+                {
+                    "personnage": "systeme",
+                    "texte": "Nouvelle information sur Eva",
+                    "son": "systeme",
+                    "volumeSon": 0.3
+                },
+                {
+                    "personnage": "zoe",
+                    "texte": "Je peux essayer de compter jusqu'à trois avant de parler.",
+                    "son": "zoe",
+                    "volumeSon": 0.3
+                },
+                {
+                    "personnage": "eva",
+                    "texte": "Commence par deux. On verra déjà la différence."
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Tenir compte de ce qu'elle vient de dire.",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "D'accord. Je te laisserai le temps de finir."
+                    },
+                    "effet": {
+                        "confianceEva": 1
+                    },
+                    "next": "sujetSuiteGroupe"
+                },
+                {
+                    "texte": "Reconnaître une différence",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "J'ai tendance à réfléchir en parlant. Je n'avais pas pensé que ça pouvait couper ta réflexion."
+                    },
+                    "effet": {
+                        "partageJoueurChapitre6": "vaVersAutres"
+                    },
+                    "next": "sujetSuiteGroupe"
+                }
+            ]
+        },
+        "reserveEvaGroupe": {
+            "dialogues": [
+                {
+                    "personnage": "eva",
+                    "texte": "Je n'ai pas très envie de détailler ça devant toute la table. Dison que j'aime les pauses tranquilles.",
+                    "son": "eva",
+                    "volumeSon": 0.3
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Respecter sa réponse",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "D'accord. On peut changer de sujet."
+                    },
+                    "next": "sujetSuiteGroupe"
+                }
+            ]
+        },
+        "questionZoeGroupe": {
+            "dialogues": [
+                {
+                    "texte": "Pour toi, c'est le jeu qui compte, ou ce qui se passe autour ?",
+                    "personnage": "joueur"
+                },
+                {
+                    "texte": "Les deux. Mais sans les autres, il y a moins de témoins pour mes victoires.",
+                    "son": "zoe",
+                    "volumeSon": 0.3,
+                    "personnage": "zoe"
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Lui demander si elle aime surtout réunir les gens.",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Tu aimes bien être celle qui lance quelque chose, alors ?"
+                    },
+                    "next": "routeDetailZoeGroupe"
+                }
+            ]
+        },
+        "routeDetailZoeGroupe": {
+            "dialogues": [],
+            "choix": [],
+            "conditions": [
+                {
+                    "si": {
+                        "relationZoe": {
+                            "min": 5
+                        },
+                        "confianceZoe": {
+                            "min": 5
+                        }
+                    },
+                    "next": "detailZoeGroupe"
+                },
+                {
+                    "sinon": "reserveZoeGroupe"
+                }
+            ]
+        },
+        "detailZoeGroupe": {
+            "dialogues": [
+                {
+                    "personnage": "zoe",
+                    "texte": "Quand tout le monde hésite à parler, je lance une plaisanterie. J'aime que les gens aient une raison de se répondre et qu'il n'y ait pas quelqu'un qui reste à côté.",
+                    "son": "zoe",
+                    "volumeSon": 0.3,
+                    "effet": {
+                        "infoZoeHumourPourInclure": true
+                    }
+                },
+                {
+                    "personnage": "systeme",
+                    "texte": "Nouvelle information sur Zoé",
+                    "son": "systeme",
+                    "volumeSon": 0.3
+                },
+                {
+                    "personnage": "zoe",
+                    "texte": "Bon parfois la plaisanterie part avant que j'aie vérifier si c'était une bonne idée."
+                },
+                {
+                    "personnage": "emelyne",
+                    "texte": "Nous avions remarqué.",
+                    "son": "emelyne",
+                    "volumeSon": 0.3
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Reconnaître ce qu'elle essaie de faire",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Je comprends mieux pourquoi tu lance autant de sujets."
+                    },
+                    "effet": {
+                        "confianceZoe": 1
+                    },
+                    "next": "sujetSuiteGroupe"
+                },
+                {
+                    "texte": "Lui dire aussi ce qui te met à l'aise",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "J'aime être invité dans  la conversation. J'aime aussi pouvoir passer mon tour."
+                    },
+                    "effet": {
+                        "confianceZoe": 1
+                    },
+                    "next": "zoeAccepteLimiteGroupe"
+                }
+            ]
+        },
+        "zoeAccepteLimiteGroupe": {
+            "dialogues": [
+                {
+                    "personnage": "zoe",
+                    "texte": "D'accord. Invitation à répondre, pas obligation. Je vais essayer de m'en souvenir.",
+                    "son": "zoe",
+                    "volumeSon": 0.3
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Revenir à la discussion",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "ça me va."
+                    },
+                    "next": "sujetSuiteGroupe"
+                }
+            ]
+        },
+        "reserveZoeGroupe": {
+            "dialogues": [
+                {
+                    "personnage": "zoe",
+                    "texte": "Je fais surtout comme ça vient.",
+                    "son": "zoe",
+                    "volumeSon": 0.3
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Ne pas insister",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "ça marche. Gardons quelques mystère à ton humour."
+                    },
+                    "next": "sujetSuiteGroupe"
+                }
+            ]
+        },
+        "questionEmelyneGroupe": {
+            "dialogues": [
+                {
+                    "personnage": "joueur",
+                    "texte": "Tu aimes qu'on ne soit pas d'accord sur un livre ?"
+                },
+                {
+                    "personnage": "emelyne",
+                    "texte": "Quand on m'explique pourquoi, oui. ça me donne envie de regarder le passage autrement.",
+                    "son": "emelyne",
+                    "volumeSon": 0.3
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Faire le lien avec sa façon d’aider",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "C’est aussi comme ça que tu aimes expliquer quelque chose à quelqu’un ?"
+                    },
+                    "next": "routeDetailEmelyneGroupe"
+                }
+            ]
+        },
+        "routeDetailEmelyneGroupe": {
+            "dialogues": [],
+            "choix": [],
+            "conditions": [
+                {
+                    "si": {
+                        "relationEmelyne": {
+                            "min": 5
+                        },
+                        "confianceEmelyne": {
+                            "min": 5
+                        }
+                    },
+                    "next": "detailEmelyneGroupe"
+                },
+                {
+                    "sinon": "reserveEmelyneGroupe"
+                }
+            ]
+        },
+        "detailEmelyneGroupe": {
+            "dialogues": [
+                {
+                    "personnage": "emelyne",
+                    "texte": "J'aime aider quelqu'un à comprendre. Mais je n'aime pas faire à sa place. Je préfère qu'on me dise où ça bloque, et qu'on cherche à partir de là.",
+                    "son": "emelyne",
+                    "volumeSon": 0.3,
+                    "effet": {
+                        "infoEmelyneAideSansImposer": true
+                    }
+                },
+                {
+                    "personnage": "systeme",
+                    "texte": "Nouvelle information sur emelyne",
+                    "son": "systeme",
+                    "volumeSon": 0.3
+                },
+                {
+                    "personnage": "emelyne",
+                    "texte": "Et si la personne a une autre façon de faire qui marche, tant mieux."
+                },
+                {
+                    "personnage": "zoe",
+                    "texte": "Donc tu refuses officiellement de faire mes exercices.",
+                    "son": "zoe",
+                    "volumeSon": 0.3
+                },
+                {
+                    "personnage": "emelyne",
+                    "texte": "Très officiellement."
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Retenir comment lui demander de l'aide",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Je penserais à te dire ce que j'ai déjà essayé, alors."
+                    },
+                    "effet": {
+                        "confianceEmelyne": 1
+                    },
+                    "next": "sujetSuiteGroupe"
+                },
+                {
+                    "texte": "Partager ta propre façon d'apprendre",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Moi, j'aime essayer seul d'abord. Après, je pose des questions plus précises."
+                    },
+                    "effet": {
+                        "partageJoueurChapitre6": "organisation"
+                    },
+                    "next": "sujetSuiteGroupe"
+                }
+            ]
+        },
+        "reserveEmelyneGroupe": {
+            "dialogues": [
+                {
+                    "personnage": "emelyne",
+                    "texte": "ça dépent de la situation. Je ne sais pas si j'ai une méthode pour tout.",
+                    "son": "emelyne",
+                    "volumeSon": 0.3
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "La laisser en rester là",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "D'accord. Pour les livres, je retiens qu'on peut discuter sans avoir le même avis."
+                    },
+                    "next": "sujetSuiteGroupe"
+                }
+            ]
+        },
+        "questionBryanGroupe": {
+            "dialogues": [
+                {
+                    "personnage": "joueur",
+                    "texte": "Tu aimes surtout réussir, ou comprendre ce qui coinçait ?"
+                },
+                {
+                    "personnage": "bryan",
+                    "texte": "Réussir sans comprendre, ça ne m'aide pas beaucoup la fois suivante.",
+                    "son": "bryan",
+                    "volumeSon": 0.3
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Lui demander comment il reçoit une critique",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Et si quelqu'un te dit que ta façon de faire ne marche pas ?"
+                    },
+                    "next": "routeDetailBryanGroupe"
+                }
+            ]
+        },
+        "detailBryanGroupe": {
+            "dialogues": [
+                {
+                    "personnage": "bryan",
+                    "texte": "Je préfère qu'on me le dise franchement, avec une raison. Un « oui, oui » pour se débarasser de moi, ça m'agace plus qu'un désaccord.",
+                    "son": "bryan",
+                    "volumeSon": 0.3,
+                    "effet": {
+                        "infoBryanPrefereFranchise": true
+                    }
+                },
+                {
+                    "personnage": "systeme",
+                    "texte": "Nouvelle information sur Bryan",
+                    "son": "systeme",
+                    "volumeSon": 0.3
+                },
+                {
+                    "personnage": "bryan",
+                    "texte": "Je ne prétends pas que je réagis toujours parfatement. Mais au moins, on sait de quoi on parle."
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Reconnaître ce qu'il vient d'expliquer",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "D'accord. Je peux être plus clair sans en faire un affrontement."
+                    },
+                    "effet": {
+                        "confianceBryan": 1
+                    },
+                    "next": "sujetSuiteGroupe"
+                },
+                {
+                    "texte": "Dire que la manière compte aussi pour toi",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Je suis d'accord sur la franchise. J'ai aussi besoin qu'on me laisse répondre sans décider d'avance que j'ai tort."
+                    },
+                    "effet": {
+                        "confianceBryan": 1
+                    },
+                    "next": "bryanAccepteLimiteGroupe"
+                }
+            ]
+        },
+        "bryanAccepteLimiteGroupe": {
+            "dialogues": [
+                {
+                    "personnage": "bryan",
+                    "texte": "ça marche dans les deux sens. Je peux faire attention à ça aussi.",
+                    "son": "bryan",
+                    "volumeSon": 0.3
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Reprendre le déjeuner",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "D'accord."
+                    },
+                    "next": "sujetSuiteGroupe"
+                }
+            ]
+        },
+        "reserveBryanGroupe": {
+            "dialogues": [
+                {
+                    "personnage": "bryan",
+                    "texte": "ça dépend comment on me le dit. Je préfère qu'on évite de transformer ça en débat sur mon caractère.",
+                    "son": "bryan",
+                    "volumeSon": 0.3
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Accepter de changer de sujet",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "D'accord. Ce n'était pas le but."
+                    },
+                    "next": "sujetSuiteGroupe"
+                }
+            ]
+        },
+        "sujetSuiteGroupe": {
+            "dialogues": [
+                {
+                    "personnage": "narrateur",
+                    "texte": "Les assiettes se vident pendant la conversation. Zoé récupère la corbeille de pain avant de relancer la table."
+                },
+                {
+                    "personnage": "zoe",
+                    "texte": "Bon.Maintenant qu'on sait comment passer une bonne pause, on vise le week-end ou le reste de notre vie ?",
+                    "son": "zoe",
+                    "volumeSon": 0.3
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Parler de leurs projets après les études",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Vous avez déjà une idée de ce que vous aimeriez faire après les études ?"
+                    },
+                    "effet": {
+                        "sujetGroupeChapitre6": "projets"
+                    },
+                    "next": "projetsRepasGroupe"
+                },
+                {
+                    "texte": "Rester sur leurs envies de week-end.",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Commençons par le week-end. Qu'est-ce qui vous donnerait envie de vous retrouver ?"
+                    },
+                    "effet": {
+                        "sujetGroupeChapitre6": "weekend"
+                    },
+                    "next": "weekendRepasGroupe"
+                }
+            ]
+        },
+        "bilanProjetsGroupe": {
+            "dialogues": [
+                {
+                    "personnage": "emelyne",
+                    "texte": "Ce n'est pas obligatoire d'avoir déjà un projet prêt à présenter.",
+                    "son": "emelyne",
+                    "volumeSon": 0.3
+                },
+                {
+                    "personnage": "bryan",
+                    "texte": "On peut savoir ce qu'on veut essayer sans connaître la suite.",
+                    "son": "bryan",
+                    "volumeSon": 0.3
+                },
+                {
+                    "personnage": "zoe",
+                    "texte": "Et si tout échoue, je regarde le studio avec les réunions à midi.",
+                    "son": "zoe",
+                    "volumeSon": 0.3
+                },
+                {
+                    "personnage": "eva",
+                    "texte": "Je crois que les horaires sont la seule partie vraiment arrêtée.",
+                    "son": "eva",
+                    "volumeSon": 0.3
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Terminer le déjeuner",
+                    "message": {
+                        "personnage": "narrateur",
+                        "texte": "La pause se poursuit."
+                    },
+                    "next": "finRepasGroupe"
+                }
+            ]
+        },
+        "weekendOuvertGroupe": {
+            "dialogues": [
+                {
+                    "personnage": "zoe",
+                    "texte": "D'accord. Je proposerai, et vous me direz. Je viens d'apprendre à employer le conditionnel.",
+                    "son": "zoe",
+                    "volumeSon": 0.3
+                },
+                {
+                    "personnage": "emelyne",
+                    "texte": "On attend de le voir utilisé en situation.",
+                    "son": "emelyne",
+                    "volumeSon": 0.3
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Vous gardez l'idée sans transformer le déjeuner en engagement pour le week-end."
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Terminer le déjeuner",
+                    "message": {
+                        "personnage": "narrateur",
+                        "texte": "La pause se poursuit."
+                    },
+                    "next": "finRepasGroupe"
+                }
+            ]
+        },
+        "dejeunerRefusIndividuel": {
+            "dialogues": [
+                {
+                    "personnage": "narrateur",
+                    "texte": "Tu avais décliné le déjeuner proposé par Eva.  Aucun repas avec le groupe n'a été confirmé à la place."
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Tu gardes donc cette pause pour toi. Tu n'as pas à rejoindre une table pour laquelle tu n'as rien accepté."
+                }
+            ],
+            "choix": [],
+            "effet": {
+                "typeRepasChapitre6": "seul",
+                "origineRepasChapitre6": "refusIndividuel"
+            },
+            "next": "installationRepasSeul"
+        },
+        "dejeunerRefusGroupe": {
+            "dialogues": [
+                {
+                    "personnage": "narrateur",
+                    "texte": "Tu avais décliné le repas de groupe. à la sortie du cours, les autres prennent leur direction pendant que tu organises ta pause de ton côté."
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Ce déjeuner séparé n'empêche pas de vous retrouver à l'université cet après-midi."
+                }
+            ],
+            "choix": [],
+            "effet": {
+                "typeRepasChapitre6": "seul",
+                "origineRepasChapitre6": "refusGroupe"
+            },
+            "next": "installationRepasSeul"
+        },
+        "dejeunerSansRendezVous": {
+            "dialogues": [
+                {
+                    "personnage": "narrateur",
+                    "texte": "Aucun déjeuner avec Eva ou avec le groupe n'a été confirmé. Tu ne pars pas les chercher en supposant qu'ils t'attendent."
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Tu as une heure devant toi pour manger et prendre un peu de recul sur la matinée."
+                }
+            ],
+            "choix": [],
+            "effet": {
+                "typeRepasChapitre6": "seul",
+                "origineRepasChapitre6": "sansRendezVous"
+            },
+            "next": "installationRepasSeul"
+        },
+        "installationRepasSeul": {
+            "dialogues": [
+                {
+                    "personnage": "narrateur",
+                    "texte": "Tu prends un repas à emporter, puis tu t'installes sur un banc dans la cour  de l'université."
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Le téléphone reste dans ta poche. Pour l'instant, personne ne te demande de prendre part à une conversation."
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Il reste assez de temps pour choisir ce que tu veux faire de cette pause."
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Manger tranquillement et souffler",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Je vais prendre le temps de manger, sans ajouter autre chose."
+                    },
+                    "effet": {
+                        "pauseDejeunerChapitre6": "repos"
+                    },
+                    "next": "pauseSeulCalme"
+                },
+                {
+                    "texte": "éclaircir un passage du courrs après avoir mangé",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Je vais noter ce que je n'ai pas compris ce matin, pour y revenir en cours."
+                    },
+                    "effet": {
+                        "pauseDejeunerChapitre6": "notes"
+                    },
+                    "next": "pauseSeulNotes"
+                },
+                {
+                    "texte": "Envoyer un petit message à Eva après avoir mangé",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Je peux prendre de ses nouvelles sans changer ce qui était prévu pour midi."
+                    },
+                    "effet": {
+                        "pauseDejeunerChapitre6": "message"
+                    },
+                    "condition": {
+                        "variable": "numeroEva",
+                        "operateur": "===",
+                        "valeur": true
+                    },
+                    "next": "messageEvaPauseSeul"
+                }
+            ],
+            "fond": "universite",
+            "musique": "chapitre6",
+            "ambiance": "rue_parisienne",
+            "volumeMusique": 0.5,
+            "volumeAmbiance": 0.85
+        },
+        "pauseSeulCalme": {
+            "dialogues": [
+                {
+                    "personnage": "narrateur",
+                    "texte": "Tu ranges ton téléphone et tu prends le temps de finir ton repas."
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Autour de toi, les  conversation passent sans que tu aies à les suivre. Tu ne cherches pas à imaginer ce qui se dit à la table des autres."
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Quand tu te lèves, la matinée te parait moins chargée."
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Rejoindre tranquillement le prochain cours.",
+                    "message": {
+                        "personnage": "narrateur",
+                        "texte": "Tu ramasses tes affaires et tu rentres dans le bâtiment."
+                    },
+                    "next": "finChapitre6Seul"
+                }
+            ]
+        },
+        "pauseSeulNotes": {
+            "dialogues": [
+                {
+                    "personnage": "narrateur",
+                    "texte": "Après avoir terminé de manger, tu relis tes notes. Tu repères le passage exact où tu as perdu le fil."
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Tu écris une question courte à poser au prochain cours, puis tu fermes  le cahier."
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Garder la question pour le professeur",
+                    "message": {
+                        "personnage": "narrateur",
+                        "texte": "Tu glisses la note en haut de la page pour la retrouver facilement."
+                    },
+                    "effet": {
+                        "pauseDejeunerChapitre6": "questionProfesseur"
+                    },
+                    "next": "finChapitre6Seul"
+                },
+                {
+                    "texte": "Préparer une question à comparer avex les autres",
+                    "message": {
+                        "personnage": "narrateur",
+                        "texte": "Tu notes les deux étapes que tu voudraîs comparer, sans supposer que quelqu'un fera le travail à ta place."
+                    },
+                    "effet": {
+                        "pauseDejeunerChapitre6": "questionGroupe"
+                    },
+                    "next": "finChapitre6Seul"
+                }
+            ]
+        },
+        "messageEvaPauseSeul": {
+            "dialogues": [
+                {
+                    "personnage": "narrateur",
+                    "texte": "Tu ouvres la conversation avec Eva. Un message n'a pas besoin de servir d'excuse pour avoir gardé cette pause pour toi."
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Lui souhaiter un bon déjeuner",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Bon appétit ! J'espère que ta pause se passe bien. à tout à l'heur en cours."
+                    },
+                    "next": "reponseEvaPauseSeul"
+                },
+                {
+                    "texte": "Proposer de reparler une autre fois",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "J'aimerais qu'on touve un autre moment pour discuter, si ça te dit. pas besoin de décider maintenant."
+                    },
+                    "next": "reponseEvaAutreMoment",
+                    "effet": {
+                        "pauseDejeunerChapitre6": "autreMoment"
+                    }
+                }
+            ]
+        },
+        "reponseEvaPauseSeul": {
+            "dialogues": [
+                {
+                    "personnage": "narrateur",
+                    "texte": "Quelque minutes plus tard, une réponse arrive."
+                },
+                {
+                    "personnage": "eva",
+                    "texte": "Merci. Bonne pause à toi aussi.",
+                    "son": "eva",
+                    "volumeSon": 0.3
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "L'échange s'arrête là. Tu termines ton déjeuner de ton côté."
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Ranger le téléphone et retourner à l'université",
+                    "message": {
+                        "personnage": "narrateur",
+                        "texte": "Tu ranges ton téléphone avant de reprendre le chemin du bâtiment."
+                    },
+                    "next": "finChapitre6Seul"
+                }
+            ]
+        },
+        "reponseEvaAutreMoment": {
+            "dialogues": [
+                {
+                    "personnage": "eva",
+                    "texte": "Pourquoi pas. On se le proposera quand on aura le temps.",
+                    "son": "eva",
+                    "volumeSon": 0.3,
+                    "condition": {
+                        "relationEva": {
+                            "min": 16
+                        },
+                        "confianceEva": {
+                            "min": 16
+                        }
+                    }
+                },
+                {
+                    "personnage": "eva",
+                    "texte": "On pourra en reparler. Pour aujourd'hui, on se retrouve en cours.",
+                    "son": "eva",
+                    "volumeSon": 0.3,
+                    "condition": {
+                        "variable": "relationEva",
+                        "operateur": "<",
+                        "valeur": 16
+                    }
+                },
+                {
+                    "personnage": "eva",
+                    "texte": "Je préfère qu’on voie plus tard. À tout à l’heure en cours.",
+                    "son": "eva",
+                    "condition": {
+                        "relationEva": {
+                            "min": 16
+                        },
+                        "confianceEva": {
+                            "max": 15
+                        }
+                    },
+                    "volumeSon": 0.3
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Aucun nouveau rendez-vous n'est fixé. Tu ranges le téléphone et reprends ta pause."
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Terminer ton déjeuner puis repartir en cours",
+                    "message": {
+                        "personnage": "narrateur",
+                        "texte": "Tu quittes  la  cour après avoir rangé tes affaires."
+                    },
+                    "next": "finChapitre6Seul"
+                }
+            ]
+        },
+        "finChapitre6Seul": {
+            "dialogues": [
+                {
+                    "personnage": "narrateur",
+                    "texte": "Tu as déjeuné de ton côté. Eva et le groupe ont eu leur propre pause, tu ne sais pas  ce qu'ils se sont raconté."
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Tu arrives devant la salle avec l'esprit un peu plus  reposé.",
+                    "condition": {
+                        "variable": "pauseDejeunerChapitre6",
+                        "operateur": "===",
+                        "valeur": "repos"
+                    }
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Tu as une question précise à poser au professeur, au lieu de rester bloqué sur tout la leçon.",
+                    "condition": {
+                        "variable": "pauseDejeunerChapitre6",
+                        "operateur": "===",
+                        "valeur": "questionProfesseur"
+                    }
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Tu sais quel passage proposer de comparer aux autres, s'ils ont un moment après le cours.",
+                    "condition": {
+                        "variable": "pauseDejeunerChapitre6",
+                        "operateur": "===",
+                        "valeur": "questionGroupe"
+                    }
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Ton bref échange avex Eva vous a permis de vous saluer sans annuler ta décision de déjeuner seul.",
+                    "condition": {
+                        "variable": "pauseDejeunerChapitre6",
+                        "operateur": "===",
+                        "valeur": "message"
+                    }
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Tu as proposé une autre occasion de discuter, sans obtenir ni exiger une nouvelle invitation.",
+                    "condition": {
+                        "variable": "pauseDejeunerChapitre6",
+                        "operateur": "===",
+                        "valeur": "autreMoment"
+                    }
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "L'après-midi de cours  commence."
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Chapitre 6 terminé."
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Continuer vers le chapitre 7",
+                    "message": {
+                        "personnage": "narrateur",
+                        "texte": "Les  semaines suivantes vous mèneront jusqu'aux vacances."
+                    },
+                    "next": "chapitre7"
+                }
+            ],
+            "fond": "universite",
+            "effet": {
+                "bilanRepasChapitre6": "seulTermine"
+            }
+        },
+        "bryanProvoqueRepas": {
+            "dialogues": [
+                {
+                    "personnage": "bryan",
+                    "son": "bryan",
+                    "volumeSon": 0.3,
+                    "variantes": {
+                        "negative": "Je voulais seulement dire bonjour. Mais visiblement, ma présence dérange",
+                        "neutre": "Je voulais simplement dire bonjour.",
+                        "amicale": "Je ne cherchais pas à provoquer qui que ce soit.",
+                        "proche": "Je vais vous laisser. Je ne veux pas créer un problème."
+                    }
+                },
+                {
+                    "personnage": "eva",
+                    "son": "eva",
+                    "volumeSon": 0.3,
+                    "variantes": {
+                        "negative": "Arrêtez tous les deux",
+                        "neutre": "Je n'ai pas envie que ça tourne en dispute.",
+                        "amicale": "Je veux simplement terminer ce repas tranquillement.",
+                        "proche": "Ce repas comptat pour moi. Je refuse qu'il devienne une dispute."
+                    }
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Présenter tes excuses",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Tu as raison. Désolé, Eva. Et désolé, Bryan."
+                    },
+                    "effet": {
+                        "confianceEva": 3,
+                        "confianceBryan": 2,
+                        "relationBryan": 1
+                    },
+                    "next": "bryanQuitteRepas"
+                },
+                {
+                    "texte": "Maintenir ton attitude",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Il savait très bien qu'il nous d'érangeait."
+                    },
+                    "effet": {
+                        "relationEva": -3,
+                        "confianceEva": -4,
+                        "relationBryan": -3,
+                        "confianceBryan": -2
+                    },
+                    "next": "evaMetFinRepas"
+                }
+            ]
+        },
+        "reactionsRepasGroupe": {
+            "dialogues": [
+                {
+                    "personnage": "zoe",
+                    "texte": "Très bien, je retire le tribunal des défauts. Mais je veux une vraie conversation.",
+                    "son": "zoe",
+                    "volumeSon": 0.3,
+                    "condition": {
+                        "variable": "reactionJeuGroupeChapitre6",
+                        "operateur": "===",
+                        "valeur": "prudence"
+                    }
+                },
+                {
+                    "personnage": "zoe",
+                    "texte": "Je viens de fournir un exemple et tu en profites immédiatement. C'est presque déloyal.",
+                    "son": "zoe",
+                    "volumeSon": 0.3,
+                    "condition": {
+                        "variable": "reactionJeuGroupeChapitre6",
+                        "operateur": "===",
+                        "valeur": "taquinerie"
+                    }
+                },
+                {
+                    "personnage": "eva",
+                    "texte": "Tu peux me  laisser quelques défauts. On apprend encore à se connaître.",
+                    "son": "eva",
+                    "volumeSon": 0.3,
+                    "condition": {
+                        "variable": "reactionJeuGroupeChapitre6",
+                        "operateur": "===",
+                        "valeur": "compliment"
+                    }
+                },
+                {
+                    "personnage": "bryan",
+                    "texte": "Merci. On peut discuter sans chercher qui va mal le prendre.",
+                    "son": "bryan",
+                    "volumeSon": 0.3,
+                    "condition": {
+                        "variable": "reactionJeuGroupeChapitre6",
+                        "operateur": "===",
+                        "valeur": "bryan"
+                    }
+                },
+                {
+                    "personnage": "eva",
+                    "texte": "On pourrait commencer par quelque chose qu'on aime faire et dont on ne parle jamais en cours.",
+                    "son": "eva",
+                    "volumeSon": 0.3
+                },
+                {
+                    "personnage": "emelyne",
+                    "texte": "ça me semble moins dangereux. Et on a le droit de ne pas développer.",
+                    "son": "emelyne",
+                    "volumeSon": 0.3
+                },
+                {
+                    "personnage": "zoe",
+                    "texte": "Marché conclu. Je suspends officiellement mon enquête sur vos défauts.",
+                    "son": "zoe",
+                    "volumeSon": 0.3
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Ecouter leurs petites habitudes",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "D'accord. Qu'est-ce que vous aimez faire quand personne ne vous impose un programme ?"
+                    },
+                    "next": "habitudesRepasGroupe"
+                }
+            ]
+        },
+        "projetsRepasGroupe": {
+            "dialogues": [
+                {
+                    "personnage": "emelyne",
+                    "texte": "J'aimerais faire quelque chose d'utile aux autres. Je ne sais pas encore sous quelle forme, mais j'aime comprendre un problème et pouvoir aider concrètement.",
+                    "son": "emelyne",
+                    "volumeSon": 0.3,
+                    "effet": {
+                        "infoEmelyneProjetUtile": true
+                    }
+                },
+                {
+                    "personnage": "systeme",
+                    "texte": "Nouvelle information sur emelyne",
+                    "son": "systeme",
+                    "volumeSon": 0.3
+                },
+                {
+                    "personnage": "bryan",
+                    "texte": "J'aimerais construire quelque chose dont je sois fier. Progresser dans un travail et voir ce que mes efforts changent, pas seulement obtenir un titre.",
+                    "son": "bryan",
+                    "volumeSon": 0.3,
+                    "effet": {
+                        "infoBryanFierteTravail": true
+                    }
+                },
+                {
+                    "personnage": "systeme",
+                    "texte": "Nouvelle information sur Bryan",
+                    "son": "systeme",
+                    "volumeSon": 0.3
+                },
+                {
+                    "personnage": "zoe",
+                    "texte": "Je veux diriger un studio de jeux  où les réunions commencent à midi.",
+                    "son": "zoe",
+                    "volumeSon": 0.3
+                },
+                {
+                    "personnage": "emelyne",
+                    "texte": "Et après la version destinée à nous  faire rire ?"
+                },
+                {
+                    "personnage": "zoe",
+                    "texte": "J'aimerais comprendre comment on fabrique un jeu qui donne envie de continuer. Tester ce qui fonctionne, voir les réactions des gens. Je n'ai pas encore de plan, mais ça m'intéresse vraiment.",
+                    "effet": {
+                        "infoZoeInteretCreationJeux": true
+                    }
+                },
+                {
+                    "personnage": "systeme",
+                    "texte": "Nouvelle information sur Zoé",
+                    "son": "systeme",
+                    "volumeSon": 0.3
+                },
+                {
+                    "personnage": "eva",
+                    "texte": "Je cherche encore. J'aimerais pouvoir essayer plusieur choses et choisir une vie qui me  ressemble, plutôt que donner trop vite une réponse définitive.",
+                    "son": "eva",
+                    "volumeSon": 0.3,
+                    "effet": {
+                        "infoEvaAvenirLibre": true,
+                        "evaAParleDeSonAvenir": true
+                    }
+                },
+                {
+                    "personnage": "systeme",
+                    "texte": "Nouvelle information sur Eva",
+                    "son": "systeme",
+                    "volumeSon": 0.3
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Aucun métier n'est décidé à cette table. Vous découvrez plutôt ce que chacun voudrot retrouver dans sa vie."
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Partager tes propres projets",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "J'aimerais créer quelque chose qui compte pour moi et qui puisse servir à d'autres."
+                    },
+                    "effet": {
+                        "confianceEva": 1,
+                        "confianceZoe": 1,
+                        "confianceEmelyne": 1,
+                        "confianceBryan": 1,
+                        "partageJoueurChapitre6": "creer"
+                    },
+                    "next": "bilanProjetsGroupe"
+                },
+                {
+                    "texte": "Dire honnêtement que tu cherches encore.",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Je n'ai pas encore de projet assez précis pour le raconter. Vous entendre m'aide à formuler ce qui pourrait compter."
+                    },
+                    "effet": {
+                        "partageJoueurChapitre6": "recherche"
+                    },
+                    "next": "bilanProjetsGroupe"
+                }
+            ]
+        },
+        "weekendRepasGroupe": {
+            "dialogues": [
+                {
+                    "personnage": "zoe",
+                    "texte": "Quelque chose à plusieurs. Des jeux, ou un film qu'on peut commenter sans se faire chasser de la salle.",
+                    "son": "zoe",
+                    "volumeSon": 0.3
+                },
+                {
+                    "personnage": "emelyne",
+                    "texte": "Un film me va. Mais pas une activité qui dure toute la journée sans qu'on le sache à l'avance.",
+                    "son": "emelyne",
+                    "volumeSon": 0.3
+                },
+                {
+                    "personnage": "bryan",
+                    "texte": "Je suis partant si on se met d'accord sur une heure et que personne n'est obligé de rester jusqu'au bout.",
+                    "son": "bryan",
+                    "volumeSon": 0.3
+                },
+                {
+                    "personnage": "eva",
+                    "texte": "Une balade me plairait aussi. On peut choisir quand on saura qui est disponible.",
+                    "son": "eva",
+                    "volumeSon": 0.3
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Chacun précise ce qui lui donnerait envie de venir. L'idée reste ouverte, aucune date n'est fixée."
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Accepter l'idée sans décider pour les autres",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Je suis partant pour qu'on propose quelque chose quand on connaîtra nos disponibilités."
+                    },
+                    "effet": {
+                        "sujetGroupeChapitre6": "weekendPartant",
+                        "relationZoe": 1
+                    },
+                    "next": "weekendOuvertGroupe"
+                },
+                {
+                    "texte": "Garder la possibilité de ne pas venir",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "L'idée me plaît, mais je ne sais pas encore si je serai disponible. Prévenez-moi quand vous aurez une idée."
+                    },
+                    "effet": {
+                        "sujetGroupeChapitre6": "weekendIncertain"
+                    },
+                    "next": "weekendOuvertGroupe"
+                },
+                {
+                    "texte": "Préférer une petite sortie calme",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Pour moi, une balade serait plus simple qu'une journée entière ensemble."
+                    },
+                    "effet": {
+                        "sujetGroupeChapitre6": "weekendCalme"
+                    },
+                    "next": "weekendOuvertGroupe"
+                }
+            ]
+        },
+        "finChapitre6": {
+            "dialogues": [
+                {
+                    "personnage": "narrateur",
+                    "texte": "Le déjeuner est terminé. Vous arrivez à l'université avant la reprise des cours."
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Avec Eva, tu as commencé par des habitudes et des goûts. Ce sont des repères pour apprendre à la connaître, pas une définition de ce qu'elle ressent pour toi.",
+                    "condition": {
+                        "variable": "typeRepasChapitre6",
+                        "operateur": "===",
+                        "valeur": "amical"
+                    }
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Ce moment à deux t'a permis de mieux voir comment Eva souhaite être écouter et ce qu'elle choisit de partager.",
+                    "condition": {
+                        "variable": "typeRepasChapitre6",
+                        "operateur": "===",
+                        "valeur": "proche"
+                    }
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Ce repas comptait pour vous deux. son importance ne vous oblige pas à décider aujourd'hui de la forme que prendra votre lien.",
+                    "condition": {
+                        "variable": "typeRepasChapitre6",
+                        "operateur": "===",
+                        "valeur": "tresProche"
+                    }
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "à la table du groupe, chacun a montré un peu de ce qui lui plaît. les ressemblances n'ont pas effacé vos différences.",
+                    "condition": {
+                        "variable": "typeRepasChapitre6",
+                        "operateur": "===",
+                        "valeur": "groupe"
+                    }
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Tu retiens aussi qu'Eva ne souhaitait pas poursuivre les questions personnelles. la comprendre commence par tenir compte de cette limite.",
+                    "condition": {
+                        "variable": "tonRepasEvaChapitre6",
+                        "operateur": "===",
+                        "valeur": "reserve"
+                    }
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Le passage de Bryan a été désamorcé. Des excuses ont permis de poursuivre le repas, sans effacer ce qui venait de se passer.",
+                    "condition": {
+                        "variable": "issueInterventionBryanChapitre6",
+                        "operateur": "===",
+                        "valeur": "excuses"
+                    }
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Tu as laissé Eva dire elle-même ce qu'elle voulait pour cette pause.",
+                    "condition": {
+                        "variable": "issueInterventionBryanChapitre6",
+                        "operateur": "===",
+                        "valeur": "limite"
+                    }
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "L'échange avec Bryan est resté calme.",
+                    "condition": {
+                        "variable": "issueInterventionBryanChapitre6",
+                        "operateur": "===",
+                        "valeur": "calme"
+                    }
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Vos prochains échanges pourront s'appyer sur ce que vous avez réellement appris aujourd'hui."
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Chapitre 6 terminé."
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Continuer vers le chapitre 7",
+                    "message": {
+                        "personnage": "narrateur",
+                        "texte": "Les  semaines suivantes vous mèneront jusqu'aux vacances."
+                    },
+                    "next": "chapitre7"
+                }
+            ],
+            "fond": "universite",
+            "ambiance": "rue_parisienne",
+            "musique": "chapitre6",
+            "volumeMusique": 0.5
+        },
+        "groupeOrigineIndeterminee": {
+            "dialogues": [],
+            "choix": [],
+            "effet": {
+                "typeRepasChapitre6": "groupe",
+                "origineRepasChapitre6": "groupeOrigineInconnue"
+            },
+            "next": "arriveeRepasGroupe"
+        },
+        "routeRepriseEva": {
+            "dialogues": [],
+            "choix": [],
+            "conditions": [
+                {
+                    "si": {
+                        "variable": "tonRepasEvaChapitre6",
+                        "operateur": "===",
+                        "valeur": "reserve"
+                    },
+                    "next": "repriseEvaReservee"
+                },
+                {
+                    "si": {
+                        "variable": "typeRepasChapitre6",
+                        "operateur": "===",
+                        "valeur": "tresProche"
+                    },
+                    "next": "repriseTresProcheEva"
+                },
+                {
+                    "si": {
+                        "variable": "typeRepasChapitre6",
+                        "operateur": "===",
+                        "valeur": "proche"
+                    },
+                    "next": "repriseProcheEva"
+                },
+                {
+                    "sinon": "repriseAmicaleEva"
+                }
+            ]
+        },
+        "routeQuestionVoisinGroupe": {
+            "dialogues": [],
+            "choix": [],
+            "conditions": [
+                {
+                    "si": {
+                        "variable": "placeRepasGroupeChapitre6",
+                        "operateur": "===",
+                        "valeur": "eva"
+                    },
+                    "next": "questionEvaGroupe"
+                },
+                {
+                    "si": {
+                        "variable": "placeRepasGroupeChapitre6",
+                        "operateur": "===",
+                        "valeur": "zoe"
+                    },
+                    "next": "questionZoeGroupe"
+                },
+                {
+                    "si": {
+                        "variable": "placeRepasGroupeChapitre6",
+                        "operateur": "===",
+                        "valeur": "emelyne"
+                    },
+                    "next": "questionEmelyneGroupe"
+                },
+                {
+                    "sinon": "questionBryanGroupe"
+                }
+            ]
+        },
+        "routeDetailBryanGroupe": {
+            "dialogues": [],
+            "choix": [],
+            "conditions": [
+                {
+                    "si": {
+                        "relationBryan": {
+                            "min": 5
+                        },
+                        "confianceBryan": {
+                            "min": 5
+                        }
+                    },
+                    "next": "detailBryanGroupe"
+                },
+                {
+                    "sinon": "reserveBryanGroupe"
+                }
+            ]
+        },
+        "memoriserRepasAmical": {
+            "dialogues": [],
+            "choix": [],
+            "effet": {
+                "typeRepasChapitre6": "amical",
+                "origineRepasChapitre6": "individuel"
+            },
+            "next": "arriveeRepasEva"
+        }
+    }
+}

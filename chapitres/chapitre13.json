@@ -1,0 +1,3336 @@
+{
+  "titre": "Chapitre 13 - La vérité commence",
+  "musique": "chapitre13",
+  "debut": "reveil",
+  "scenes": {
+    "reveil": {
+      "fond": "chambre_joueur_reveille",
+      "ambiance": "chambre_joueur",
+      "dialogues": [
+        {
+          "personnage": "narrateur",
+          "texte": "13 h 00. Le téléphone vibre contre le bord du lit. {{nomJoueur}} tend la main avant même d’ouvrir les yeux."
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Ce n’est pas Eva. Une alarme lui rappelle le rendez-vous chez Christophe, à quatorze heures."
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Il est resté longtemps éveillé. Des voix de la veille lui reviennent : Zoé qui riait, Émelyne qui cherchait ses mots, Bryan qui racontait ses souvenirs."
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Il s’était accroché à l’idée d’une avancée. Au réveil, il lui faut résister à la tentation d’en faire déjà une bonne nouvelle.",
+          "condition": {
+            "variable": "joueurEspereAvanceeEnquete",
+            "operateur": "===",
+            "valeur": true
+          }
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Hier, il avait demandé aux autres de ne pas conclure trop vite. Ce matin, tenir cette prudence lui coûte davantage qu’il ne l’aurait cru.",
+          "condition": {
+            "variable": "joueurRestePrudent",
+            "operateur": "===",
+            "valeur": true
+          }
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "« J’aurais voulu mieux la connaître. » Sa propre phrase lui revient. Il cherche encore comment on rattrape une conversation qui n’a pas eu lieu.",
+          "condition": {
+            "variable": "regardEvaChapitre12",
+            "operateur": "===",
+            "valeur": "regret"
+          }
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Il avait dit qu’il apprendrait à la connaître quand elle reviendrait. Il voudrait pouvoir commencer cette conversation aujourd’hui.",
+          "condition": {
+            "variable": "regardEvaChapitre12",
+            "operateur": "===",
+            "valeur": "espoir"
+          }
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Eva avait le droit de garder une part d’elle-même. Il le pense toujours, même si l’attente lui donne envie de trouver une réponse partout.",
+          "condition": {
+            "variable": "regardEvaChapitre12",
+            "operateur": "===",
+            "valeur": "respect"
+          }
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Les accusations du cauchemar n’ont pas disparu. Il s’assied, pose les pieds au sol et attend que la chambre cesse de lui sembler étrangère.",
+          "condition": {
+            "variable": "culpabiliteReve",
+            "operateur": ">=",
+            "valeur": 3
+          }
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Il ouvre les messages du groupe. Pour l’instant, il peut au moins être à l’heure."
+        }
+      ],
+      "choix": [
+        {
+          "texte": "Préparer le rendez-vous avec le groupe",
+          "next": "conversationGroupe"
+        }
+      ]
+    },
+    "conversationGroupe": {
+      "fond": "discussion_groupe",
+      "ambiance": "chambre_joueur",
+      "dialogues": [
+        {
+          "personnage": "zoe",
+          "texte": "Vous avez tous gardé quatorze heures ?",
+          "son": "zoe"
+        },
+        {
+          "personnage": "emelyne",
+          "texte": "Oui. Je peux être dans le quartier un peu avant.",
+          "son": "emelyne"
+        },
+        {
+          "personnage": "bryan",
+          "texte": "Moi aussi.",
+          "son": "bryan"
+        },
+        {
+          "personnage": "joueur",
+          "texte": "On entre ensemble ?"
+        },
+        {
+          "personnage": "bryan",
+          "texte": "Oui. Comme on a dit hier, on écoute ensemble.",
+          "condition": {
+            "variable": "attitudeBryanChapitre12",
+            "operateur": "===",
+            "valeur": "treve"
+          }
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Bryan répond au groupe. {{nomJoueur}} se contente de vérifier l’heure ; leur méfiance n’a pas disparu pendant la nuit.",
+          "condition": {
+            "variable": "attitudeBryanChapitre12",
+            "operateur": "===",
+            "valeur": "reserve"
+          }
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Ils n’ont pas réglé leur malaise au parc. Dans la conversation, aucun des deux ne le relance.",
+          "condition": {
+            "variable": "attitudeBryanChapitre12",
+            "operateur": "===",
+            "valeur": "silence"
+          }
+        },
+        {
+          "personnage": "zoe",
+          "texte": "On peut se retrouver devant chez lui. Ou prendre quelques minutes au café avant."
+        },
+        {
+          "personnage": "emelyne",
+          "texte": "Mais on garde le temps de marcher. Je ne veux pas qu’ils aient à nous attendre."
+        }
+      ],
+      "choix": [
+        {
+          "texte": "Aller directement chez Christophe et préparer seul ce que tu veux lui dire",
+          "effet": {
+            "organisationChapitre13": "direct"
+          },
+          "next": "validationMaison"
+        },
+        {
+          "texte": "Retrouver le groupe au café pour vous préparer ensemble",
+          "effet": {
+            "organisationChapitre13": "cafe"
+          },
+          "next": "validationCafe"
+        }
+      ],
+      "conditions": [
+        {
+          "si": {
+            "variable": "organisationChapitre13",
+            "operateur": "===",
+            "valeur": "direct"
+          },
+          "next": "validationMaison"
+        },
+        {
+          "si": {
+            "variable": "organisationChapitre13",
+            "operateur": "===",
+            "valeur": "cafe"
+          },
+          "next": "validationCafe"
+        }
+      ]
+    },
+    "validationMaison": {
+      "fond": "discussion_groupe",
+      "dialogues": [
+        {
+          "personnage": "joueur",
+          "texte": "Directement chez Christophe. On se retrouve devant la maison à 13 h 55."
+        },
+        {
+          "personnage": "zoe",
+          "texte": "D’accord. Je vous y retrouve.",
+          "son": "zoe"
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Il laisse les autres messages arriver, puis ouvre une page vide. Une question suffirait. Il en écrit trois, les efface et recommence."
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Ses notes du rêve sont encore là. Il les laisse sur une autre page, avec leurs incertitudes et la trace de ce que Zoé a confirmé ensuite.",
+          "condition": {
+            "variable": "reveEvaNote",
+            "operateur": "===",
+            "valeur": true
+          }
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Il n’a pas de notes prises avant l’appel à Zoé. Il renonce à reconstituer aujourd’hui des paroles exactes qu’il n’a pas gardées.",
+          "condition": {
+            "variable": "reveEvaNote",
+            "operateur": "!==",
+            "valeur": true
+          }
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Il peut préparer ce qu’il demandera à Christophe, ou admettre qu’il a surtout besoin de quelqu’un à côté de lui."
+        }
+      ],
+      "choix": [
+        {
+          "texte": "Noter une question précise sur ce qui a changé depuis le commissariat",
+          "effet": {
+            "preparationChapitre13": "faits",
+            "prudence": 1
+          },
+          "next": "preparationSeul"
+        },
+        {
+          "texte": "Écrire en privé à Zoé que tu redoutes l’annonce",
+          "effet": {
+            "preparationChapitre13": "soutien",
+            "confianceZoe": 1
+          },
+          "next": "preparationSeul"
+        }
+      ],
+      "conditions": [
+        {
+          "si": {
+            "variable": "preparationChapitre13",
+            "operateur": "===",
+            "valeur": "faits"
+          },
+          "next": "preparationSeul"
+        },
+        {
+          "si": {
+            "variable": "preparationChapitre13",
+            "operateur": "===",
+            "valeur": "soutien"
+          },
+          "next": "preparationSeul"
+        }
+      ]
+    },
+    "preparationSeul": {
+      "dialogues": [
+        {
+          "personnage": "narrateur",
+          "texte": "Il écrit : « Qu’est-ce qui est confirmé depuis la récupération des images ? » Puis il range le téléphone. Il n’ajoute aucune réponse à sa propre question.",
+          "condition": {
+            "variable": "preparationChapitre13",
+            "operateur": "===",
+            "valeur": "faits"
+          }
+        },
+        {
+          "personnage": "joueur",
+          "texte": "Je t’écris à toi seule. J’ai peur de ce qu’il va nous dire.",
+          "condition": {
+            "variable": "preparationChapitre13",
+            "operateur": "===",
+            "valeur": "soutien"
+          }
+        },
+        {
+          "personnage": "zoe",
+          "texte": "Je me souviens de ton message d’hier. Tu peux encore me le dire aujourd’hui.",
+          "condition": {
+            "preparationChapitre13": "soutien",
+            "soutienZoeChapitre12": true
+          },
+          "son": "zoe"
+        },
+        {
+          "personnage": "zoe",
+          "texte": "Moi aussi, j’ai peur.",
+          "condition": {
+            "preparationChapitre13": "soutien",
+            "soutienZoeChapitre12": {
+              "different": true
+            }
+          }
+        },
+        {
+          "personnage": "zoe",
+          "texte": "Je garderai une place près de moi.",
+          "condition": {
+            "preparationChapitre13": "soutien",
+            "confianceZoe": {
+              "min": 5
+            }
+          }
+        },
+        {
+          "personnage": "zoe",
+          "texte": "On entre ensemble. Pour le reste, on verra sur place.",
+          "condition": {
+            "preparationChapitre13": "soutien",
+            "confianceZoe": {
+              "max": 4
+            }
+          }
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Il vérifie l’heure, prend ses clés et part. Cette fois, il ne rouvre pas la conversation avec Eva."
+        }
+      ],
+      "choix": [
+        {
+          "texte": "Rejoindre les autres devant la maison",
+          "next": "arriveeMaison"
+        }
+      ]
+    },
+    "validationCafe": {
+      "fond": "cafe_exterieur",
+      "ambiance": "rue parisienne",
+      "dialogues": [
+        {
+          "personnage": "narrateur",
+          "texte": "13 h 25. Le café n’a pas encore retrouvé le bruit de l’après-midi. Ils restent près de l’entrée, leurs gobelets entre les mains."
+        },
+        {
+          "personnage": "zoe",
+          "texte": "Je n’arrête pas de penser à sa voix au téléphone.",
+          "son": "zoe"
+        },
+        {
+          "personnage": "emelyne",
+          "texte": "Celle de Christophe ?",
+          "son": "emelyne"
+        },
+        {
+          "personnage": "zoe",
+          "texte": "Oui. J’essaie d’y entendre quelque chose que j’aurais raté."
+        },
+        {
+          "personnage": "bryan",
+          "texte": "Moi, c’est son silence après la question.",
+          "son": "bryan"
+        },
+        {
+          "personnage": "joueur",
+          "texte": "On lui a donné toutes les réponses possibles dans nos têtes."
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Zoé lui adresse un regard bref. Elle ne répète pas sa demande de soutien devant les autres.",
+          "condition": {
+            "variable": "soutienZoeChapitre12",
+            "operateur": "===",
+            "valeur": true
+          }
+        },
+        {
+          "personnage": "emelyne",
+          "texte": "Il reste un peu de temps. De quoi est-ce qu’on a besoin avant d’y aller ?"
+        }
+      ],
+      "choix": [
+        {
+          "texte": "Vous accorder pour séparer les faits, les souvenirs et les suppositions",
+          "effet": {
+            "preparationChapitre13": "faits",
+            "prudence": 1
+          },
+          "next": "accordCafe"
+        },
+        {
+          "texte": "Demander que personne ne porte seul ce qui va être annoncé",
+          "effet": {
+            "preparationChapitre13": "soutien",
+            "confianceZoe": 1
+          },
+          "next": "accordCafe"
+        }
+      ],
+      "conditions": [
+        {
+          "si": {
+            "variable": "preparationChapitre13",
+            "operateur": "===",
+            "valeur": "faits"
+          },
+          "next": "accordCafe"
+        },
+        {
+          "si": {
+            "variable": "preparationChapitre13",
+            "operateur": "===",
+            "valeur": "soutien"
+          },
+          "next": "accordCafe"
+        }
+      ]
+    },
+    "accordCafe": {
+      "dialogues": [
+        {
+          "personnage": "joueur",
+          "texte": "Je voudrais qu’on dise d’où vient chaque chose. Ce qu’on a vu, ce qu’on nous a raconté, ce qu’on imagine.",
+          "condition": {
+            "variable": "preparationChapitre13",
+            "operateur": "===",
+            "valeur": "faits"
+          }
+        },
+        {
+          "personnage": "emelyne",
+          "texte": "Et qu’on puisse dire « je ne sais plus » sans que quelqu’un remplisse le blanc.",
+          "condition": {
+            "variable": "preparationChapitre13",
+            "operateur": "===",
+            "valeur": "faits"
+          },
+          "son": "emelyne"
+        },
+        {
+          "personnage": "bryan",
+          "texte": "Ça me va.",
+          "condition": {
+            "variable": "preparationChapitre13",
+            "operateur": "===",
+            "valeur": "faits"
+          },
+          "son": "bryan"
+        },
+        {
+          "personnage": "joueur",
+          "texte": "Si l’un de nous n’arrive pas à rester, on l’accompagne. On ne lui demande pas d’abord de se justifier.",
+          "condition": {
+            "variable": "preparationChapitre13",
+            "operateur": "===",
+            "valeur": "soutien"
+          }
+        },
+        {
+          "personnage": "zoe",
+          "texte": "D’accord. Et si tu ne sais pas quoi dire, tu peux rester quand même.",
+          "condition": {
+            "variable": "preparationChapitre13",
+            "operateur": "===",
+            "valeur": "soutien"
+          },
+          "son": "zoe"
+        },
+        {
+          "personnage": "emelyne",
+          "texte": "On peut faire ça.",
+          "condition": {
+            "variable": "preparationChapitre13",
+            "operateur": "===",
+            "valeur": "soutien"
+          }
+        },
+        {
+          "personnage": "bryan",
+          "texte": "Pour le rêve dont tu nous as parlé, on garde la différence avec ce qu’on a vécu. Je n’en parlerai pas à ta place chez Christophe.",
+          "condition": {
+            "variable": "revePartageGroupeChapitre12",
+            "operateur": "===",
+            "valeur": true
+          }
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Le rêve lui traverse l’esprit. Il n’en parle pas ; ni Bryan ni Émelyne ne le connaissent.",
+          "condition": {
+            "variable": "revePartageGroupeChapitre12",
+            "operateur": "!==",
+            "valeur": true
+          }
+        },
+        {
+          "personnage": "zoe",
+          "texte": "Il faut partir dans quelques minutes."
+        }
+      ],
+      "choix": [
+        {
+          "texte": "Revenir sur la demande de protection évoquée par Bryan",
+          "condition": {
+            "variable": "sujetBryanChapitre12",
+            "operateur": "===",
+            "valeur": "reserve"
+          },
+          "effet": {
+            "questionProtectionBryanChapitre13": true
+          },
+          "next": "limiteBryanCafe"
+        },
+        {
+          "texte": "Garder ce temps pour souffler ensemble",
+          "effet": {
+            "questionProtectionBryanChapitre13": false
+          },
+          "next": "departCafe"
+        }
+      ],
+      "conditions": [
+        {
+          "si": {
+            "variable": "questionProtectionBryanChapitre13",
+            "operateur": "===",
+            "valeur": true
+          },
+          "next": "limiteBryanCafe"
+        },
+        {
+          "si": {
+            "variable": "questionProtectionBryanChapitre13",
+            "operateur": "===",
+            "valeur": false
+          },
+          "next": "departCafe"
+        }
+      ]
+    },
+    "limiteBryanCafe": {
+      "dialogues": [
+        {
+          "personnage": "joueur",
+          "texte": "Hier, tu as dit qu’Eva t’avait demandé de protéger quelqu’un. Est-ce que tu peux nous dire de qui il s’agissait ?"
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Bryan pose son gobelet. Son visage se ferme, sans surprise."
+        },
+        {
+          "personnage": "bryan",
+          "texte": "Je t’ai dit qu’elle m’avait demandé de veiller sur quelqu’un. Pas que ça expliquait sa disparition.",
+          "son": "bryan"
+        },
+        {
+          "personnage": "bryan",
+          "texte": "La trêve tient. Mais elle ne te donne pas tous les détails de ses conversations avec moi.",
+          "condition": {
+            "variable": "attitudeBryanChapitre12",
+            "operateur": "===",
+            "valeur": "treve"
+          }
+        },
+        {
+          "personnage": "bryan",
+          "texte": "Tu ne me fais pas confiance. Je le sais. Je ne vais pas donner un nom pour te prouver quelque chose.",
+          "condition": {
+            "variable": "attitudeBryanChapitre12",
+            "operateur": "===",
+            "valeur": "reserve"
+          }
+        },
+        {
+          "personnage": "emelyne",
+          "texte": "On ne sait même pas si les deux choses sont liées.",
+          "son": "emelyne"
+        },
+        {
+          "personnage": "bryan",
+          "texte": "Je ne donnerai pas de nom ici."
+        }
+      ],
+      "choix": [
+        {
+          "texte": "Respecter sa limite sans en tirer de conclusion",
+          "effet": {
+            "attitudeBryanChapitre13": "limiteRespectee",
+            "confianceBryan": 1
+          },
+          "next": "departCafe"
+        },
+        {
+          "texte": "Dire que son refus entretient tes doutes",
+          "effet": {
+            "attitudeBryanChapitre13": "mefiance",
+            "confianceBryan": -1,
+            "relationBryan": -1
+          },
+          "next": "departCafe"
+        }
+      ],
+      "conditions": [
+        {
+          "si": {
+            "variable": "attitudeBryanChapitre13",
+            "operateur": "===",
+            "valeur": "limiteRespectee"
+          },
+          "next": "departCafe"
+        },
+        {
+          "si": {
+            "variable": "attitudeBryanChapitre13",
+            "operateur": "===",
+            "valeur": "mefiance"
+          },
+          "next": "departCafe"
+        }
+      ]
+    },
+    "departCafe": {
+      "dialogues": [
+        {
+          "personnage": "joueur",
+          "texte": "D’accord. Je ne vais pas inventer un nom ni un lien avec l’enquête.",
+          "condition": {
+            "variable": "attitudeBryanChapitre13",
+            "operateur": "===",
+            "valeur": "limiteRespectee"
+          }
+        },
+        {
+          "personnage": "bryan",
+          "texte": "Merci. C’est tout ce que je te demande.",
+          "condition": {
+            "variable": "attitudeBryanChapitre13",
+            "operateur": "===",
+            "valeur": "limiteRespectee"
+          },
+          "son": "bryan"
+        },
+        {
+          "personnage": "joueur",
+          "texte": "Je t’entends. Mais ça ne m’aide pas à te faire confiance.",
+          "condition": {
+            "variable": "attitudeBryanChapitre13",
+            "operateur": "===",
+            "valeur": "mefiance"
+          }
+        },
+        {
+          "personnage": "bryan",
+          "texte": "Alors laisse au moins Christophe parler avant de me regarder comme ça.",
+          "condition": {
+            "variable": "attitudeBryanChapitre13",
+            "operateur": "===",
+            "valeur": "mefiance"
+          }
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Personne ne cherche un nouveau sujet. Ils finissent leurs boissons, puis Zoé remet son manteau.",
+          "condition": {
+            "variable": "questionProtectionBryanChapitre13",
+            "operateur": "===",
+            "valeur": false
+          }
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "À 13 h 40, ils quittent le café. Le rendez-vous n’a pas changé : quatorze heures, chez Christophe."
+        }
+      ],
+      "choix": [
+        {
+          "texte": "Marcher jusqu’à la maison",
+          "next": "arriveeMaison"
+        }
+      ]
+    },
+    "arriveeMaison": {
+      "fond": "maison_eva_exterieur",
+      "ambiance": "quartier_calme",
+      "dialogues": [
+        {
+          "personnage": "narrateur",
+          "texte": "13 h 55. Ils sont tous les quatre devant la maison d’Eva.",
+          "galerie": "chap13ChezEva"
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Le trajet depuis le café n’a pas prolongé la discussion. Ils ont marché à la même allure.",
+          "condition": {
+            "variable": "organisationChapitre13",
+            "operateur": "===",
+            "valeur": "cafe"
+          }
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Zoé arrive la dernière. Elle vérifie les visages avant de ranger son téléphone.",
+          "condition": {
+            "variable": "organisationChapitre13",
+            "operateur": "===",
+            "valeur": "direct"
+          }
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Derrière une fenêtre, une lumière reste allumée malgré le jour. Rien ne bouge dans le jardin."
+        },
+        {
+          "personnage": "zoe",
+          "texte": "On attend encore deux minutes ?",
+          "son": "zoe"
+        },
+        {
+          "personnage": "emelyne",
+          "texte": "Oui.",
+          "son": "emelyne"
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Bryan garde un peu de distance. La conversation du café s’est arrêtée, pas la tension.",
+          "condition": {
+            "variable": "attitudeBryanChapitre13",
+            "operateur": "===",
+            "valeur": "mefiance"
+          }
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "À quatorze heures, Zoé appuie sur la sonnette. Cette fois, personne ne demande aux autres ce qu’ils pensent que Christophe va dire."
+        }
+      ],
+      "choix": [
+        {
+          "texte": "Attendre que Christophe ouvre",
+          "next": "christopheOuvre"
+        }
+      ]
+    },
+    "christopheOuvre": {
+      "fond": "entree_maison_eva",
+      "ambiance": "maison_calme",
+      "dialogues": [
+        {
+          "personnage": "christophe",
+          "texte": "Bonjour. Entrez.",
+          "son": "christophe"
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Il garde une main sur la porte. {{nomJoueur}} remarque une marque de tasse sur sa manche et la fatigue au coin de ses yeux."
+        },
+        {
+          "personnage": "christophe",
+          "texte": "Vous êtes tous là. Merci."
+        },
+        {
+          "personnage": "joueur",
+          "texte": "On a bien reçu votre message."
+        },
+        {
+          "personnage": "christophe",
+          "texte": "Je suis désolé de vous avoir laissés attendre depuis hier. Je ne voulais pas vous expliquer ça au téléphone."
+        },
+        {
+          "personnage": "christophe",
+          "texte": "Je sais que l’autre appel a été difficile aussi.",
+          "condition": {
+            "variable": "culpabiliteDisparitionEva",
+            "operateur": ">=",
+            "valeur": 1
+          }
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "{{nomJoueur}} pense à ses réponses au commissariat. Être de nouveau face à Christophe lui fait chercher ce qu’il aurait dû dire autrement.",
+          "condition": {
+            "variable": "culpabiliteDeposition",
+            "operateur": ">=",
+            "valeur": 3
+          }
+        },
+        {
+          "personnage": "christophe",
+          "texte": "Claire et Léna nous attendent dans le salon."
+        }
+      ],
+      "choix": [
+        {
+          "texte": "Rejoindre la famille",
+          "next": "debutReunion"
+        }
+      ]
+    },
+    "debutReunion": {
+      "fond": "salon_eva",
+      "ambiance": "maison_calme",
+      "dialogues": [
+        {
+          "personnage": "narrateur",
+          "texte": "Une chaise a été tirée pour chacun. Une carafe d’eau et des verres occupent le milieu de la table.",
+          "galerie": "chap13InterieurMaisonEva"
+        },
+        {
+          "personnage": "christophe",
+          "texte": "Claire, ma femme. Et Léna, la petite sœur d’Eva.",
+          "son": "christophe"
+        },
+        {
+          "personnage": "claire",
+          "texte": "Bonjour. Installez-vous, je vous en prie.",
+          "son": "claire"
+        },
+        {
+          "personnage": "lena",
+          "texte": "Bonjour.",
+          "son": "lena"
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "La jeune fille ramène ses mains sous la table. Elle a les yeux fatigués et un élastique autour du poignet."
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Zoé lui a expliqué au téléphone que les deux sœurs avaient été adoptées par Christophe et Claire, sans lien biologique entre elles. Ici, il rencontre une famille, pas la réponse à une énigme."
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Il se rappelle les paroles précises de l’Eva du rêve. Il ne les prête pas à Léna et ne cherche pas à les lui faire confirmer.",
+          "condition": {
+            "variable": "brancheReveEva",
+            "operateur": "===",
+            "valeur": "suivre"
+          }
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "La fille plus jeune, seulement évoquée dans le rêve, a maintenant un prénom et un visage. Les faits, eux, sont venus de Zoé.",
+          "condition": {
+            "variable": "brancheReveEva",
+            "operateur": "===",
+            "valeur": "refuser"
+          }
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Zoé a laissé une chaise à côté de la sienne. Il s’y assied.",
+          "condition": {
+            "variable": "preparationChapitre13",
+            "operateur": "===",
+            "valeur": "soutien"
+          }
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Il pose le téléphone à l’envers sur la table. Sa question peut attendre que Christophe ait terminé.",
+          "condition": {
+            "variable": "preparationChapitre13",
+            "operateur": "===",
+            "valeur": "faits"
+          }
+        },
+        {
+          "personnage": "claire",
+          "texte": "Merci d’être venus tous les quatre."
+        }
+      ],
+      "choix": [
+        {
+          "texte": "Écouter ce que Christophe a à vous annoncer",
+          "next": "discussion"
+        }
+      ]
+    },
+    "discussion": {
+      "fond": "salon_eva",
+      "ambiance": "silence",
+      "dialogues": [
+        {
+          "personnage": "narrateur",
+          "texte": "Christophe reste debout quelques secondes. Claire lui touche le bras ; il finit par s’asseoir."
+        },
+        {
+          "personnage": "christophe",
+          "texte": "Eva n’a pas été retrouvée.",
+          "son": "christophe"
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Il a prononcé la phrase avant qu’on puisse la lui demander."
+        },
+        {
+          "personnage": "zoe",
+          "texte": "D’accord…",
+          "son": "zoe"
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "{{nomJoueur}} baisse les yeux. Il s’était promis de ne pas confondre une avancée avec un retour ; il découvre qu’il espérait quand même les deux.",
+          "condition": {
+            "variable": "joueurEspereAvanceeEnquete",
+            "operateur": "===",
+            "valeur": true
+          }
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Il s’était préparé à ne rien supposer. La phrase fait mal malgré cette précaution.",
+          "condition": {
+            "variable": "joueurRestePrudent",
+            "operateur": "===",
+            "valeur": true
+          }
+        },
+        {
+          "personnage": "christophe",
+          "texte": "Mais nous ne sommes plus exactement au même point. Les enquêteurs ont isolé une séquence sur les images qu’ils avaient récupérées."
+        },
+        {
+          "personnage": "joueur",
+          "texte": "Celles de la grande avenue ? Au commissariat, j’avais entendu qu’ils venaient de les recevoir."
+        },
+        {
+          "personnage": "christophe",
+          "texte": "Oui. Ce qui a changé, c’est qu’ils nous ont autorisés à vous montrer un extrait. Un seul."
+        },
+        {
+          "personnage": "claire",
+          "texte": "Nous voulions que vous l’appreniez ici. Qu’on ait le temps de rester ensemble après.",
+          "son": "claire"
+        }
+      ],
+      "choix": [
+        {
+          "texte": "Laisser Christophe préciser ce qu’il peut vous dire",
+          "next": "annonceEnquete"
+        }
+      ]
+    },
+    "annonceEnquete": {
+      "dialogues": [
+        {
+          "personnage": "emelyne",
+          "texte": "Vous avez le reste des images ?",
+          "son": "emelyne"
+        },
+        {
+          "personnage": "christophe",
+          "texte": "Non. Je ne peux pas vous montrer tout ce qu’ils ont ni vous expliquer ce qu’ils cherchent encore.",
+          "son": "christophe"
+        },
+        {
+          "personnage": "bryan",
+          "texte": "Et cet extrait, il répond à quoi ?",
+          "son": "bryan"
+        },
+        {
+          "personnage": "christophe",
+          "texte": "Regardez-le avant de lui demander de répondre à tout. Je vous le montrerai dans quelques minutes."
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Léna fixe un verre qu’elle n’a pas touché."
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Au café, ils s’étaient promis de distinguer ce qu’ils savaient de ce qu’ils imaginaient. Il est temps de tenir cet accord.",
+          "condition": {
+            "organisationChapitre13": "cafe",
+            "preparationChapitre13": "faits"
+          }
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "La question qu’il a préparée est toujours dans son téléphone. Il n’a plus besoin de relire les mots.",
+          "condition": {
+            "organisationChapitre13": "direct",
+            "preparationChapitre13": "faits"
+          }
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Zoé rapproche un peu sa chaise. Elle n’essaie pas de le faire parler.",
+          "condition": {
+            "variable": "preparationChapitre13",
+            "operateur": "===",
+            "valeur": "soutien"
+          }
+        }
+      ],
+      "choix": [
+        {
+          "texte": "Demander ce qui est confirmé et ce qui reste inconnu",
+          "effet": {
+            "reactionAnnonceChapitre13": "faits",
+            "confianceChristophe": 1
+          },
+          "next": "cadrerEnquete"
+        },
+        {
+          "texte": "Dire à Christophe que tu repasses encore tes décisions dans ta tête",
+          "effet": {
+            "reactionAnnonceChapitre13": "culpabilite"
+          },
+          "next": "culpabiliteSalon"
+        },
+        {
+          "texte": "Laisser la famille prendre son temps",
+          "effet": {
+            "reactionAnnonceChapitre13": "patience",
+            "empathie": 1
+          },
+          "next": "attenteFamille"
+        }
+      ],
+      "conditions": [
+        {
+          "si": {
+            "variable": "reactionAnnonceChapitre13",
+            "operateur": "===",
+            "valeur": "faits"
+          },
+          "next": "cadrerEnquete"
+        },
+        {
+          "si": {
+            "variable": "reactionAnnonceChapitre13",
+            "operateur": "===",
+            "valeur": "culpabilite"
+          },
+          "next": "culpabiliteSalon"
+        },
+        {
+          "si": {
+            "variable": "reactionAnnonceChapitre13",
+            "operateur": "===",
+            "valeur": "patience"
+          },
+          "next": "attenteFamille"
+        }
+      ]
+    },
+    "cadrerEnquete": {
+      "dialogues": [
+        {
+          "personnage": "joueur",
+          "texte": "Qu’est-ce qu’on peut tenir pour certain, à cette minute ?"
+        },
+        {
+          "personnage": "christophe",
+          "texte": "Qu’ils ont un extrait à nous montrer. Qu’Eva manque toujours à la maison. Et que l’enquête continue.",
+          "son": "christophe"
+        },
+        {
+          "personnage": "joueur",
+          "texte": "Pas encore une explication complète."
+        },
+        {
+          "personnage": "christophe",
+          "texte": "Non."
+        },
+        {
+          "personnage": "emelyne",
+          "texte": "Alors on n’en fabriquera pas une avant de regarder.",
+          "son": "emelyne"
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Christophe hoche la tête. Pour une fois, quelqu’un lui a demandé une réponse qu’il pouvait donner."
+        }
+      ],
+      "choix": [
+        {
+          "texte": "Revenir vers la famille",
+          "next": "reactionLena"
+        }
+      ]
+    },
+    "culpabiliteSalon": {
+      "dialogues": [
+        {
+          "personnage": "joueur",
+          "texte": "Depuis sa disparition, je recommence tout dans ma tête. Chaque fois, je trouve quelque chose que j’aurais dû faire autrement."
+        },
+        {
+          "personnage": "joueur",
+          "texte": "Je la revois partir après la soirée.",
+          "condition": {
+            "variable": "soireeHorreurAcceptee",
+            "operateur": "===",
+            "valeur": true
+          }
+        },
+        {
+          "personnage": "joueur",
+          "texte": "Je n’étais même pas à cette soirée. Je me demande quand j’aurais dû comprendre qu’il se passait quelque chose.",
+          "condition": {
+            "variable": "soireeHorreurAcceptee",
+            "operateur": "!==",
+            "valeur": true
+          }
+        },
+        {
+          "personnage": "christophe",
+          "texte": "J’ai fait la même chose avec son dernier matin à la maison.",
+          "son": "christophe"
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Il regarde Claire, puis son verre."
+        },
+        {
+          "personnage": "christophe",
+          "texte": "J’ai aussi eu des mots durs avec toi quand je cherchais une réponse.",
+          "condition": {
+            "variable": "culpabiliteDisparitionEva",
+            "operateur": ">=",
+            "valeur": 1
+          }
+        },
+        {
+          "personnage": "christophe",
+          "texte": "Je n’ai pas de réponse à cette question-là. Je ne vais pas te faire porter mon attente en plus de la tienne."
+        },
+        {
+          "personnage": "zoe",
+          "texte": "Tu peux rester près de nous.",
+          "condition": {
+            "variable": "preparationChapitre13",
+            "operateur": "===",
+            "valeur": "soutien"
+          },
+          "son": "zoe"
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Le regret ne s’efface pas. Mais il cesse, pendant quelques secondes, de ressembler à un interrogatoire."
+        }
+      ],
+      "choix": [
+        {
+          "texte": "Accepter d’être soutenu sans te déclarer responsable",
+          "effet": {
+            "positionCulpabiliteChapitre13": "soutienAccepte",
+            "confianceChristophe": 1
+          },
+          "next": "reactionLena"
+        },
+        {
+          "texte": "Dire que tu as besoin de temps pour entendre ses mots",
+          "effet": {
+            "positionCulpabiliteChapitre13": "encoreDifficile"
+          },
+          "next": "reactionLena"
+        }
+      ],
+      "conditions": [
+        {
+          "si": {
+            "variable": "positionCulpabiliteChapitre13",
+            "operateur": "===",
+            "valeur": "soutienAccepte"
+          },
+          "next": "reactionLena"
+        },
+        {
+          "si": {
+            "variable": "positionCulpabiliteChapitre13",
+            "operateur": "===",
+            "valeur": "encoreDifficile"
+          },
+          "next": "reactionLena"
+        }
+      ]
+    },
+    "attenteFamille": {
+      "dialogues": [
+        {
+          "personnage": "joueur",
+          "texte": "On est là. Vous n’avez pas besoin de tout dire d’un seul coup."
+        },
+        {
+          "personnage": "claire",
+          "texte": "Merci.",
+          "son": "claire"
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Claire remplit le verre de Christophe. Il le prend sans boire."
+        },
+        {
+          "personnage": "christophe",
+          "texte": "Depuis hier, j’essaie de trouver comment commencer cette conversation.",
+          "son": "christophe"
+        },
+        {
+          "personnage": "claire",
+          "texte": "Tu l’as commencée."
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Ils restent un instant ainsi. Puis le pied de Léna heurte celui de sa chaise."
+        }
+      ],
+      "choix": [
+        {
+          "texte": "Rester attentif à ce qui se passe dans le salon",
+          "next": "reactionLena"
+        }
+      ]
+    },
+    "reactionLena": {
+      "dialogues": [
+        {
+          "personnage": "narrateur",
+          "texte": "Léna se lève trop vite. Sa chaise frotte sur le sol.",
+          "fond": "lena_triste"
+        },
+        {
+          "personnage": "lena",
+          "texte": "Je suis désolée. Je peux pas rester là, maintenant.",
+          "son": "lena"
+        },
+        {
+          "personnage": "claire",
+          "texte": "Tu veux que je vienne ?",
+          "son": "claire"
+        },
+        {
+          "personnage": "lena",
+          "texte": "Juste… une minute."
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Elle quitte la pièce en essuyant son visage avec sa manche.",
+          "fond": "départ_lena"
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Claire fait un mouvement pour la suivre, puis attend près de sa chaise."
+        },
+        {
+          "personnage": "christophe",
+          "texte": "Elle a voulu être là. Ce matin, elle disait qu’elle y arriverait.",
+          "son": "christophe"
+        },
+        {
+          "personnage": "claire",
+          "texte": "Elle a le droit de changer d’avis."
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "{{nomJoueur}} repense à la place qu’Eva avait faite à une élève seule, dans le souvenir d’Émelyne. Rester près de quelqu’un n’oblige pas à lui demander de parler.",
+          "condition": {
+            "variable": "exempleEmelyneChapitre12",
+            "operateur": "===",
+            "valeur": true
+          }
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Au café, ils s’étaient promis de ne pas laisser quelqu’un partir seul parce qu’il n’arrivait plus à rester. Il regarde Claire avant de se lever.",
+          "condition": {
+            "organisationChapitre13": "cafe",
+            "preparationChapitre13": "soutien"
+          }
+        }
+      ],
+      "choix": [
+        {
+          "texte": "Proposer à Claire d’aller demander à Léna si elle veut de la compagnie",
+          "effet": {
+            "voieChapitre13": "lena",
+            "empathie": 1
+          },
+          "next": "suivreLena"
+        },
+        {
+          "texte": "Rester avec Christophe et laisser Claire veiller sur Léna",
+          "effet": {
+            "voieChapitre13": "salon",
+            "relationChristophe": 1
+          },
+          "next": "resterSalon"
+        }
+      ],
+      "conditions": [
+        {
+          "si": {
+            "variable": "voieChapitre13",
+            "operateur": "===",
+            "valeur": "lena"
+          },
+          "next": "suivreLena"
+        },
+        {
+          "si": {
+            "variable": "voieChapitre13",
+            "operateur": "===",
+            "valeur": "salon"
+          },
+          "next": "resterSalon"
+        }
+      ]
+    },
+    "resterSalon": {
+      "fond": "salon_eva",
+      "ambiance": "maison_calme",
+      "dialogues": [
+        {
+          "personnage": "claire",
+          "texte": "Je vais lui dire que je suis là. Je reviens.",
+          "son": "claire"
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Claire sort sans appeler Léna à travers la maison. Christophe reste près de la table."
+        },
+        {
+          "personnage": "christophe",
+          "texte": "Elle espère entendre sa sœur rentrer chaque fois que la porte bouge.",
+          "son": "christophe"
+        },
+        {
+          "personnage": "zoe",
+          "texte": "Moi, je regarde encore mon téléphone avant de me rappeler.",
+          "son": "zoe"
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Bryan tourne son verre entre ses mains. Émelyne le repousse doucement du bord de la table."
+        },
+        {
+          "personnage": "christophe",
+          "texte": "Je suis content que vous soyez restés."
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Il ne leur demande pas de le rassurer. Il attend simplement que quelqu’un s’assoie de nouveau."
+        }
+      ],
+      "choix": [
+        {
+          "texte": "S’asseoir et reprendre la conversation",
+          "next": "questionsEnquete"
+        }
+      ]
+    },
+    "questionsEnquete": {
+      "dialogues": [
+        {
+          "personnage": "bryan",
+          "texte": "Si on reconnaît quelque chose dans la vidéo, on vous le dit ?",
+          "son": "bryan"
+        },
+        {
+          "personnage": "christophe",
+          "texte": "Vous pourrez le signaler aux enquêteurs. Moi, je ne pourrai pas décider de ce que ça vaut.",
+          "son": "christophe"
+        },
+        {
+          "personnage": "emelyne",
+          "texte": "Même si on n’est pas certains ?",
+          "son": "emelyne"
+        },
+        {
+          "personnage": "christophe",
+          "texte": "En disant qu’on n’est pas certains. Je préfère ça à une réponse qui change à force d’être répétée."
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "{{nomJoueur}} pense au récit de Bryan déjà transmis au commissariat. Il n’a pas à le modifier pour le faire correspondre aux images à venir.",
+          "condition": {
+            "variable": "temoignageBryanTransmis",
+            "operateur": "===",
+            "valeur": true
+          }
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Il avait exprimé ses soupçons au lieutenant Morel. Les répéter ici ne les transformerait pas en faits.",
+          "condition": {
+            "variable": "soupconsBryanTransmisPolice",
+            "operateur": "===",
+            "valeur": true
+          }
+        },
+        {
+          "personnage": "zoe",
+          "texte": "On peut aussi ne rien reconnaître.",
+          "son": "zoe"
+        },
+        {
+          "personnage": "christophe",
+          "texte": "Oui. Vous n’êtes pas venus passer un examen."
+        }
+      ],
+      "choix": [
+        {
+          "texte": "Proposer de noter chacun ses impressions avant d’en parler ensemble",
+          "effet": {
+            "cadreTemoignagesChapitre13": "separes",
+            "prudence": 1,
+            "confianceChristophe": 1
+          },
+          "next": "notesAvantVideo"
+        },
+        {
+          "texte": "Privilégier le soutien du groupe, en disant clairement vos incertitudes",
+          "effet": {
+            "cadreTemoignagesChapitre13": "ensemble",
+            "relationChristophe": 1,
+            "empathie": 1
+          },
+          "next": "paroleEnsemble"
+        }
+      ],
+      "conditions": [
+        {
+          "si": {
+            "variable": "cadreTemoignagesChapitre13",
+            "operateur": "===",
+            "valeur": "separes"
+          },
+          "next": "notesAvantVideo"
+        },
+        {
+          "si": {
+            "variable": "cadreTemoignagesChapitre13",
+            "operateur": "===",
+            "valeur": "ensemble"
+          },
+          "next": "paroleEnsemble"
+        }
+      ]
+    },
+    "notesAvantVideo": {
+      "dialogues": [
+        {
+          "personnage": "joueur",
+          "texte": "Après la vidéo, on pourrait écrire chacun ce qu’on pense avoir vu. Avant d’entendre les réponses des autres."
+        },
+        {
+          "personnage": "emelyne",
+          "texte": "Oui. Je saurai au moins quels mots étaient les miens.",
+          "son": "emelyne"
+        },
+        {
+          "personnage": "bryan",
+          "texte": "D’accord. Chacun ses notes.",
+          "son": "bryan"
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Il répond au groupe sans chercher le regard de {{nomJoueur}}.",
+          "condition": {
+            "variable": "attitudeBryanChapitre13",
+            "operateur": "===",
+            "valeur": "mefiance"
+          }
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Bryan lui adresse un signe bref. Ils peuvent s’entendre sur cette précaution sans avoir réglé le reste.",
+          "condition": {
+            "attitudeBryanChapitre12": "treve",
+            "attitudeBryanChapitre13": {
+              "different": "mefiance"
+            }
+          }
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Christophe pose quelques feuilles et un crayon près de l’ordinateur. Personne n’y écrit encore une conclusion."
+        },
+        {
+          "personnage": "christophe",
+          "texte": "On fera comme ça. Mais avant… Claire voulait vous entendre parler d’Eva autrement.",
+          "son": "christophe"
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Claire revient du couloir et reprend sa place."
+        }
+      ],
+      "choix": [
+        {
+          "texte": "Parler de l’Eva que vous connaissiez",
+          "next": "discussionSouvenirs"
+        }
+      ]
+    },
+    "paroleEnsemble": {
+      "dialogues": [
+        {
+          "personnage": "joueur",
+          "texte": "Je ne sais pas si on pourra rester silencieux après. Mais on peut faire attention à ne pas répondre à la place des autres."
+        },
+        {
+          "personnage": "zoe",
+          "texte": "Et laisser quelqu’un dire qu’il n’a pas bien vu.",
+          "son": "zoe"
+        },
+        {
+          "personnage": "christophe",
+          "texte": "Ça me va. On prendra le temps.",
+          "son": "christophe"
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Claire revient du couloir. Zoé déplace une chaise pour lui laisser plus de place."
+        },
+        {
+          "personnage": "claire",
+          "texte": "Léna reste un peu dans sa chambre. Elle sait qu’on l’attend.",
+          "son": "claire"
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "La conversation ralentit. Pour la première fois, ils ne cherchent plus tous le prochain détail de l’enquête."
+        }
+      ],
+      "choix": [
+        {
+          "texte": "Parler de l’Eva que vous connaissiez",
+          "next": "discussionSouvenirs"
+        }
+      ]
+    },
+    "discussionSouvenirs": {
+      "dialogues": [
+        {
+          "personnage": "claire",
+          "texte": "Hier, vous étiez ensemble ?",
+          "son": "claire"
+        },
+        {
+          "personnage": "zoe",
+          "texte": "Au parc. On a parlé d’elle.",
+          "son": "zoe"
+        },
+        {
+          "personnage": "claire",
+          "texte": "De quoi ?"
+        },
+        {
+          "personnage": "zoe",
+          "texte": "Des choses qu’elle faisait. De ce qu’on ne voyait pas tous."
+        },
+        {
+          "personnage": "emelyne",
+          "texte": "On a même ri.",
+          "son": "emelyne"
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Claire relève la tête."
+        },
+        {
+          "personnage": "claire",
+          "texte": "Ça me fait du bien de l’entendre."
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "{{nomJoueur}} peut choisir un souvenir entendu la veille. Il sait désormais qui le lui a raconté."
+        }
+      ],
+      "choix": [
+        {
+          "texte": "Rapporter à Claire les envies de voyage racontées par Zoé",
+          "condition": {
+            "variable": "sujetZoeChapitre12",
+            "operateur": "===",
+            "valeur": "reves"
+          },
+          "effet": {
+            "souvenirFamilleChapitre13": "voyage",
+            "relationChristophe": 1
+          },
+          "next": "souvenirFamille"
+        },
+        {
+          "texte": "Rapporter ce que Zoé a expliqué sur le refus de la pitié",
+          "condition": {
+            "variable": "sujetZoeChapitre12",
+            "operateur": "===",
+            "valeur": "peurs"
+          },
+          "effet": {
+            "souvenirFamilleChapitre13": "peurs",
+            "relationChristophe": 1
+          },
+          "next": "souvenirFamille"
+        },
+        {
+          "texte": "Inviter Émelyne à raconter la place faite à l’élève seule",
+          "condition": {
+            "variable": "exempleEmelyneChapitre12",
+            "operateur": "===",
+            "valeur": true
+          },
+          "effet": {
+            "souvenirFamilleChapitre13": "table",
+            "confianceEmelyne": 1
+          },
+          "next": "souvenirFamille"
+        },
+        {
+          "texte": "Inviter Bryan à raconter les petits gestes de protection d’Eva",
+          "condition": {
+            "variable": "sujetBryanChapitre12",
+            "operateur": "===",
+            "valeur": "protection"
+          },
+          "effet": {
+            "souvenirFamilleChapitre13": "protection",
+            "confianceBryan": 1
+          },
+          "next": "souvenirFamille"
+        },
+        {
+          "texte": "Laisser Claire raconter son propre souvenir",
+          "effet": {
+            "souvenirFamilleChapitre13": "ecoute",
+            "empathie": 1
+          },
+          "next": "souvenirFamille"
+        }
+      ],
+      "conditions": [
+        {
+          "si": {
+            "variable": "souvenirFamilleChapitre13",
+            "operateur": "===",
+            "valeur": "voyage"
+          },
+          "next": "souvenirFamille"
+        },
+        {
+          "si": {
+            "variable": "souvenirFamilleChapitre13",
+            "operateur": "===",
+            "valeur": "peurs"
+          },
+          "next": "souvenirFamille"
+        },
+        {
+          "si": {
+            "variable": "souvenirFamilleChapitre13",
+            "operateur": "===",
+            "valeur": "table"
+          },
+          "next": "souvenirFamille"
+        },
+        {
+          "si": {
+            "variable": "souvenirFamilleChapitre13",
+            "operateur": "===",
+            "valeur": "protection"
+          },
+          "next": "souvenirFamille"
+        },
+        {
+          "si": {
+            "variable": "souvenirFamilleChapitre13",
+            "operateur": "===",
+            "valeur": "ecoute"
+          },
+          "next": "souvenirFamille"
+        }
+      ]
+    },
+    "souvenirFamille": {
+      "fond": "salon_eva",
+      "dialogues": [
+        {
+          "personnage": "joueur",
+          "texte": "Zoé nous a parlé de son envie de voyager. D’arriver quelque part où elle pourrait choisir ce qu’elle dirait d’elle.",
+          "condition": {
+            "variable": "souvenirFamilleChapitre13",
+            "operateur": "===",
+            "valeur": "voyage"
+          }
+        },
+        {
+          "personnage": "zoe",
+          "texte": "Elle en parlait comme d’une première page toute neuve.",
+          "condition": {
+            "variable": "souvenirFamilleChapitre13",
+            "operateur": "===",
+            "valeur": "voyage"
+          },
+          "son": "zoe"
+        },
+        {
+          "personnage": "claire",
+          "texte": "Je lui demandais toujours où. Peut-être que je n’écoutais pas assez le reste de sa réponse.",
+          "condition": {
+            "variable": "souvenirFamilleChapitre13",
+            "operateur": "===",
+            "valeur": "voyage"
+          },
+          "son": "claire"
+        },
+        {
+          "personnage": "christophe",
+          "texte": "J’aimerais lui poser la question autrement.",
+          "condition": {
+            "variable": "souvenirFamilleChapitre13",
+            "operateur": "===",
+            "valeur": "voyage"
+          },
+          "son": "christophe"
+        },
+        {
+          "personnage": "joueur",
+          "texte": "Zoé disait qu’elle supportait mal la pitié. Qu’elle gardait aussi ses peurs pour éviter de les faire porter aux autres.",
+          "condition": {
+            "variable": "souvenirFamilleChapitre13",
+            "operateur": "===",
+            "valeur": "peurs"
+          }
+        },
+        {
+          "personnage": "zoe",
+          "texte": "Ça ne veut pas dire qu’elle n’avait besoin de personne.",
+          "condition": {
+            "variable": "souvenirFamilleChapitre13",
+            "operateur": "===",
+            "valeur": "peurs"
+          }
+        },
+        {
+          "personnage": "claire",
+          "texte": "Elle répondait souvent que tout allait bien. J’entends encore la façon dont elle disait « mais oui, maman ».",
+          "condition": {
+            "variable": "souvenirFamilleChapitre13",
+            "operateur": "===",
+            "valeur": "peurs"
+          }
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Claire sourit une seconde. Ce ton de voix, elle n’a besoin de personne pour le retrouver.",
+          "condition": {
+            "variable": "souvenirFamilleChapitre13",
+            "operateur": "===",
+            "valeur": "peurs"
+          }
+        },
+        {
+          "personnage": "joueur",
+          "texte": "Émelyne, tu veux raconter l’histoire de la fille qui mangeait seule ?",
+          "condition": {
+            "variable": "souvenirFamilleChapitre13",
+            "operateur": "===",
+            "valeur": "table"
+          }
+        },
+        {
+          "personnage": "emelyne",
+          "texte": "Eva s’est assise près d’elle plusieurs jours. Ensuite, elle a prétendu qu’il nous manquait quelqu’un pour un travail.",
+          "condition": {
+            "variable": "souvenirFamilleChapitre13",
+            "operateur": "===",
+            "valeur": "table"
+          },
+          "son": "emelyne"
+        },
+        {
+          "personnage": "emelyne",
+          "texte": "Elle avait déjà fait les groupes. Elle nous a tous déplacés sans expliquer pourquoi.",
+          "condition": {
+            "variable": "souvenirFamilleChapitre13",
+            "operateur": "===",
+            "valeur": "table"
+          }
+        },
+        {
+          "personnage": "claire",
+          "texte": "Ça lui ressemble. Annoncer que tout est réglé avant que les autres aient compris le problème.",
+          "condition": {
+            "variable": "souvenirFamilleChapitre13",
+            "operateur": "===",
+            "valeur": "table"
+          }
+        },
+        {
+          "personnage": "joueur",
+          "texte": "Bryan nous a raconté comment elle détournait l’attention quand quelqu’un avait besoin d’aide. Tu veux leur en parler ?",
+          "condition": {
+            "variable": "souvenirFamilleChapitre13",
+            "operateur": "===",
+            "valeur": "protection"
+          }
+        },
+        {
+          "personnage": "bryan",
+          "texte": "Elle prenait parfois une faute sur elle. Après, impossible de la remercier sans qu’elle change de sujet.",
+          "condition": {
+            "variable": "souvenirFamilleChapitre13",
+            "operateur": "===",
+            "valeur": "protection"
+          },
+          "son": "bryan"
+        },
+        {
+          "personnage": "christophe",
+          "texte": "Vous avez vu des choses qu’elle ne rapportait pas à la maison.",
+          "condition": {
+            "variable": "souvenirFamilleChapitre13",
+            "operateur": "===",
+            "valeur": "protection"
+          }
+        },
+        {
+          "personnage": "bryan",
+          "texte": "Oui. Je crois que ça lui aurait paru beaucoup trop solennel, raconté comme ça.",
+          "condition": {
+            "variable": "souvenirFamilleChapitre13",
+            "operateur": "===",
+            "valeur": "protection"
+          }
+        },
+        {
+          "personnage": "joueur",
+          "texte": "Et vous ? Quel souvenir vous revient ?",
+          "condition": {
+            "variable": "souvenirFamilleChapitre13",
+            "operateur": "===",
+            "valeur": "ecoute"
+          }
+        },
+        {
+          "personnage": "claire",
+          "texte": "Elle laissait toujours un fond de jus dans la bouteille. Juste assez pour dire que ce n’était pas à elle de la jeter.",
+          "condition": {
+            "variable": "souvenirFamilleChapitre13",
+            "operateur": "===",
+            "valeur": "ecoute"
+          }
+        },
+        {
+          "personnage": "zoe",
+          "texte": "Ah. Ça, je la reconnais.",
+          "condition": {
+            "variable": "souvenirFamilleChapitre13",
+            "operateur": "===",
+            "valeur": "ecoute"
+          }
+        },
+        {
+          "personnage": "claire",
+          "texte": "Je râlais. Je voudrais tellement pouvoir râler encore pour ça.",
+          "condition": {
+            "variable": "souvenirFamilleChapitre13",
+            "operateur": "===",
+            "valeur": "ecoute"
+          }
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Christophe regarde la chaise vide. Il ne remercie pas leurs souvenirs d’expliquer la disparition. Il les remercie d’avoir rendu Eva présente quelques minutes."
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Il regrette toujours les conversations manquées. Mais il peut écouter celle-ci jusqu’au bout.",
+          "condition": {
+            "variable": "regardEvaChapitre12",
+            "operateur": "===",
+            "valeur": "regret"
+          }
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Il garde son espoir pour lui. Il n’a pas besoin de promettre à ses parents qu’Eva reviendra pour rester auprès d’eux.",
+          "condition": {
+            "variable": "regardEvaChapitre12",
+            "operateur": "===",
+            "valeur": "espoir"
+          }
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Ce qu’ils viennent de partager n’efface pas ce qu’Eva avait choisi de garder. Personne n’ouvre ses affaires pour compléter son portrait.",
+          "condition": {
+            "variable": "regardEvaChapitre12",
+            "operateur": "===",
+            "valeur": "respect"
+          }
+        }
+      ],
+      "choix": [
+        {
+          "texte": "Laisser le silence revenir sans l’interrompre",
+          "next": "retourLena"
+        }
+      ]
+    },
+    "retourLena": {
+      "dialogues": [
+        {
+          "personnage": "narrateur",
+          "texte": "Des pas s’arrêtent à l’entrée du salon. Léna tient la poignée avant de regarder sa mère.",
+          "fond": "lena_retour"
+        },
+        {
+          "personnage": "claire",
+          "texte": "Tu veux revenir ?",
+          "son": "claire"
+        },
+        {
+          "personnage": "lena",
+          "texte": "Oui. Je vais essayer.",
+          "son": "lena"
+        },
+        {
+          "personnage": "claire",
+          "texte": "Tu peux ressortir quand tu veux."
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Zoé lui laisse la chaise la plus proche de la porte. Personne ne lui demande de raconter ce qui s’est passé dans sa chambre."
+        },
+        {
+          "personnage": "christophe",
+          "texte": "Nous avons parlé d’un souvenir d’Eva. Tu n’as rien manqué de la vidéo.",
+          "son": "christophe"
+        },
+        {
+          "personnage": "lena",
+          "texte": "D’accord."
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Les feuilles attendent près de l’ordinateur. Ils ont décidé de garder chacun leurs premières impressions avant d’en discuter.",
+          "condition": {
+            "variable": "cadreTemoignagesChapitre13",
+            "operateur": "===",
+            "valeur": "separes"
+          }
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Ils rapprochent les chaises. Leur accord est simple : chacun pourra parler, hésiter ou se taire.",
+          "condition": {
+            "variable": "cadreTemoignagesChapitre13",
+            "operateur": "===",
+            "valeur": "ensemble"
+          }
+        },
+        {
+          "personnage": "christophe",
+          "texte": "Je vais préparer l’extrait."
+        }
+      ],
+      "choix": [
+        {
+          "texte": "Regarder l’écran",
+          "effet": {
+            "pretVideoSalonChapitre13": true,
+            "confianceChristophe": 1
+          },
+          "next": "preparationVideo"
+        }
+      ],
+      "conditions": [
+        {
+          "si": {
+            "variable": "pretVideoSalonChapitre13",
+            "operateur": "===",
+            "valeur": true
+          },
+          "next": "preparationVideo"
+        }
+      ]
+    },
+    "suivreLena": {
+      "fond": "couloir_maison_eva",
+      "ambiance": "maison_calme",
+      "dialogues": [
+        {
+          "personnage": "joueur",
+          "texte": "Je peux aller lui demander si elle veut de la compagnie ?"
+        },
+        {
+          "personnage": "claire",
+          "texte": "Tu peux lui proposer. Si elle préfère rester seule, reviens me le dire.",
+          "son": "claire"
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Dans le couloir, {{nomJoueur}} ralentit. La porte de Léna est entrouverte ; il s’arrête à distance.",
+          "fond": "couloir_maison_eva"
+        },
+        {
+          "personnage": "joueur",
+          "texte": "Léna ? C’est {{nomJoueur}}. Je peux rester un moment ?"
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Elle essuie ses joues et regarde vers la porte."
+        },
+        {
+          "personnage": "lena",
+          "texte": "Oui. Mais je ne sais pas quoi dire.",
+          "son": "lena"
+        }
+      ],
+      "choix": [
+        {
+          "texte": "Entrer avec son accord et lui laisser le temps",
+          "effet": {
+            "entreeLenaChapitre13": "acceptee",
+            "relationLena": 1
+          },
+          "next": "discussionLena"
+        },
+        {
+          "texte": "Proposer de laisser Claire venir à ta place",
+          "effet": {
+            "entreeLenaChapitre13": "claire"
+          },
+          "next": "laisserClaireLena"
+        }
+      ],
+      "conditions": [
+        {
+          "si": {
+            "variable": "entreeLenaChapitre13",
+            "operateur": "===",
+            "valeur": "acceptee"
+          },
+          "next": "discussionLena"
+        },
+        {
+          "si": {
+            "variable": "entreeLenaChapitre13",
+            "operateur": "===",
+            "valeur": "claire"
+          },
+          "next": "laisserClaireLena"
+        }
+      ]
+    },
+    "laisserClaireLena": {
+      "dialogues": [
+        {
+          "personnage": "joueur",
+          "texte": "Tu préférerais que ta mère vienne ?"
+        },
+        {
+          "personnage": "lena",
+          "texte": "Je crois que oui. S’il te plaît.",
+          "son": "lena"
+        },
+        {
+          "personnage": "joueur",
+          "texte": "Je vais la chercher."
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Il referme doucement la porte, sans la pousser jusqu’au bout, puis revient vers Claire."
+        },
+        {
+          "personnage": "joueur",
+          "texte": "Elle voudrait que vous veniez."
+        },
+        {
+          "personnage": "claire",
+          "texte": "Merci de me l’avoir dit.",
+          "son": "claire"
+        }
+      ],
+      "choix": [
+        {
+          "texte": "Rester au salon pendant que Claire la rejoint",
+          "effet": {
+            "voieChapitre13": "salon",
+            "lenaAccompagneeParClaireChapitre13": true
+          },
+          "next": "resterSalon"
+        }
+      ]
+    },
+    "discussionLena": {
+      "dialogues": [
+        {
+          "personnage": "narrateur",
+          "texte": "Léna désigne la chaise près du bureau. Il s’y assied et lui laisse l’espace du lit.",
+          "fond": "chambre_lena"
+        },
+        {
+          "personnage": "lena",
+          "texte": "Tout le monde attend quelque chose. Une image, un appel… Moi, j’attends qu’elle ouvre cette porte.",
+          "son": "lena"
+        },
+        {
+          "personnage": "joueur",
+          "texte": "Tu n’as pas besoin de me trouver quelque chose à dire."
+        },
+        {
+          "personnage": "lena",
+          "texte": "On me demande souvent comment je vais. Je sais plus quoi répondre."
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Il pense à l’élève qu’Eva avait rejointe sans l’interroger. Émelyne avait insisté sur ces jours passés simplement à côté d’elle.",
+          "condition": {
+            "variable": "exempleEmelyneChapitre12",
+            "operateur": "===",
+            "valeur": true
+          }
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Zoé lui avait parlé de la peur d’être plainte. Il ne sait pas si Léna ressent la même chose et se garde de répondre à sa place.",
+          "condition": {
+            "variable": "sujetZoeChapitre12",
+            "operateur": "===",
+            "valeur": "peurs"
+          }
+        }
+      ],
+      "choix": [
+        {
+          "texte": "L’écouter parler de sa sœur, sans chercher une information",
+          "effet": {
+            "approcheLenaChapitre13": "ecoute",
+            "confianceLena": 2
+          },
+          "next": "confidenceLena"
+        },
+        {
+          "texte": "Évoquer le souvenir d’Émelyne et lui proposer simplement ta présence",
+          "condition": {
+            "variable": "exempleEmelyneChapitre12",
+            "operateur": "===",
+            "valeur": true
+          },
+          "effet": {
+            "approcheLenaChapitre13": "presence",
+            "confianceLena": 2
+          },
+          "next": "presenceLena"
+        },
+        {
+          "texte": "Lui demander tout de suite si Eva lui cachait quelque chose",
+          "effet": {
+            "approcheLenaChapitre13": "questions",
+            "confianceLena": -1
+          },
+          "next": "impatienceLena"
+        }
+      ],
+      "conditions": [
+        {
+          "si": {
+            "variable": "approcheLenaChapitre13",
+            "operateur": "===",
+            "valeur": "ecoute"
+          },
+          "next": "confidenceLena"
+        },
+        {
+          "si": {
+            "variable": "approcheLenaChapitre13",
+            "operateur": "===",
+            "valeur": "presence"
+          },
+          "next": "presenceLena"
+        },
+        {
+          "si": {
+            "variable": "approcheLenaChapitre13",
+            "operateur": "===",
+            "valeur": "questions"
+          },
+          "next": "impatienceLena"
+        }
+      ]
+    },
+    "presenceLena": {
+      "dialogues": [
+        {
+          "personnage": "joueur",
+          "texte": "Hier, Émelyne nous a raconté qu’Eva avait rejoint une élève qui déjeunait seule. Sans lui demander de tout expliquer."
+        },
+        {
+          "personnage": "lena",
+          "texte": "Elle faisait ça.",
+          "son": "lena"
+        },
+        {
+          "personnage": "joueur",
+          "texte": "Je peux juste rester là. Tu me dis si tu veux que je parte."
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Léna desserre l’élastique autour de son poignet."
+        },
+        {
+          "personnage": "lena",
+          "texte": "Tu peux rester."
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Ils attendent un peu. Cette fois, c’est elle qui reprend la conversation."
+        }
+      ],
+      "choix": [
+        {
+          "texte": "La laisser choisir ce qu’elle veut raconter",
+          "next": "confidenceLena"
+        }
+      ]
+    },
+    "impatienceLena": {
+      "dialogues": [
+        {
+          "personnage": "joueur",
+          "texte": "Est-ce qu’elle t’avait parlé d’un problème ? D’un secret, de quelqu’un…"
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Léna relève la tête. Ses mains se referment sur l’élastique."
+        },
+        {
+          "personnage": "lena",
+          "texte": "C’est pour ça que tu es venu ?",
+          "son": "lena"
+        },
+        {
+          "personnage": "joueur",
+          "texte": "Je cherche juste à comprendre."
+        },
+        {
+          "personnage": "lena",
+          "texte": "Je sais. Tout le monde cherche. Là, j’ai juste besoin qu’elle me manque sans devoir servir à quelque chose."
+        }
+      ],
+      "choix": [
+        {
+          "texte": "Reconnaître ton impatience et lui laisser choisir la suite",
+          "effet": {
+            "reponseLimiteLenaChapitre13": "excuses",
+            "confianceLena": 1
+          },
+          "next": "excusesLena"
+        },
+        {
+          "texte": "Respecter sa demande en retournant au salon",
+          "effet": {
+            "reponseLimiteLenaChapitre13": "depart"
+          },
+          "next": "laisserClaireLena"
+        }
+      ],
+      "conditions": [
+        {
+          "si": {
+            "variable": "reponseLimiteLenaChapitre13",
+            "operateur": "===",
+            "valeur": "excuses"
+          },
+          "next": "excusesLena"
+        },
+        {
+          "si": {
+            "variable": "reponseLimiteLenaChapitre13",
+            "operateur": "===",
+            "valeur": "depart"
+          },
+          "next": "laisserClaireLena"
+        }
+      ]
+    },
+    "excusesLena": {
+      "dialogues": [
+        {
+          "personnage": "joueur",
+          "texte": "Pardon. Tu avais dit que tu ne savais pas quoi dire, et je suis venu avec mes questions."
+        },
+        {
+          "personnage": "lena",
+          "texte": "Oui.",
+          "son": "lena"
+        },
+        {
+          "personnage": "joueur",
+          "texte": "Je peux repartir."
+        },
+        {
+          "personnage": "lena",
+          "texte": "Non. Reste encore un peu. Mais je ne veux pas parler de ses secrets."
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Il accepte. Ce qu’il a demandé laisse une réserve entre eux ; s’excuser ne la fait pas disparaître."
+        }
+      ],
+      "choix": [
+        {
+          "texte": "Rester sans relancer les questions",
+          "next": "confidenceLena"
+        }
+      ]
+    },
+    "confidenceLena": {
+      "dialogues": [
+        {
+          "personnage": "lena",
+          "texte": "On se disputait pour des choses vraiment bêtes. La salle de bains. Un chargeur qu’elle disait ne pas avoir pris.",
+          "son": "lena"
+        },
+        {
+          "personnage": "joueur",
+          "texte": "Et elle l’avait pris ?"
+        },
+        {
+          "personnage": "lena",
+          "texte": "Presque toujours."
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Un sourire lui échappe. Elle l’efface aussitôt avec le dos de la main."
+        },
+        {
+          "personnage": "lena",
+          "texte": "Maintenant, je regarde ce qu’elle a laissé traîner et j’ose plus le déplacer."
+        },
+        {
+          "personnage": "joueur",
+          "texte": "Tu n’es pas obligée de décider de ça aujourd’hui."
+        },
+        {
+          "personnage": "lena",
+          "texte": "Elle parlait de vous. Pas de la même manière, pas tout le temps. Je ne connaissais pas toutes vos histoires."
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Il entend une limite dans cette dernière phrase. Léna est la sœur d’Eva ; elle n’est pas celle qui peut répondre à sa place.",
+          "effet": {
+            "conversationLenaChapitre13": true
+          }
+        }
+      ],
+      "choix": [
+        {
+          "texte": "Demander ce qu’Eva lui avait dit de votre relation",
+          "condition": {
+            "variable": "approcheLenaChapitre13",
+            "operateur": "!==",
+            "valeur": "questions"
+          },
+          "effet": {
+            "sujetLenaChapitre13": "lien"
+          },
+          "next": "revelationSentiments"
+        },
+        {
+          "texte": "La laisser raconter un souvenir de leur vie de sœurs",
+          "effet": {
+            "sujetLenaChapitre13": "soeurs",
+            "confianceLena": 1
+          },
+          "next": "souvenirSoeurs"
+        },
+        {
+          "texte": "Lui proposer de revenir au salon quand elle se sent prête",
+          "effet": {
+            "sujetLenaChapitre13": "retour",
+            "carnetChapitre13": "nonAborde"
+          },
+          "next": "retourSalonFinal"
+        }
+      ],
+      "conditions": [
+        {
+          "si": {
+            "variable": "sujetLenaChapitre13",
+            "operateur": "===",
+            "valeur": "lien"
+          },
+          "next": "revelationSentiments"
+        },
+        {
+          "si": {
+            "variable": "sujetLenaChapitre13",
+            "operateur": "===",
+            "valeur": "soeurs"
+          },
+          "next": "souvenirSoeurs"
+        },
+        {
+          "si": {
+            "variable": "sujetLenaChapitre13",
+            "operateur": "===",
+            "valeur": "retour"
+          },
+          "next": "retourSalonFinal"
+        }
+      ]
+    },
+    "revelationSentiments": {
+      "conditions": [
+        {
+          "si": {
+            "evaFroideApresChapitre6": true,
+            "evaReconciliationChapitre7": {
+              "different": true
+            }
+          },
+          "next": "lienDifficileLena"
+        },
+        {
+          "si": {
+            "variable": "baiserEvaRefuse",
+            "operateur": "===",
+            "valeur": true
+          },
+          "next": "lienAmicalLena"
+        },
+        {
+          "si": {
+            "variable": "relationEva",
+            "operateur": "<",
+            "valeur": 0
+          },
+          "next": "lienDifficileLena"
+        },
+        {
+          "si": {
+            "variable": "confianceEva",
+            "operateur": "<",
+            "valeur": 0
+          },
+          "next": "lienDifficileLena"
+        },
+        {
+          "si": {
+            "variable": "baiserEvaAccepte",
+            "operateur": "===",
+            "valeur": true
+          },
+          "next": "lienProcheLena"
+        },
+        {
+          "si": {
+            "variable": "baiserEvaHesitation",
+            "operateur": "===",
+            "valeur": true
+          },
+          "next": "lienIncertainLena"
+        },
+        {
+          "si": {
+            "variable": "relationEva",
+            "operateur": ">=",
+            "valeur": 30
+          },
+          "next": "verifierConfianceLienEva"
+        },
+        {
+          "sinon": "lienAmicalLena"
+        }
+      ],
+      "dialogues": []
+    },
+    "lienDifficileLena": {
+      "dialogues": [
+        {
+          "personnage": "joueur",
+          "texte": "Qu’est-ce qu’elle disait de moi ?"
+        },
+        {
+          "personnage": "lena",
+          "texte": "Je ne vais pas te dire que tout allait bien entre vous. Je ne sais pas où vous en étiez.",
+          "son": "lena"
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Il se rappelle le déjeuner et les mots qu’il n’a pas pu reprendre.",
+          "condition": {
+            "variable": "evaFroideApresChapitre6",
+            "operateur": "===",
+            "valeur": true
+          }
+        },
+        {
+          "personnage": "joueur",
+          "texte": "Il y a des choses que j’aurais voulu réparer."
+        },
+        {
+          "personnage": "lena",
+          "texte": "Alors c’est à elle qu’il faudra les dire. Moi, je peux t’écouter, mais je peux pas accepter des excuses pour elle."
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Il hoche la tête. Venir soutenir Léna ne réécrit pas ce qu’Eva a vécu avec lui.",
+          "effet": {
+            "lienEvaSelonLenaChapitre13": "difficile"
+          }
+        }
+      ],
+      "choix": [
+        {
+          "texte": "Reconnaître cette limite",
+          "next": "lettreEva"
+        }
+      ]
+    },
+    "lienAmicalLena": {
+      "dialogues": [
+        {
+          "personnage": "joueur",
+          "texte": "Qu’est-ce qu’elle disait de moi ?"
+        },
+        {
+          "personnage": "lena",
+          "texte": "Ton prénom revenait avec ceux des autres. Mais elle ne me racontait pas chaque conversation.",
+          "son": "lena"
+        },
+        {
+          "personnage": "lena",
+          "texte": "Je sais que vous aviez une place dans sa vie. Je ne sais pas laquelle elle aurait donnée à chacun si on lui avait demandé."
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Il repense au baiser qu’il a refusé. Il n’en raconte rien à Léna ; elle n’a pas à expliquer son choix ni à le faire changer d’avis.",
+          "condition": {
+            "variable": "baiserEvaRefuse",
+            "operateur": "===",
+            "valeur": true
+          }
+        },
+        {
+          "personnage": "joueur",
+          "texte": "Je comprends."
+        },
+        {
+          "personnage": "lena",
+          "texte": "J’aimerais pouvoir te répondre mieux. Mais je préfère te dire ce que je sais vraiment."
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Il ne lui demande pas de transformer une amitié, un doute ou une phrase manquante en déclaration.",
+          "effet": {
+            "lienEvaSelonLenaChapitre13": "amical"
+          }
+        }
+      ],
+      "choix": [
+        {
+          "texte": "La remercier de ne pas parler à la place d’Eva",
+          "next": "lettreEva"
+        }
+      ]
+    },
+    "lienIncertainLena": {
+      "dialogues": [
+        {
+          "personnage": "joueur",
+          "texte": "Est-ce qu’elle t’avait parlé de moi ?"
+        },
+        {
+          "personnage": "lena",
+          "texte": "Oui. Mais je ne saurais pas te dire ce qu’elle attendait exactement.",
+          "son": "lena"
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Son hésitation devant le baiser lui revient. Ce moment appartient à Eva et à lui ; il ne le donne pas à Léna comme une question à résoudre."
+        },
+        {
+          "personnage": "lena",
+          "texte": "Elle pouvait réfléchir longtemps à un message, puis faire comme si elle venait de l’écrire en deux secondes."
+        },
+        {
+          "personnage": "joueur",
+          "texte": "Ça ne dit pas tout."
+        },
+        {
+          "personnage": "lena",
+          "texte": "Non. Et je ne sais pas ce qu’elle t’a dit à toi."
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Il accepte de laisser cette conversation inachevée, comme elle l’était réellement.",
+          "effet": {
+            "lienEvaSelonLenaChapitre13": "incertain"
+          }
+        }
+      ],
+      "choix": [
+        {
+          "texte": "Ne pas lui demander de conclure",
+          "next": "lettreEva"
+        }
+      ]
+    },
+    "lienProcheLena": {
+      "dialogues": [
+        {
+          "personnage": "joueur",
+          "texte": "Est-ce qu’elle t’avait parlé de moi ?"
+        },
+        {
+          "personnage": "lena",
+          "texte": "Oui. Elle attendait tes messages. Ça se voyait même quand elle faisait autre chose.",
+          "son": "lena"
+        },
+        {
+          "personnage": "lena",
+          "texte": "Je crois qu’elle avait des sentiments pour toi."
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Il relève la tête. Léna ne sourit pas comme si elle venait de lui offrir une bonne nouvelle."
+        },
+        {
+          "personnage": "lena",
+          "texte": "C’est ce que j’ai compris. Elle ne m’a pas demandé de venir te le dire, et je ne connais pas toutes vos conversations."
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Il repense au baiser qu’il a accepté. C’est un souvenir réel entre eux, pas une raison d’exiger de Léna qu’elle confirme davantage.",
+          "condition": {
+            "variable": "baiserEvaAccepte",
+            "operateur": "===",
+            "valeur": true
+          }
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Leur proximité lui revient, avec les choses qu’ils n’ont pas dites. Il entend les mots de Léna comme son regard sur sa sœur, pas comme une promesse d’Eva.",
+          "condition": {
+            "variable": "baiserEvaAccepte",
+            "operateur": "!==",
+            "valeur": true
+          }
+        },
+        {
+          "personnage": "joueur",
+          "texte": "Merci de me dire comment tu le voyais."
+        },
+        {
+          "personnage": "lena",
+          "texte": "Je voudrais qu’elle puisse te répondre elle-même.",
+          "effet": {
+            "lienEvaSelonLenaChapitre13": "proche",
+            "infoEvaSentimentsJoueur": true
+          }
+        }
+      ],
+      "choix": [
+        {
+          "texte": "Laisser à Eva les mots qu’elle n’a pas encore dits",
+          "next": "lettreEva"
+        }
+      ]
+    },
+    "souvenirSoeurs": {
+      "dialogues": [
+        {
+          "personnage": "joueur",
+          "texte": "Tu veux me raconter un souvenir de vous deux ? N’importe lequel."
+        },
+        {
+          "personnage": "lena",
+          "texte": "Elle changeait les règles des jeux quand elle était en train de perdre.",
+          "son": "lena"
+        },
+        {
+          "personnage": "joueur",
+          "texte": "Zoé et Bryan nous ont raconté ça hier."
+        },
+        {
+          "personnage": "lena",
+          "texte": "Ah. Donc elle le faisait aussi avec vous."
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Cette fois, Léna laisse le sourire rester."
+        },
+        {
+          "personnage": "lena",
+          "texte": "Moi, j’écrivais les règles avant de commencer. Elle disait que j’abusais."
+        },
+        {
+          "personnage": "joueur",
+          "texte": "Et ça marchait ?"
+        },
+        {
+          "personnage": "lena",
+          "texte": "Pas toujours. Elle trouvait un oubli."
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Puis elle regarde de nouveau la porte. Ce souvenir ne l’a pas guérie de l’attente, mais il lui a rendu quelques secondes avec sa sœur."
+        }
+      ],
+      "choix": [
+        {
+          "texte": "Rester encore un instant",
+          "next": "lettreEva"
+        }
+      ]
+    },
+    "lettreEva": {
+      "conditions": [
+        {
+          "si": {
+            "variable": "approcheLenaChapitre13",
+            "operateur": "===",
+            "valeur": "questions"
+          },
+          "next": "confidenceLimiteeLena"
+        },
+        {
+          "sinon": "propositionCarnetEva"
+        }
+      ],
+      "dialogues": []
+    },
+    "confidenceLimiteeLena": {
+      "dialogues": [
+        {
+          "personnage": "lena",
+          "texte": "Merci d’avoir arrêté les questions.",
+          "son": "lena"
+        },
+        {
+          "personnage": "joueur",
+          "texte": "Tu me l’avais demandé."
+        },
+        {
+          "personnage": "lena",
+          "texte": "Je crois que je peux retourner avec les autres, maintenant."
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Elle se lève. Il ne cherche pas à prolonger ce moment pour obtenir ce qu’elle avait refusé de raconter."
+        }
+      ],
+      "choix": [
+        {
+          "texte": "La laisser décider du retour au salon",
+          "effet": {
+            "carnetChapitre13": "nonPropose",
+            "limiteLenaRespecteeChapitre13": true
+          },
+          "next": "retourSalonFinal"
+        }
+      ]
+    },
+    "propositionCarnetEva": {
+      "dialogues": [
+        {
+          "personnage": "narrateur",
+          "texte": "Léna ouvre un tiroir de sa table de nuit et en sort un petit carnet bleu.",
+          "fond": "journal_eva"
+        },
+        {
+          "personnage": "lena",
+          "texte": "C’est à Eva. Elle l’avait laissé ici.",
+          "son": "lena"
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Elle garde le carnet fermé, une main posée sur la couverture."
+        },
+        {
+          "personnage": "lena",
+          "texte": "Elle écrivait des phrases quand elle n’arrivait pas à les dire. Un jour, elle m’en a lu une."
+        },
+        {
+          "personnage": "lena",
+          "texte": "Je peux te redire celle-là. Mais je ne veux pas qu’on lise le reste en son absence."
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Il avait défendu au parc le droit d’Eva à garder une part d’elle-même. Cette fois, cette limite a la forme d’un objet posé devant lui.",
+          "condition": {
+            "variable": "regardEvaChapitre12",
+            "operateur": "===",
+            "valeur": "respect"
+          }
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Il aurait voulu mieux la connaître. Ce manque ne lui donne pas davantage le droit d’ouvrir le carnet.",
+          "condition": {
+            "variable": "regardEvaChapitre12",
+            "operateur": "===",
+            "valeur": "regret"
+          }
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Il imagine Eva revenant chercher son carnet. L’idée suffit à le laisser entre les mains de Léna.",
+          "condition": {
+            "variable": "regardEvaChapitre12",
+            "operateur": "===",
+            "valeur": "espoir"
+          }
+        }
+      ],
+      "choix": [
+        {
+          "texte": "Écouter uniquement la phrase qu’Eva avait lue à Léna",
+          "effet": {
+            "carnetChapitre13": "phrasePartagee",
+            "infoEvaCarnet": true,
+            "confianceLena": 1
+          },
+          "next": "lireCarnetEva"
+        },
+        {
+          "texte": "Préférer laisser ces mots à Eva",
+          "effet": {
+            "carnetChapitre13": "prive",
+            "confianceLena": 1,
+            "empathie": 1
+          },
+          "next": "respecterCarnetEva"
+        }
+      ],
+      "conditions": [
+        {
+          "si": {
+            "variable": "carnetChapitre13",
+            "operateur": "===",
+            "valeur": "phrasePartagee"
+          },
+          "next": "lireCarnetEva"
+        },
+        {
+          "si": {
+            "variable": "carnetChapitre13",
+            "operateur": "===",
+            "valeur": "prive"
+          },
+          "next": "respecterCarnetEva"
+        }
+      ]
+    },
+    "lireCarnetEva": {
+      "dialogues": [
+        {
+          "personnage": "lena",
+          "texte": "« J’aimerais avoir le courage de lui dire ce que je ressens… même si ça doit tout changer. »",
+          "son": "lena"
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Léna récite la phrase sans ouvrir le carnet."
+        },
+        {
+          "personnage": "lena",
+          "texte": "Elle n’avait pas donné de nom."
+        },
+        {
+          "personnage": "lena",
+          "texte": "Je pense qu’elle parlait de toi. Mais c’est mon interprétation, comme ce que je viens de te dire.",
+          "condition": {
+            "variable": "lienEvaSelonLenaChapitre13",
+            "operateur": "===",
+            "valeur": "proche"
+          }
+        },
+        {
+          "personnage": "lena",
+          "texte": "Je ne sais pas de qui elle parlait. Je ne veux pas inventer le prénom qui manque.",
+          "condition": {
+            "variable": "lienEvaSelonLenaChapitre13",
+            "operateur": "!==",
+            "valeur": "proche"
+          }
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Ces mots ne règlent pas leur désaccord. Il ne les prend pas pour des excuses qu’Eva lui aurait adressées.",
+          "condition": {
+            "variable": "lienEvaSelonLenaChapitre13",
+            "operateur": "===",
+            "valeur": "difficile"
+          }
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Il garde la phrase telle qu’il l’a entendue, sans lui ajouter un destinataire."
+        },
+        {
+          "personnage": "joueur",
+          "texte": "Le carnet reste ici."
+        },
+        {
+          "personnage": "lena",
+          "texte": "Oui."
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Elle le range dans le tiroir. Il ne lui demande ni de le prendre en photo ni de lire une autre page."
+        }
+      ],
+      "choix": [
+        {
+          "texte": "Garder cette confidence entre vous et rejoindre le salon",
+          "effet": {
+            "confidencesLenaPriveesChapitre13": true
+          },
+          "next": "retourSalonFinal"
+        }
+      ]
+    },
+    "respecterCarnetEva": {
+      "dialogues": [
+        {
+          "personnage": "joueur",
+          "texte": "Je préfère qu’elle puisse décider elle-même si elle veut me le dire."
+        },
+        {
+          "personnage": "lena",
+          "texte": "D’accord.",
+          "son": "lena"
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Léna remet le carnet dans le tiroir, toujours fermé."
+        },
+        {
+          "personnage": "joueur",
+          "texte": "Merci de m’avoir proposé. Et de m’avoir dit où tu voulais t’arrêter."
+        },
+        {
+          "personnage": "lena",
+          "texte": "J’avais peur que tu insistes."
+        },
+        {
+          "personnage": "joueur",
+          "texte": "Je n’ai pas besoin de l’ouvrir pour rester avec toi."
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Elle essuie une dernière fois ses joues, puis cherche ses chaussons du regard."
+        }
+      ],
+      "choix": [
+        {
+          "texte": "La laisser choisir le moment de retourner au salon",
+          "effet": {
+            "confidencesLenaPriveesChapitre13": true
+          },
+          "next": "retourSalonFinal"
+        }
+      ]
+    },
+    "retourSalonFinal": {
+      "fond": "salon_eva",
+      "ambiance": "maison_calme",
+      "dialogues": [
+        {
+          "personnage": "lena",
+          "texte": "On peut y aller.",
+          "son": "lena"
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Ils regagnent le salon. {{nomJoueur}} marche à côté de Léna sans la prendre par la main.",
+          "fond": "salon_eva"
+        },
+        {
+          "personnage": "claire",
+          "texte": "Tu veux t’asseoir près de moi ?",
+          "son": "claire"
+        },
+        {
+          "personnage": "lena",
+          "texte": "Oui."
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Claire lui laisse la chaise la plus proche du couloir. Christophe attend qu’elle se soit installée."
+        },
+        {
+          "personnage": "christophe",
+          "texte": "On n’a pas lancé la vidéo.",
+          "son": "christophe"
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Zoé lui adresse un regard interrogateur. Il lui répond seulement que Léna voulait revenir.",
+          "condition": {
+            "variable": "conversationLenaChapitre13",
+            "operateur": "===",
+            "valeur": true
+          }
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Il garde pour lui la phrase du carnet. Elle n’appartient pas à la conversation qui va suivre.",
+          "condition": {
+            "variable": "carnetChapitre13",
+            "operateur": "===",
+            "valeur": "phrasePartagee"
+          }
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Le carnet est resté fermé. Il ne revient pas au salon avec un secret de plus à raconter.",
+          "condition": {
+            "variable": "carnetChapitre13",
+            "operateur": "===",
+            "valeur": "prive"
+          }
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Léna a fixé une limite, puis lui a permis de rester. Il ne présente pas ce petit pas comme une confiance acquise pour toujours.",
+          "condition": {
+            "variable": "approcheLenaChapitre13",
+            "operateur": "===",
+            "valeur": "questions"
+          }
+        },
+        {
+          "personnage": "christophe",
+          "texte": "Merci d’avoir pris ce temps. Je vais préparer l’extrait."
+        }
+      ],
+      "choix": [
+        {
+          "texte": "Regarder l’écran",
+          "effet": {
+            "pretVideoLenaChapitre13": true,
+            "confianceChristophe": 1
+          },
+          "next": "preparationVideo"
+        }
+      ],
+      "conditions": [
+        {
+          "si": {
+            "variable": "pretVideoLenaChapitre13",
+            "operateur": "===",
+            "valeur": true
+          },
+          "next": "preparationVideo"
+        }
+      ]
+    },
+    "preparationVideo": {
+      "ambiance": "silence",
+      "dialogues": [
+        {
+          "personnage": "narrateur",
+          "texte": "Christophe se lève lentement.",
+          "fond": "preparation_video"
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Il prend une clé USB posée sur le buffet et la branche sur l'ordinateur portable devant lui."
+        },
+        {
+          "personnage": "zoe",
+          "texte": "Qu'est-ce qu'on va voir ?",
+          "son": "zoe"
+        },
+        {
+          "personnage": "christophe",
+          "texte": "Les policiers m'ont autorisé à vous montrer uniquement cette séquence.",
+          "son": "christophe"
+        },
+        {
+          "personnage": "christophe",
+          "texte": "Ils pensent qu'elle pourra peut-être vous aider à comprendre certains événements.",
+          "galerie": "chap13NouvellePiste"
+        },
+        {
+          "personnage": "emelyne",
+          "texte": "...",
+          "son": "emelyne"
+        },
+        {
+          "personnage": "bryan",
+          "texte": "On est prêts.",
+          "son": "bryan"
+        },
+        {
+          "personnage": "christophe",
+          "texte": "Regardez attentivement."
+        }
+      ],
+      "choix": [
+        {
+          "texte": "Lancer la vidéo",
+          "next": "videoSurveillance"
+        }
+      ]
+    },
+    "videoSurveillance": {
+      "fond": false,
+      "ambiance": false,
+      "video": {
+        "fichier": "video_surveillance",
+        "controls": false,
+        "passable": true,
+        "textePasser": "Passer la vidéo",
+        "pauseAudio": true,
+        "volume": 1,
+        "galerie": "chap13VideoSurveillance",
+        "next": "finVideo"
+      }
+    },
+    "finVideo": {
+      "fond": "ecran_noir",
+      "ambiance": "silence",
+      "dialogues": [
+        {
+          "personnage": "narrateur",
+          "texte": "La vidéo s'interrompt brutalement."
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Le salon est plongé dans un silence absolu."
+        },
+        {
+          "personnage": "zoe",
+          "texte": "...",
+          "son": "zoe"
+        },
+        {
+          "personnage": "emelyne",
+          "texte": "Ce n'est pas possible...",
+          "son": "emelyne"
+        },
+        {
+          "personnage": "bryan",
+          "texte": "Quelqu'un la suivait...",
+          "son": "bryan",
+          "galerie": "chap13SilhouetteVideo"
+        },
+        {
+          "personnage": "christophe",
+          "texte": "C'est tout ce que les caméras ont enregistré.",
+          "son": "christophe"
+        }
+      ],
+      "choix": [
+        {
+          "texte": "Continuer",
+          "next": "finChapitre"
+        }
+      ]
+    },
+    "finChapitre": {
+      "fond": "ecran_noir",
+      "ambiance": "musique_fin",
+      "dialogues": [
+        {
+          "personnage": "narrateur",
+          "texte": "L’image a disparu. {{nomJoueur}} regarde encore l’endroit où elle se trouvait."
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Ils prennent les feuilles préparées avant la projection. Chacun écrit ses premières impressions ; aucun nom n’est proposé pour la silhouette.",
+          "condition": {
+            "variable": "cadreTemoignagesChapitre13",
+            "operateur": "===",
+            "valeur": "separes"
+          },
+          "effet": {
+            "impressionsSepareesChapitre13": true
+          }
+        },
+        {
+          "personnage": "zoe",
+          "texte": "On reste encore un peu ?",
+          "condition": {
+            "variable": "cadreTemoignagesChapitre13",
+            "operateur": "===",
+            "valeur": "ensemble"
+          },
+          "son": "zoe"
+        },
+        {
+          "personnage": "emelyne",
+          "texte": "Oui.",
+          "condition": {
+            "variable": "cadreTemoignagesChapitre13",
+            "operateur": "===",
+            "valeur": "ensemble"
+          },
+          "son": "emelyne"
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Léna s’est rapprochée de Claire. {{nomJoueur}} reste à sa place, sans reprendre leur conversation privée devant le groupe.",
+          "condition": {
+            "variable": "voieChapitre13",
+            "operateur": "===",
+            "valeur": "lena"
+          }
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Bryan regarde l’écran éteint. Malgré leur tension, {{nomJoueur}} ne peut pas mettre son nom sur une silhouette qu’il n’a pas identifiée.",
+          "condition": {
+            "variable": "attitudeBryanChapitre13",
+            "operateur": "===",
+            "valeur": "mefiance"
+          }
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Ses doutes sur Bryan n’ont pas disparu. La vidéo ne lui permet pas pour autant d’identifier la personne qui suivait Eva.",
+          "condition": {
+            "bryanSuspectAuxYeuxJoueur": true,
+            "attitudeBryanChapitre13": {
+              "different": "mefiance"
+            }
+          }
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Il pense aux mots de Christophe. Voir ces images ne lui permet toujours pas de savoir ce qu’il aurait pu empêcher.",
+          "condition": {
+            "variable": "positionCulpabiliteChapitre13",
+            "operateur": "===",
+            "valeur": "soutienAccepte"
+          }
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Les regrets reviennent avec l’image. Il garde près de lui les autres voix du salon pour ne pas rester seul avec les siennes.",
+          "condition": {
+            "variable": "positionCulpabiliteChapitre13",
+            "operateur": "===",
+            "valeur": "encoreDifficile"
+          }
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Cette nuit-là…"
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Eva n’était pas seule."
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Quelqu’un marchait derrière elle."
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Mais son identité demeure inconnue."
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "À suivre…"
+        }
+      ],
+      "choix": [
+        {
+          "texte": "Voir les crédits",
+          "next": "credits"
+        }
+      ]
+    },
+    "credits": {
+      "fond": "credits",
+      "ambiance": "theme_fin",
+      "dialogues": [
+        {
+          "personnage": "narrateur",
+          "texte": "FRIENDZONÉ REBORN"
+        },
+        {
+          "personnage": "narrateur",
+          "texte": ""
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Merci d'avoir joué."
+        },
+        {
+          "personnage": "narrateur",
+          "texte": ""
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Scénario"
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "blockforge173"
+        },
+        {
+          "personnage": "narrateur",
+          "texte": ""
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Développement"
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "blockforge173"
+        },
+        {
+          "personnage": "narrateur",
+          "texte": ""
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "À bientôt pour la suite de l'histoire..."
+        }
+      ],
+      "finJeu": true,
+      "messageFin": "Merci d'avoir joué à Friendzoné Reborn."
+    },
+    "verifierConfianceLienEva": {
+      "conditions": [
+        {
+          "si": {
+            "variable": "confianceEva",
+            "operateur": ">=",
+            "valeur": 30
+          },
+          "next": "lienProcheLena"
+        },
+        {
+          "sinon": "lienAmicalLena"
+        }
+      ],
+      "dialogues": []
+    }
+  }
+}

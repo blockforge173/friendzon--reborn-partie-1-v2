@@ -1,0 +1,2503 @@
+{
+    "titre": "chapitre 3 - Premier message",
+    "musique": "chapitre3",
+    "volumeMusique":0.50,
+    "debut": "premierMessage",
+    "scenes": {
+        "premierMessage": {
+            "dialogues": [],
+            "choix": [],
+            "conditions": [
+                {
+                    "si": {
+                        "variable": "numeroEva",
+                        "operateur": "===",
+                        "valeur": true
+                    },
+                    "next": "conversationPriveeEva"
+                },
+                {
+                    "sinon": "conversationGroupeChapitre3"
+                }
+            ]
+        },
+        "conversationPriveeEva": {
+            "fond": "discussion_eva_message",
+            "ambiance": "appartement_joueur",
+            "volumeAmbiance":0.85,
+            "transitionAmbiance": 1500,
+            "galerie": "chap3MomentEva",
+            "dialogues": [
+                {
+                    "personnage": "narrateur",
+                    "texte": "En début de soirée, tu rouvres la conversation avec Eva. Le petit message envoyé au moment d'enregistrer son numéro est toujours présent."
+                },
+                {
+                    "personnage": "joueur",
+                    "texte": "Salut, Eva. Bien rentrée ?"
+                },
+                {
+                    "personnage": "eva",
+                    "variantes": {
+                        "negative": "Oui. Bonsoir.",
+                        "neutre": "Oui, merci, {{nomJoueur}}. Tu as retrouvé ton chemin ?",
+                        "amicale": "Oui, merci.",
+                        "proche": "Oui. Ça me fait plaisir de voir ton message, {{nomJoueur}}."
+                    },
+                    "son": "eva",
+                    "volumeSon":0.30
+                },
+                {
+                    "personnage": "joueur",
+                    "texte": "Oui, je suis chez moi. La journée était bien remplie."
+                },
+                {
+                    "personnage": "eva",
+                    "texte": "C'est vrai. On a enfin pu souffler en sortant des cours."
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Revenir sur le travail de groupe",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "J'ai repensé à notre travail de tout à l'heure. C'était plus simple une fois qu'on a pu se concentrer."
+                    },
+                    "next": "souvenirGeologie"
+                },
+                {
+                    "texte": "Évoquer Zoé et votre rencontre à la cafétéria",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Zoé avait encore de l'énergie en partant. Hier déjà, malgré le chocolat renversé, elle ne manquait pas de conversation."
+                    },
+                    "condition": {
+                        "operateur": "===",
+                        "valeur": true,
+                        "variable": "aideZoeCafeteria"
+                    },
+                    "next": "souvenirCafeteria"
+                },
+                {
+                    "texte": "Lui dire que tu aimerais mieux la connaître",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "J'avais surtout envie de te parler en dehors des cours. Tu me plais, et j'aimerais apprendre à te connaître."
+                    },
+                    "effet": {
+                        "audace": 1
+                    },
+                    "next": "reponseApprocheDirecte"
+                }
+            ]
+        },
+        "souvenirGeologie": {
+            "dialogues": [
+                {
+                    "personnage": "eva",
+                    "variantes": {
+                        "negative": "Au moins, on a terminé.",
+                        "neutre": "Oui, on a fini par avancer.",
+                        "amicale": "J'ai bien aimé qu'on compare nos réponses à la fin.",
+                        "proche": "J'ai aimé travailler avec toi. On arrivait à s'écouter, même quand on n'était pas d'accord."
+                    },
+                    "son": "eva",
+                    "volumeSon":0.30
+                },
+                {
+                    "personnage": "eva",
+                    "texte": "Quand tu as défendu Bryan, ça a permis de demander une vérification au lieu de laisser l'accusation s'installer.",
+                    "condition": {
+                        "variable": "reactionAccusationBryan",
+                        "operateur": "===",
+                        "valeur": "defense"
+                    }
+                },
+                {
+                    "personnage": "eva",
+                    "texte": "Tu as attendu que le professeur vérifie. Avec ce qui se disait autour, ce n'était pas facile de savoir quoi penser.",
+                    "condition": {
+                        "variable": "reactionAccusationBryan",
+                        "operateur": "===",
+                        "valeur": "attente"
+                    }
+                },
+                {
+                    "personnage": "eva",
+                    "texte": "En lui demandant ses calculs, tu as laissé Bryan répondre avec son travail.",
+                    "condition": {
+                        "variable": "reactionAccusationBryan",
+                        "operateur": "===",
+                        "valeur": "explication"
+                    }
+                },
+                {
+                    "personnage": "eva",
+                    "texte": "Heureusement, le professeur a vérifié les feuilles. On a pu reprendre l'exercice."
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Privilégier un travail plus calme la prochaine fois",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "J'espère surtout que la prochaine séance sera plus tranquille pour tout le monde."
+                    },
+                    "effet": {
+                        "confianceEva": 1
+                    },
+                    "next": "discussionGeologie"
+                },
+                {
+                    "texte": "Détendre l'échange",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "La prochaine fois, je vote pour un exercice sans public autour de la table."
+                    },
+                    "effet": {
+                        "relationEva": 1,
+                        "humour": 1
+                    },
+                    "next": "discussionGeologie"
+                }
+            ]
+        },
+        "discussionGeologie": {
+            "dialogues": [
+                {
+                    "personnage": "eva",
+                    "texte": "Oui. Et avec des consignes qu'on n'aura pas à relire trois fois.",
+                    "son": "eva",
+                    "volumeSon":0.30
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Vous échangez encore quelques messages sur le cours. Puis le rythme ralentit : la conversation n'a plus besoin du devoir pour continuer."
+                },
+                {
+                    "personnage": "eva",
+                    "variantesConfiance": {
+                        "negative": "Je n'ai pas beaucoup de temps ce soir.",
+                        "faible": "Je fais une pause avant de ressortir.",
+                        "moyenne": "J'avais besoin d'une soirée un peu différente après les cours.",
+                        "haute": "Je suis contente qu'on puisse se parler sans avoir une feuille d'exercice entre nous."
+                    }
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Lui laisser de la place pour parler",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "On peut laisser les cours de côté. Tu as prévu quelque chose ce soir ?"
+                    },
+                    "effet": {
+                        "confianceEva": 1
+                    },
+                    "next": "evaParleDeBryanSimple"
+                },
+                {
+                    "texte": "Exprimer ton plaisir de discuter ensemble",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Ça me plaît de parler avec toi comme ça, même de choses toutes simples."
+                    },
+                    "effet": {
+                        "relationEva": 1
+                    },
+                    "next": "complimentEva"
+                }
+            ]
+        },
+        "souvenirCafeteria": {
+            "dialogues": [
+                {
+                    "personnage": "eva",
+                    "texte": "Elle avait surtout hâte de créer le groupe. Je crois qu'elle préparait déjà son premier message.",
+                    "son": "eva",
+                    "volumeSon":0.30
+                },
+                {
+                    "personnage": "eva",
+                    "variantes": {
+                        "negative": "Elle n'a pas oublié que tu l'as aidée hier.",
+                        "neutre": "Elle a apprécié que tu l'aides hier.",
+                        "amicale": "Tu lui as évité de se retrouver seule à tout nettoyer hier.",
+                        "proche": "Elle était contente que tu lui donnes un coup de main. Moi aussi, j'ai apprécié ton geste."
+                    }
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Reconnaître son intention de bien faire",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Elle avait l'air vraiment embêtée. Je voulais simplement l'aider."
+                    },
+                    "effet": {
+                        "gentillesse": 1,
+                        "confianceEva": 1
+                    },
+                    "next": "rappelIncidentZoe"
+                },
+                {
+                    "texte": "Rester léger sans se moquer de Zoé",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "On devrait seulement éloigner les boissons des cahiers, la prochaine fois."
+                    },
+                    "effet": {
+                        "humour": 1
+                    },
+                    "next": "rappelIncidentZoe"
+                }
+            ]
+        },
+        "rappelIncidentZoe": {
+            "dialogues": [
+                {
+                    "personnage": "eva",
+                    "texte": "Oui. Elle a trébuché avec les deux gobelets, et après, plus personne ne savait par où commencer.",
+                    "son": "eva",
+                    "volumeSon":0.30
+                },
+                {
+                    "personnage": "eva",
+                    "texte": "Elle s'en veut quand elle fait ce genre de maladresse. Même si elle plaisante juste après."
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Eva parle de son amie avec affection, sans minimiser ce qui s'est passé."
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Apprécier la façon dont Eva parle de Zoé",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "J'aime bien que tu voies autre chose que sa maladresse."
+                    },
+                    "effet": {
+                        "relationEva": 1
+                    },
+                    "next": "complimentEva"
+                },
+                {
+                    "texte": "Laisser la journée derrière vous",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "J'espère que demain sera plus tranquille. Tu fais quoi de ta soirée ?"
+                    },
+                    "effet": {
+                        "confianceEva": 1
+                    },
+                    "next": "evaParleDeBryanSimple"
+                }
+            ]
+        },
+        "complimentEva": {
+            "dialogues": [
+                {
+                    "personnage": "eva",
+                    "variantes": {
+                        "negative": "Tu me connais encore peu.",
+                        "neutre": "C'est gentil. Qu'est-ce qui te donne cette impression ?",
+                        "amicale": "C'est gentil... Qu'est-ce qui t'a donné envie de continuer à me parler ?",
+                        "proche": "Ça me touche. Mais je suis curieuse : qu'est-ce qui te plaît dans nos échanges ?"
+                    },
+                    "son": "eva",
+                    "volumeSon":0.30
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "S'appuyer sur ce que tu as observé",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Tu prends le temps d'écouter les gens. J'ai envie de faire pareil avec toi."
+                    },
+                    "effet": {
+                        "relationEva": 2,
+                        "confianceEva": 1
+                    },
+                    "next": "evaToucheeCompliment"
+                },
+                {
+                    "texte": "Reconnaître que vous vous découvrez encore",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "C'est une première impression. J'ai envie de voir ce qu'on découvrira en discutant."
+                    },
+                    "effet": {
+                        "confianceEva": 2
+                    },
+                    "next": "evaReagitRisque"
+                }
+            ]
+        },
+        "evaToucheeCompliment": {
+            "dialogues": [
+                {
+                    "personnage": "eva",
+                    "variantes": {
+                        "negative": "D'accord. Prenons le temps, alors.",
+                        "neutre": "Merci. J'apprécie que tu le dises comme ça.",
+                        "amicale": "Merci. Ça me fait plaisir que tu aies remarqué ça.",
+                        "proche": "Merci, {{nomJoueur}}. J'aime bien la façon dont cette conversation commence."
+                    },
+                    "son": "eva",
+                    "volumeSon":0.30
+                },
+                {
+                    "personnage": "eva",
+                    "texte": "Je vais quand même devoir m'interrompre bientôt."
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "La laisser expliquer",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Tu as quelque chose de prévu ?"
+                    },
+                    "next": "evaParleDeBryanSimple"
+                }
+            ]
+        },
+        "evaReagitRisque": {
+            "dialogues": [
+                {
+                    "personnage": "eva",
+                    "variantes": {
+                        "negative": "On verra avec le temps.",
+                        "neutre": "On aura d'autres occasions de discuter.",
+                        "amicale": "J'ai envie de continuer à te découvrir aussi.",
+                        "proche": "Oui. Et j'aimerais qu'on garde cette façon de se parler."
+                    }
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Lui demander ce qu'elle a prévu",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Tu es libre ce soir, ou tu avais prévu de sortir ?"
+                    },
+                    "next": "evaParleDeBryanSimple"
+                }
+            ]
+        },
+        "reponseApprocheDirecte": {
+            "fond": "discussion_eva_message",
+            "ambiance": "appartement_joueur",
+            "volumeAmbiance":0.85,
+            "transitionAmbiance": 1500,
+            "dialogues": [
+                {
+                    "personnage": "eva",
+                    "variantes": {
+                        "negative": "Je préfère être claire : je veux bien discuter, mais je ne te promets rien.",
+                        "neutre": "Tu es direct. Je préfère qu'on apprenne d'abord à se connaître.",
+                        "amicale": "Je suis contente que tu me le dises. Mais j'ai envie qu'on prenne notre temps.",
+                        "proche": "Je m'en doutais un peu. J'aime discuter avec toi, mais je préfère ne rien précipiter."
+                    },
+                    "son": "eva",
+                    "volumeSon":0.30
+                },
+                {
+                    "personnage": "eva",
+                    "texte": "On vient seulement de commencer à se connaître en dehors des cours."
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Respecter son rythme",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "D'accord. Tu n'as pas à me donner une réponse maintenant."
+                    },
+                    "effet": {
+                        "confianceEva": 2
+                    },
+                    "next": "evaParleDeBryanSimple"
+                },
+                {
+                    "texte": "Chercher malgré tout une réponse immédiate",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Tu dois quand même savoir si j'ai une chance, ou non ?"
+                    },
+                    "effet": {
+                        "relationEva": -2,
+                        "confianceEva": -3,
+                        "audace": 1
+                    },
+                    "next": "evaPoseLimite"
+                }
+            ]
+        },
+        "evaPoseLimite": {
+            "dialogues": [
+                {
+                    "personnage": "eva",
+                    "texte": "Je viens justement de te dire que je voulais prendre mon temps.",
+                    "son": "eva",
+                    "volumeSon":0.30
+                },
+                {
+                    "personnage": "eva",
+                    "texte": "Avoir mon numéro ne veut pas dire que je dois répondre à cette question. Je veux pouvoir discuter sans me sentir poussée."
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Présenter des excuses",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Tu as raison. Ma question te mettait la pression. Je vais arrêter."
+                    },
+                    "effet": {
+                        "confianceEva": 1
+                    },
+                    "next": "evaParleDeBryanSimple"
+                },
+                {
+                    "texte": "Accepter la limite sans t'excuser",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "D'accord. On laisse cette question de côté."
+                    },
+                    "next": "evaParleDeBryanSimple"
+                }
+            ]
+        },
+        "conversationGroupeChapitre3": {
+            "fond": "chambre_joueur",
+            "ambiance": "appartement_joueur",
+            "volumeAmbiance":0.85,
+            "transitionAmbiance": 1500,
+            "effet": {
+                "groupeDiscussion": true
+            },
+            "dialogues": [
+                {
+                    "personnage": "narrateur",
+                    "texte": "En début de soirée, ton téléphone vibre. Le groupe de cours réunit Zoé, Eva, Bryan et toi. Les profils de l'application permettent d'y discuter sans échanger vos numéros personnels."
+                },
+                {
+                    "personnage": "zoe",
+                    "texte": "J'ai mis la photo de l'énoncé. Et oui, j'ai vérifié qu'on pouvait lire la dernière question.",
+                    "son": "zoe"
+                },
+                {
+                    "personnage": "bryan",
+                    "texte": "Merci. J'ajoute mes notes, ça pourra servir pour la suite.",
+                    "son": "bryan"
+                },
+                {
+                    "personnage": "eva",
+                    "texte": "On pourra comparer demain. Pas besoin de refaire tout le devoir ce soir.",
+                    "son": "eva",
+                    "volumeSon":0.30
+                },
+                {
+                    "personnage": "zoe",
+                    "texte": "Je vote pour cette proposition."
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Proposer une synthèse pour le groupe",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Je peux regrouper les points qu'on n'a pas encore bien compris. On regardera ça demain."
+                    },
+                    "effet": {
+                        "confianceEva": 2,
+                        "confianceBryan": 1
+                    },
+                    "next": "groupeReponseTravail"
+                },
+                {
+                    "texte": "Plaisanter avec Zoé",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Premier soir du groupe et les devoirs sont déjà en pause. Organisation impeccable."
+                    },
+                    "effet": {
+                        "relationZoe": 2,
+                        "relationEva": 1,
+                        "humour": 1
+                    },
+                    "next": "groupeReponseHumour"
+                },
+                {
+                    "texte": "Remercier sans prendre toute la place",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "J'ai reçu les deux fichiers, merci. Je vous lis, même si je ne réponds pas à tout."
+                    },
+                    "effet": {
+                        "prudence": 1
+                    },
+                    "next": "groupeReponseDiscrete"
+                }
+            ]
+        },
+        "groupeReponseTravail": {
+            "dialogues": [
+                {
+                    "personnage": "bryan",
+                    "texte": "Bonne idée. Je compléterai si j'ai oublié une partie.",
+                    "son": "bryan"
+                },
+                {
+                    "personnage": "zoe",
+                    "texte": "Je mettrai mes points d'interrogation. Il y en a quelques-uns."
+                },
+                {
+                    "personnage": "eva",
+                    "variantes": {
+                        "negative": "D'accord. Merci.",
+                        "neutre": "Merci, ce sera utile.",
+                        "amicale": "Merci. Tu nous évites de chercher dans tous les messages.",
+                        "proche": "J'aime bien qu'on puisse compter sur toi sans que tu essaies de tout faire seul."
+                    },
+                    "son": "eva",
+                    "volumeSon":0.30
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Continuer l'échange",
+                    "next": "groupeAvantDepart"
+                }
+            ]
+        },
+        "groupeReponseHumour": {
+            "dialogues": [
+                {
+                    "personnage": "zoe",
+                    "texte": "Je préfère appeler ça une gestion raisonnable de nos forces.",
+                    "son": "zoe"
+                },
+                {
+                    "personnage": "bryan",
+                    "texte": "Tant qu'on se souvient de reprendre demain, ça me va.",
+                    "son": "bryan"
+                },
+                {
+                    "personnage": "eva",
+                    "texte": "Je garderai une capture de cet engagement.",
+                    "son": "eva",
+                    "volumeSon":0.30
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Les réponses arrivent presque en même temps. La conversation devient moins scolaire."
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Continuer l'échange",
+                    "next": "groupeAvantDepart"
+                }
+            ]
+        },
+        "groupeReponseDiscrete": {
+            "dialogues": [
+                {
+                    "personnage": "eva",
+                    "texte": "Pas de souci. On n'est pas obligés de répondre à chaque notification.",
+                    "son": "eva",
+                    "volumeSon":0.30
+                },
+                {
+                    "personnage": "zoe",
+                    "texte": "Même aux miennes. Je vais essayer de ne pas en envoyer quinze à la suite.",
+                    "son": "zoe"
+                },
+                {
+                    "personnage": "bryan",
+                    "texte": "On mettra les informations importantes au même endroit.",
+                    "son": "bryan"
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Tu peux suivre la discussion à ton rythme. Quelques messages plus tard, Eva t'adresse une question."
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Lire la suite",
+                    "next": "groupeAvantDepart"
+                }
+            ]
+        },
+        "groupeAvantDepart": {
+            "dialogues": [
+                {
+                    "personnage": "eva",
+                    "texte": "Et toi, {{nomJoueur}}, tu commences à prendre tes repères ? La journée n'était pas très reposante.",
+                    "son": "eva",
+                    "volumeSon":0.30
+                },
+                {
+                    "personnage": "joueur",
+                    "texte": "Un peu mieux, oui. Ça aide de pouvoir vous retrouver ici."
+                },
+                {
+                    "personnage": "bryan",
+                    "texte": "Eva, on se retrouve toujours tout à l'heure ?",
+                    "son": "bryan"
+                },
+                {
+                    "personnage": "eva",
+                    "texte": "Oui. Je te confirme quand je pars."
+                },
+                {
+                    "personnage": "zoe",
+                    "texte": "Je vous laisse, j'ai quelque chose à terminer. À demain !"
+                },
+                {
+                    "personnage": "bryan",
+                    "texte": "À demain. Je vais me préparer aussi."
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Le fil se calme. Eva reste encore quelques minutes."
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Proposer de continuer à deux",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Eva, ça te dirait qu'on discute un peu en privé ? Je ne veux pas remplir le groupe avec nos messages."
+                    },
+                    "effet": {
+                        "confianceEva": 1
+                    },
+                    "next": "evaAcceptePriveChapitre3"
+                },
+                {
+                    "texte": "Laisser Eva choisir de prolonger",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Je vais laisser le groupe tranquille aussi. Merci pour les notes, et bonne soirée."
+                    },
+                    "next": "evaInitiativePriveChapitre3"
+                },
+                {
+                    "texte": "Réclamer son numéro avec trop d'assurance",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Donne-moi plutôt ton numéro, ce sera plus simple que ce groupe."
+                    },
+                    "effet": {
+                        "relationEva": -2,
+                        "confianceEva": -3
+                    },
+                    "next": "evaCadreNumeroChapitre3"
+                }
+            ]
+        },
+        "evaAcceptePriveChapitre3": {
+            "dialogues": [
+                {
+                    "personnage": "eva",
+                    "texte": "Oui. Je t'envoie mon numéro personnel dans un message direct de l'application.",
+                    "son": "eva",
+                    "volumeSon":0.30
+                },
+                {
+                    "personnage": "eva",
+                    "variantesConfiance": {
+                        "negative": "On peut continuer à discuter, mais je préfère qu'on reste sur des choses simples pour l'instant.",
+                        "faible": "Ce sera plus pratique pour reprendre la conversation sans faire sonner tout le groupe.",
+                        "moyenne": "Je préfère aussi discuter au calme, à deux.",
+                        "haute": "J'avais envie de continuer à te parler. Tu m'as devancée."
+                    }
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Tu reçois son message direct. Il contient son numéro, il n'est pas publié dans le groupe."
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Enregistrer son numéro et lui envoyer un SMS",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Merci. Je t'envoie un message pour que tu aies aussi le mien."
+                    },
+                    "effet": {
+                        "numeroEva": true
+                    },
+                    "next": "numeroEvaRecuChapitre3"
+                }
+            ]
+        },
+        "evaInitiativePriveChapitre3": {
+            "dialogues": [
+                {
+                    "personnage": "narrateur",
+                    "texte": "Avant que tu refermes le groupe, une notification privée apparaît dans l'application."
+                },
+                {
+                    "personnage": "eva",
+                    "variantesConfiance": {
+                        "negative": "Si on a besoin de se joindre pour les cours, je préfère un message direct. Je peux te laisser mon numéro.",
+                        "faible": "Je peux te passer mon numéro, si tu veux. Ça évitera de chercher nos messages parmi les notes.",
+                        "moyenne": "On peut continuer à discuter à deux, si tu veux. Je te passe mon numéro ?",
+                        "haute": "Attends, on peut encore parler un peu. Je te donne mon numéro, j'aimerais bien continuer la conversation."
+                    },
+                    "son": "eva",
+                    "volumeSon":0.30
+                },
+                {
+                    "personnage": "joueur",
+                    "texte": "Oui, je veux bien."
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Eva t'envoie son numéro personnel dans ce fil privé."
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Ajouter Eva à tes contacts et lui écrire",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "C'est enregistré. Je t'écris par SMS, comme ça tu as aussi mon numéro."
+                    },
+                    "effet": {
+                        "numeroEva": true,
+                        "confianceEva": 1
+                    },
+                    "next": "numeroEvaRecuChapitre3"
+                }
+            ]
+        },
+        "evaCadreNumeroChapitre3": {
+            "dialogues": [
+                {
+                    "personnage": "eva",
+                    "texte": "Tu peux me le demander, plutôt que de décider que je dois te le donner.",
+                    "son": "eva",
+                    "volumeSon":0.30
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Tu t'arrêtes avant d'envoyer une nouvelle réponse."
+                },
+                {
+                    "personnage": "eva",
+                    "texte": "Je veux bien qu'on puisse se joindre directement. Je te l'envoie en privé, mais ça ne veut pas dire que je serai disponible à chaque message."
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Son numéro arrive dans un message direct de l'application. Son ton reste réservé."
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "T'excuser et enregistrer son contact",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Pardon, je l'ai mal demandé. Je t'envoie le mien, et tu répondras quand tu le voudras."
+                    },
+                    "effet": {
+                        "numeroEva": true,
+                        "confianceEva": 1
+                    },
+                    "next": "numeroEvaRecuChapitre3"
+                },
+                {
+                    "texte": "Enregistrer le contact sans ajouter d'excuses",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "D'accord. Je t'envoie mon numéro aussi."
+                    },
+                    "effet": {
+                        "numeroEva": true
+                    },
+                    "next": "numeroEvaRecuChapitre3"
+                }
+            ]
+        },
+        "numeroEvaRecuChapitre3": {
+            "fond": "discussion_eva_message",
+            "ambiance": "appartement_joueur",
+            "volumeAmbiance":0.85,
+            "transitionAmbiance": 1500,
+            "galerie": "chap3MomentEva",
+            "dialogues": [
+                {
+                    "personnage": "narrateur",
+                    "texte": "Le contact d'Eva est maintenant enregistré dans ton téléphone. Tu lui envoies un premier SMS."
+                },
+                {
+                    "personnage": "systeme",
+                    "texte": "Numéro personnel d'Eva obtenu.",
+                    "son": "systeme"
+                },
+                {
+                    "personnage": "eva",
+                    "texte": "Reçu. Maintenant, on a tous les deux le bon numéro.",
+                    "son": "eva",
+                    "volumeSon":0.30
+                },
+                {
+                    "personnage": "eva",
+                    "variantes": {
+                        "negative": "Je peux encore répondre un moment.",
+                        "neutre": "J'ai encore quelques minutes avant de partir.",
+                        "amicale": "Ça fait moins de notifications d'un coup, ici.",
+                        "proche": "C'est agréable de pouvoir continuer sans se perdre dans les messages du groupe."
+                    }
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Rester sur un échange simple",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Merci. Je ne vais pas te retenir longtemps. Tu avais prévu une sortie ?"
+                    },
+                    "effet": {
+                        "confianceEva": 1
+                    },
+                    "next": "evaParleDeBryanSimple"
+                },
+                {
+                    "texte": "Montrer ton intérêt sans demander de promesse",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Je suis content de pouvoir te parler ici aussi. J'aimerais te connaître un peu mieux."
+                    },
+                    "effet": {
+                        "relationEva": 1
+                    },
+                    "next": "reponseApprocheDouceChapitre3"
+                }
+            ]
+        },
+        "reponseApprocheDouceChapitre3": {
+            "dialogues": [
+                {
+                    "personnage": "eva",
+                    "variantesConfiance": {
+                        "negative": "Commençons simplement par discuter.",
+                        "faible": "On peut prendre le temps. On se connaît encore peu.",
+                        "moyenne": "Oui, ça me va. Je préfère que les choses se fassent tranquillement.",
+                        "haute": "Moi aussi. Et je suis contente qu'on ait trouvé un moment pour ça."
+                    },
+                    "son": "eva",
+                    "volumeSon":0.30
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Lui laisser le temps",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Ça me va. Tu me diras quand tu dois partir."
+                    },
+                    "effet": {
+                        "confianceEva": 1
+                    },
+                    "next": "evaParleDeBryanSimple"
+                }
+            ]
+        },
+        "evaParleDeBryanSimple": {
+            "dialogues": [
+                {
+                    "personnage": "eva",
+                    "texte": "Je dois bientôt rejoindre Bryan. On a prévu d'aller boire quelque chose.",
+                    "son": "eva",
+                    "volumeSon":0.30
+                },
+                {
+                    "personnage": "eva",
+                    "texte": "Je vais me préparer dans un moment."
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Elle t'annonce sa sortie simplement, sans te demander ton avis sur Bryan."
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Lui souhaiter une bonne sortie",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "D'accord. Passe une bonne soirée."
+                    },
+                    "effet": {
+                        "confianceEva": 1
+                    },
+                    "next": "evaPropose22h"
+                },
+                {
+                    "texte": "Exprimer tes réserves sur Bryan",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Après ce qui s'est passé en cours, j'ai encore du mal à savoir quoi penser de lui."
+                    },
+                    "effet": {
+                        "relationBryan": -1
+                    },
+                    "next": "evaDefendBryan"
+                }
+            ]
+        },
+        "evaDefendBryan": {
+            "dialogues": [
+                {
+                    "personnage": "eva",
+                    "texte": "Je comprends que l'incident ait été gênant. Mais le professeur a vérifié : Bryan n'avait pas utilisé de corrigé pour ce travail.",
+                    "son": "eva",
+                    "volumeSon":0.30
+                },
+                {
+                    "personnage": "eva",
+                    "texte": "Je ne le connais pas encore très bien non plus. J'ai envie de me faire ma propre opinion."
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Reconnaître les limites de ton jugement",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Tu as raison. Cet incident ne suffit pas à le juger, et c'est à toi de décider."
+                    },
+                    "effet": {
+                        "confianceEva": 2
+                    },
+                    "next": "evaPropose22h"
+                },
+                {
+                    "texte": "Maintenir ta méfiance sans preuve",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Je reste méfiant. Même si je n'ai rien de précis à lui reprocher."
+                    },
+                    "effet": {
+                        "relationEva": -1,
+                        "confianceEva": -2
+                    },
+                    "next": "evaReserveAvant22h"
+                }
+            ]
+        },
+        "evaReserveAvant22h": {
+            "dialogues": [
+                {
+                    "personnage": "eva",
+                    "texte": "Tu peux avoir une impression. Je ne veux simplement pas qu'on fasse de chaque discussion un procès de Bryan.",
+                    "son": "eva",
+                    "volumeSon":0.30
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Le message est bref. La conversation a perdu un peu de sa facilité."
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Clore ce sujet",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "D'accord. On en reste là pour ce soir."
+                    },
+                    "next": "evaPropose22h"
+                }
+            ]
+        },
+        "evaPropose22h": {
+            "dialogues": [
+                {
+                    "personnage": "eva",
+                    "texte": "Je devrais être rentrée vers 22h. Tu peux m'écrire à ce moment-là, si tu as envie qu'on reparle.",
+                    "son": "eva",
+                    "volumeSon":0.30
+                },
+                {
+                    "personnage": "eva",
+                    "variantesConfiance": {
+                        "negative": "On pourra reprendre tranquillement, sans se mettre la pression.",
+                        "faible": "Je serai plus disponible qu'avant de partir.",
+                        "moyenne": "On aura un peu plus de temps pour discuter.",
+                        "haute": "J'aimerais bien qu'on reprenne cette conversation au calme."
+                    }
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Accepter sans promettre à la minute près",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Je pense être disponible. Je t'écrirai si je suis encore réveillé."
+                    },
+                    "effet": {
+                        "prudence": 1
+                    },
+                    "next": "evaReponseSiJyPense"
+                },
+                {
+                    "texte": "Accepter simplement",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "D'accord. On se reparle vers 22h."
+                    },
+                    "effet": {
+                        "confianceEva": 1
+                    },
+                    "next": "evaReponsePasDeSouci"
+                },
+                {
+                    "texte": "Montrer que la proposition te fait plaisir",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Avec plaisir. J'ai envie de continuer cette conversation."
+                    },
+                    "effet": {
+                        "relationEva": 1
+                    },
+                    "next": "evaReponseHate"
+                }
+            ]
+        },
+        "evaReponseSiJyPense": {
+            "dialogues": [
+                {
+                    "personnage": "eva",
+                    "texte": "D'accord. Vers 22h, ce n'est pas une convocation.",
+                    "son": "eva",
+                    "volumeSon":0.30
+                },
+                {
+                    "personnage": "eva",
+                    "texte": "Bonne soirée en attendant."
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Poser ton téléphone",
+                    "next": "finPremierMessage"
+                }
+            ]
+        },
+        "evaReponsePasDeSouci": {
+            "dialogues": [
+                {
+                    "personnage": "eva",
+                    "variantes": {
+                        "negative": "D'accord. À ce soir.",
+                        "neutre": "À ce soir, alors.",
+                        "amicale": "À ce soir, {{nomJoueur}}.",
+                        "proche": "À ce soir, {{nomJoueur}}. Je suis contente qu'on puisse reprendre."
+                    },
+                    "son": "eva",
+                    "volumeSon":0.30
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Terminer l'échange pour le moment",
+                    "next": "finPremierMessage"
+                }
+            ]
+        },
+        "evaReponseHate": {
+            "dialogues": [
+                {
+                    "personnage": "eva",
+                    "variantes": {
+                        "negative": "D'accord. On verra ça ce soir.",
+                        "neutre": "Alors à ce soir.",
+                        "amicale": "Ça me fait plaisir. À ce soir !",
+                        "proche": "Moi aussi. À ce soir, {{nomJoueur}}."
+                    },
+                    "son": "eva",
+                    "volumeSon":0.30
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Terminer l'échange pour le moment",
+                    "next": "finPremierMessage"
+                }
+            ]
+        },
+        "finPremierMessage": {
+            "dialogues": [
+                {
+                    "personnage": "narrateur",
+                    "texte": "Eva quitte la conversation pour se préparer à retrouver Bryan."
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Son numéro est dans tes contacts. Eva t'a proposé de reparler vers 22h. D'ici là, tu as encore du temps pour toi."
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Sortir prendre l'air",
+                    "message": {
+                        "personnage": "narrateur",
+                        "texte": "Tu prends ta veste et décides de marcher un peu."
+                    },
+                    "effet": {
+                        "baladeEmelyne": false
+                    },
+                    "next": "sortieApresMessage"
+                },
+                {
+                    "texte": "Rester chez toi",
+                    "message": {
+                        "personnage": "narrateur",
+                        "texte": "Tu poses ton téléphone. Tu as envie de passer une soirée tranquille chez toi."
+                    },
+                    "effet": {
+                        "baladeEmelyne": false
+                    },
+                    "next": "attenteChezSoi"
+                }
+            ]
+        },
+        "sortieApresMessage": {
+            "ambiance": "rue_parisienne",
+            "volumeAmbiance":0.85,
+            "transitionAmbiance": 1500,
+            "musique": "promenade",
+            "next": "routeLibrairieChapitre3",
+            "dialogues": [
+                {
+                    "personnage": "narrateur",
+                    "texte": "Il est un peu plus de 20h lorsque tu quittes ton logement.",
+                    "fond": "sortie_joueur"
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Tu marches sans destination précise. Les commerces ferment peu à peu, mais une librairie est encore éclairée au coin de la rue."
+                }
+            ],
+            "choix": []
+        },
+        "routeLibrairieChapitre3": {
+            "dialogues": [],
+            "choix": [],
+            "conditions": [
+                {
+                    "si": {
+                        "variable": "rencontreEmelyne",
+                        "operateur": "===",
+                        "valeur": true
+                    },
+                    "next": "retrouvaillesLibrairie"
+                },
+                {
+                    "sinon": "premiereRencontreLibrairie"
+                }
+            ]
+        },
+        "retrouvaillesLibrairie": {
+            "dialogues": [
+                {
+                    "personnage": "narrateur",
+                    "texte": "Émelyne sort de la librairie, un sac de livres à la main. Tu la reconnais avant qu'elle lève les yeux vers toi.",
+                    "fond": "rue_croise_emelyne"
+                },
+                {
+                    "personnage": "emelyne",
+                    "variantes": {
+                        "negative": "Bonsoir, {{nomJoueur}}.",
+                        "neutre": "Tiens, salut. Tu habites dans le quartier ?",
+                        "amicale": "Salut, {{nomJoueur}} ! Je ne pensais pas te croiser ici.",
+                        "proche": "{{nomJoueur}} ! Ça me fait plaisir de te voir en dehors de l'université."
+                    },
+                    "son": "emelyne",
+                    "volumeSon":0.30
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "T'arrêter pour discuter",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Salut, Émelyne. J'habite dans le quartier ; je prenais l'air. Tu as trouvé de quoi lire ?"
+                    },
+                    "effet": {
+                        "relationEmelyne": 1
+                    },
+                    "next": "discussionLibrairie"
+                },
+                {
+                    "texte": "La saluer et poursuivre seul",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Salut ! Je vais marcher encore un peu de mon côté. Bonne soirée, Émelyne."
+                    },
+                    "next": "salutLibrairieSansPromenade"
+                }
+            ]
+        },
+        "salutLibrairieSansPromenade": {
+            "dialogues": [
+                {
+                    "personnage": "emelyne",
+                    "texte": "Bonne soirée. À bientôt.",
+                    "son": "emelyne",
+                    "volumeSon":0.30
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Vous vous saluez et repartez chacun de votre côté."
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Rentrer",
+                    "next": "retourAvant22h"
+                }
+            ]
+        },
+        "discussionLibrairie": {
+            "dialogues": [
+                {
+                    "personnage": "emelyne",
+                    "variantes": {
+                        "negative": "Oui. Je viens de récupérer une commande.",
+                        "neutre": "Oui, un roman que j'avais commandé.",
+                        "amicale": "Oui. J'attendais ce roman depuis quelques jours.",
+                        "proche": "Oui. J'attendais ce roman depuis quelques jours. Je peux te montrer la couverture."
+                    },
+                    "son": "emelyne",
+                    "volumeSon":0.30,
+                    "fond": "rencontre_emelyne_librairie"
+                },
+                {
+                    "personnage": "emelyne",
+                    "texte": "Il y a souvent moins de monde ici le soir. C'est ce que j'aime aussi à la bibliothèque.",
+                    "condition": {
+                        "variable": "infoEmelyneAimeEndroitsCalmes",
+                        "operateur": "===",
+                        "valeur": true
+                    }
+                },
+                {
+                    "personnage": "emelyne",
+                    "texte": "J'aime bien venir quand il n'y a pas trop de monde.",
+                    "condition": {
+                        "variable": "infoEmelyneAimeEndroitsCalmes",
+                        "operateur": "!==",
+                        "valeur": true
+                    }
+                },
+                {
+                    "personnage": "emelyne",
+                    "texte": "Et toi, tu avais une course à faire ?"
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Dire que tu avais besoin d'une pause",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Je voulais juste prendre l'air après les cours."
+                    },
+                    "effet": {
+                        "confianceEmelyne": 1,
+                        "infoEmelyneAimeEndroitsCalmes": true
+                    },
+                    "next": "emelyneProposeMarcher"
+                },
+                {
+                    "texte": "Évoquer simplement ta conversation avec Eva",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Je discutais avec Eva, une fille de mon groupe de cours. Elle est partie retrouver Bryan, du même groupe. Alors je suis sorti aussi."
+                    },
+                    "condition": {
+                        "variable": "confianceEmelyne",
+                        "operateur": ">=",
+                        "valeur": 5
+                    },
+                    "next": "reactionEmelyneEva",
+                    "effet": {
+                        "infoEmelyneAimeEndroitsCalmes": true
+                    }
+                },
+                {
+                    "texte": "T'intéresser à ses lectures",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Aucune course. Mais je suis curieux de savoir ce qui t'a donné envie de lire ce roman."
+                    },
+                    "effet": {
+                        "relationEmelyne": 1,
+                        "infoEmelyneAimeEndroitsCalmes": true
+                    },
+                    "next": "livreEmelyneConnue"
+                }
+            ]
+        },
+        "livreEmelyneConnue": {
+            "dialogues": [
+                {
+                    "personnage": "emelyne",
+                    "texte": "L'histoire suit plusieurs personnages qui vivent le même événement. J'aime voir ce que chacun en retient.",
+                    "son": "emelyne",
+                    "volumeSon":0.30
+                },
+                {
+                    "personnage": "emelyne",
+                    "variantes": {
+                        "negative": "Je verrai ce que ça donne.",
+                        "neutre": "Le résumé m'a intriguée.",
+                        "amicale": "Je te dirai si le livre tient ses promesses.",
+                        "proche": "Si ça t'intéresse, on pourra en reparler quand je l'aurai terminé."
+                    }
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Elle glisse le roman dans son sac et s'écarte de l'entrée."
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Lui laisser raconter à son rythme",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Si tu en as envie, tu me diras ce que tu en penses."
+                    },
+                    "effet": {
+                        "confianceEmelyne": 1
+                    },
+                    "next": "emelyneProposeMarcher"
+                }
+            ]
+        },
+        "reactionEmelyneEva": {
+            "dialogues": [
+                {
+                    "personnage": "emelyne",
+                    "texte": "D'accord. Tu voulais profiter de ta soirée aussi.",
+                    "son": "emelyne",
+                    "volumeSon":0.30
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Émelyne ne cherche pas à interpréter la sortie d'Eva. Elle attend simplement de voir si tu souhaites en dire davantage."
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Assumer d'avoir envie d'autre chose que d'attendre",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Oui. J'avais envie de sortir, sans attendre devant mon téléphone."
+                    },
+                    "effet": {
+                        "confianceEmelyne": 1,
+                        "prudence": 1
+                    },
+                    "next": "emelyneProposeMarcher"
+                },
+                {
+                    "texte": "Admettre que la situation te travaille",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Oui... Même si je me rends compte que je pense un peu trop à leur sortie."
+                    },
+                    "effet": {
+                        "confianceEmelyne": 1
+                    },
+                    "next": "emelyneReassure"
+                }
+            ]
+        },
+        "emelyneReassure": {
+            "dialogues": [
+                {
+                    "personnage": "emelyne",
+                    "texte": "Tu peux te sentir comme ça sans tirer de conclusions sur eux.",
+                    "son": "emelyne",
+                    "volumeSon":0.30
+                },
+                {
+                    "personnage": "emelyne",
+                    "texte": "Une sortie ne te dit pas tout de ce qu'ils pensent. Et tu as le droit de passer une bonne soirée de ton côté."
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Son conseil reste simple. Elle ne prétend pas savoir ce qu'Eva ressent."
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Reconnaître que tu interprétais trop",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Oui. Je ne sais pas ce qui se passe entre eux."
+                    },
+                    "effet": {
+                        "confianceEmelyne": 1,
+                        "prudence": 1
+                    },
+                    "next": "emelyneProposeMarcher"
+                },
+                {
+                    "texte": "La remercier et t'intéresser à sa soirée",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Merci. Je n'ai pas envie de passer notre rencontre à parler d'eux."
+                    },
+                    "effet": {
+                        "relationEmelyne": 1
+                    },
+                    "next": "emelyneProposeMarcher"
+                }
+            ]
+        },
+        "emelyneProposeMarcher": {
+            "dialogues": [
+                {
+                    "personnage": "emelyne",
+                    "texte": "Je rentre par la rue qui longe le parc.",
+                    "son": "emelyne",
+                    "volumeSon":0.30
+                },
+                {
+                    "personnage": "emelyne",
+                    "variantes": {
+                        "negative": "On peut faire un petit bout de chemin, si tu vas par là.",
+                        "neutre": "Tu peux marcher un peu avec moi, si tu veux.",
+                        "amicale": "Ça te dit qu'on fasse un bout de chemin ensemble ?",
+                        "proche": "J'aimerais bien continuer à discuter. On marche un peu ensemble ?"
+                    }
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Elle désigne le trottoir éclairé qui longe les grilles.",
+                    "fond": "proposition_rentree_ensemble_emelyne"
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Accepter de marcher avec elle",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Oui, avec plaisir."
+                    },
+                    "effet": {
+                        "relationEmelyne": 1
+                    },
+                    "next": "promenadeEmelyne"
+                },
+                {
+                    "texte": "Préférer rentrer",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Merci, mais je vais rentrer. Bonne soirée, Émelyne."
+                    },
+                    "next": "salutLibrairieSansPromenade"
+                }
+            ]
+        },
+        "promenadeEmelyne": {
+            "effet": {
+                "baladeEmelyne": true
+            },
+            "dialogues": [
+                {
+                    "personnage": "narrateur",
+                    "texte": "Vous partez côte à côte. Un peu plus loin, le bruit du carrefour s'atténue.",
+                    "fond": "promenade_emelyne",
+                    "galerie": "chap3PromenadeEmelyne"
+                },
+                {
+                    "personnage": "emelyne",
+                    "variantes": {
+                        "negative": "Et en dehors des cours, qu'est-ce qui t'occupe ?",
+                        "neutre": "Qu'est-ce que tu aimes faire quand tu n'es pas à l'université ?",
+                        "amicale": "Ça me fait plaisir de te voir dans un autre cadre. Qu'est-ce qui t'occupe en dehors des cours ?",
+                        "proche": "On a pas mal parlé de l'université. J'aimerais aussi savoir ce qui te plaît quand tu as du temps pour toi."
+                    },
+                    "son": "emelyne",
+                    "volumeSon":0.30
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Lui parler de ce que tu aimes",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "J'aime créer des choses et découvrir des histoires. J'aime bien voir comment les autres imaginent le monde."
+                    },
+                    "effet": {
+                        "relationEmelyne": 1,
+                        "confianceEmelyne": 1
+                    },
+                    "next": "emelyneParlePassions"
+                },
+                {
+                    "texte": "Admettre que tu cherches encore",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "J'essaie plusieurs choses. Je cherche encore ce qui me donne vraiment envie de m'y consacrer."
+                    },
+                    "effet": {
+                        "confianceEmelyne": 2
+                    },
+                    "next": "emelyneParleAvenir"
+                },
+                {
+                    "texte": "Lui poser la question à ton tour",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Je pourrais parler longtemps de ce que je lis ou regarde. Mais toi, qu'est-ce qui te plaît le plus dans les histoires ?"
+                    },
+                    "effet": {
+                        "relationEmelyne": 1
+                    },
+                    "next": "emelyneParlePassions"
+                }
+            ]
+        },
+        "emelyneParlePassions": {
+            "dialogues": [
+                {
+                    "personnage": "emelyne",
+                    "texte": "Moi, dans les histoires, j'aime surtout comprendre les personnages. Même quand je ne suis pas d'accord avec eux.",
+                    "son": "emelyne",
+                    "volumeSon":0.30
+                },
+                {
+                    "personnage": "emelyne",
+                    "texte": "Dans la vie aussi, j'essaie de comprendre avant de me faire une idée. Je ne réussis pas toujours."
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Elle accompagne cette dernière phrase d'un petit sourire."
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Échanger sur ce point commun",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Ça m'intéresse aussi. Une histoire peut me faire revoir mon premier jugement."
+                    },
+                    "effet": {
+                        "relationEmelyne": 1,
+                        "confianceEmelyne": 1
+                    },
+                    "next": "discussionPersonnelleEmelyne"
+                },
+                {
+                    "texte": "Lui demander son impression sur toi",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Et pour moi, tu as déjà une première impression ?"
+                    },
+                    "effet": {
+                        "audace": 1
+                    },
+                    "next": "analyseEmelyneJoueur"
+                }
+            ]
+        },
+        "emelyneParleAvenir": {
+            "dialogues": [
+                {
+                    "personnage": "emelyne",
+                    "texte": "Tu n'es pas obligé de trouver tout de suite une réponse définitive.",
+                    "son": "emelyne",
+                    "volumeSon":0.30
+                },
+                {
+                    "personnage": "emelyne",
+                    "variantesConfiance": {
+                        "negative": "Je préfère ne pas trop parler de mes projets.",
+                        "faible": "Moi aussi, j'hésite encore sur certaines choses.",
+                        "moyenne": "Je travaille beaucoup pour garder plusieurs possibilités. Ça ne veut pas dire que j'ai déjà choisi.",
+                        "haute": "Je tiens à pouvoir décider de ce que je ferai. Mais parfois, à vouloir garder toutes les portes ouvertes, je m'épuise un peu."
+                    }
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Lui demander ce qui compte dans ses projets",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Qu'est-ce qui compterait le plus pour toi dans ce choix ?"
+                    },
+                    "condition": {
+                        "variable": "confianceEmelyne",
+                        "operateur": ">=",
+                        "valeur": 5
+                    },
+                    "next": "avenirEmelyne"
+                },
+                {
+                    "texte": "Accepter de ne pas tout décider ce soir",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "On a le droit de chercher. Et de faire une pause dans les grandes questions."
+                    },
+                    "effet": {
+                        "confianceEmelyne": 1
+                    },
+                    "next": "discussionPersonnelleEmelyne"
+                }
+            ]
+        },
+        "avenirEmelyne": {
+            "dialogues": [
+                {
+                    "personnage": "emelyne",
+                    "texte": "Faire quelque chose qui me semble utile. Et pouvoir choisir pour moi-même.",
+                    "son": "emelyne",
+                    "volumeSon":0.30
+                },
+                {
+                    "personnage": "emelyne",
+                    "variantesConfiance": {
+                        "negative": "Je préfère m'en tenir là pour le moment.",
+                        "faible": "Je n'ai pas encore de réponse plus précise.",
+                        "moyenne": "J'ai peur de m'engager dans une voie qui ne me corresponde pas. Alors j'essaie de prévoir beaucoup de choses.",
+                        "haute": "Ce qui m'inquiète, c'est de faire les choses si sérieusement que je n'ose plus reconnaître que j'ai changé d'avis."
+                    }
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Tu la laisses finir avant de répondre."
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Lui laisser le droit de changer",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Changer d'avis ne voudrait pas dire que tes efforts n'ont servi à rien."
+                    },
+                    "effet": {
+                        "confianceEmelyne": 2,
+                        "relationEmelyne": 1
+                    },
+                    "next": "emelyneTouchee"
+                },
+                {
+                    "texte": "L'encourager sans choisir à sa place",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Je peux t'écouter si tu veux en parler. Je ne vais pas décider de la bonne voie pour toi."
+                    },
+                    "effet": {
+                        "confianceEmelyne": 2
+                    },
+                    "next": "emelyneTouchee"
+                }
+            ]
+        },
+        "analyseEmelyneJoueur": {
+            "dialogues": [
+                {
+                    "personnage": "emelyne",
+                    "variantes": {
+                        "negative": "J'ai encore du mal à te cerner. Tu sembles quand même faire attention à ce qu'on pense de toi.",
+                        "neutre": "Tu as l'air de vouloir faire bonne impression. Mais c'est encore tôt pour te cerner.",
+                        "amicale": "Je crois que tu fais attention à la façon dont les autres te voient.",
+                        "proche": "Tu sembles vouloir faire bonne impression. Et parfois, tu te demandes tellement comment répondre que tu oublies que tu peux juste hésiter."
+                    },
+                    "son": "emelyne",
+                    "volumeSon":0.30
+                },
+                {
+                    "personnage": "emelyne",
+                    "texte": "Mais je peux me tromper. On n'a pas encore passé tant de temps ensemble."
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Reconnaître une part de vérité",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Je fais attention à ce qu'on pense de moi, oui. Surtout quand je connais encore mal les gens."
+                    },
+                    "effet": {
+                        "confianceEmelyne": 2
+                    },
+                    "next": "discussionPersonnelleEmelyne"
+                },
+                {
+                    "texte": "Refuser d'être analysé",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Je préfère qu'on apprenne à se connaître sans essayer de se résumer trop vite."
+                    },
+                    "effet": {
+                        "prudence": 1
+                    },
+                    "next": "reactionAnalyseEmelyne"
+                },
+                {
+                    "texte": "Réagir sèchement",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Tu analyses peut-être un peu trop les gens."
+                    },
+                    "effet": {
+                        "relationEmelyne": -1,
+                        "confianceEmelyne": -1
+                    },
+                    "next": "reactionAnalyseEmelyne"
+                }
+            ]
+        },
+        "reactionAnalyseEmelyne": {
+            "dialogues": [
+                {
+                    "personnage": "emelyne",
+                    "texte": "D'accord. Je vais laisser tomber les conclusions.",
+                    "son": "emelyne",
+                    "volumeSon":0.30
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Vous reprenez votre marche en parlant des vitrines que vous croisez. Le sujet change sans que tu aies à te justifier davantage.",
+                    "fond": "parc_emelyne"
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Continuer la promenade",
+                    "next": "discussionPersonnelleEmelyne"
+                }
+            ]
+        },
+        "emelyneTouchee": {
+            "dialogues": [
+                {
+                    "personnage": "emelyne",
+                    "variantes": {
+                        "negative": "Merci de m'avoir écoutée.",
+                        "neutre": "Merci. Ça me fait du bien de le dire.",
+                        "amicale": "Merci. Tu n'essaies pas de me donner une solution en deux phrases.",
+                        "proche": "Merci, {{nomJoueur}}. Je suis contente de pouvoir en parler avec toi."
+                    },
+                    "son": "emelyne",
+                    "volumeSon":0.30
+                },
+                {
+                    "personnage": "emelyne",
+                    "texte": "Je préfère qu'on garde cette discussion entre nous."
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Respecter sa confidence",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Bien sûr. Je ne la raconterai pas aux autres."
+                    },
+                    "effet": {
+                        "confianceEmelyne": 2
+                    },
+                    "next": "discussionPersonnelleEmelyne"
+                },
+                {
+                    "texte": "La rassurer avec un peu d'humour",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Promis. Aucun compte rendu de promenade ne sera distribué demain."
+                    },
+                    "effet": {
+                        "confianceEmelyne": 1,
+                        "humour": 1
+                    },
+                    "next": "emelyneRit"
+                }
+            ]
+        },
+        "emelyneRit": {
+            "dialogues": [
+                {
+                    "personnage": "narrateur",
+                    "texte": "Émelyne laisse échapper un petit rire."
+                },
+                {
+                    "personnage": "emelyne",
+                    "texte": "Heureusement. Je ne comptais pas le relire.",
+                    "son": "emelyne",
+                    "volumeSon":0.30
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "La conversation reprend sur un ton plus léger."
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Continuer à marcher",
+                    "next": "discussionPersonnelleEmelyne"
+                }
+            ]
+        },
+        "discussionPersonnelleEmelyne": {
+            "dialogues": [
+                {
+                    "personnage": "narrateur",
+                    "texte": "Vous continuez à parler en longeant le parc. De petites anecdotes remplacent peu à peu les questions.",
+                    "fond": "sortie_parc_emelyne"
+                },
+                {
+                    "personnage": "emelyne",
+                    "variantes": {
+                        "negative": "Il va falloir que je rentre.",
+                        "neutre": "On a marché plus longtemps que prévu.",
+                        "amicale": "Je n'ai pas vu l'heure passer.",
+                        "proche": "Je n'avais pas prévu cette promenade, mais je suis contente qu'on se soit croisés."
+                    },
+                    "son": "emelyne",
+                    "volumeSon":0.30
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Prendre le chemin du retour",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Je vais rentrer aussi. Merci pour ce moment."
+                    },
+                    "next": "auRevoirEmelyne"
+                },
+                {
+                    "texte": "Proposer quelques minutes de plus",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "On peut encore aller jusqu'au prochain carrefour, si tu n'es pas pressée."
+                    },
+                    "effet": {
+                        "relationEmelyne": 1
+                    },
+                    "next": "quelquesMinutesEmelyne"
+                }
+            ]
+        },
+        "quelquesMinutesEmelyne": {
+            "dialogues": [
+                {
+                    "personnage": "emelyne",
+                    "texte": "Jusqu'au carrefour, d'accord. Après, il faudra vraiment que je rentre.",
+                    "son": "emelyne",
+                    "volumeSon":0.30
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Vous ralentissez un peu. Tu regardes l'heure sur ton téléphone avant de le ranger dans ta poche. Émelyne le remarque.",
+                    "fond": "rentree_avec_emelyne"
+                },
+                {
+                    "personnage": "emelyne",
+                    "texte": "Tu avais quelque chose de prévu plus tard ?"
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Lui parler de l'échange prévu avec Eva",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Eva, qui est dans mon groupe de cours, m'a proposé qu'on reparle vers 22h."
+                    },
+                    "effet": {
+                        "confianceEmelyne": 1
+                    },
+                    "next": "reactionEmelyne22h"
+                },
+                {
+                    "texte": "Garder le détail pour toi",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "J'ai prévu de discuter avec quelqu'un, mais j'ai encore un peu de temps."
+                    },
+                    "next": "auRevoirEmelyne"
+                }
+            ]
+        },
+        "reactionEmelyne22h": {
+            "dialogues": [
+                {
+                    "personnage": "emelyne",
+                    "texte": "D'accord. On se sépare au carrefour, comme prévu.",
+                    "son": "emelyne",
+                    "volumeSon":0.30
+                },
+                {
+                    "personnage": "emelyne",
+                    "variantes": {
+                        "negative": "Tu auras le temps de rentrer.",
+                        "neutre": "Ça te laisse le temps de rentrer tranquillement.",
+                        "amicale": "Ton programme de soirée se remplit, finalement.",
+                        "proche": "Une promenade, puis une conversation. Tu ne t'ennuies pas ce soir."
+                    }
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Reconnaître que tu attends cette conversation",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Oui, j'ai envie de lui reparler. Je suis content d'avoir aussi pris le temps de marcher avec toi."
+                    },
+                    "effet": {
+                        "confianceEmelyne": 1
+                    },
+                    "next": "auRevoirEmelyne"
+                },
+                {
+                    "texte": "Préciser que rien n'est défini avec Eva",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "On a seulement prévu de discuter. Ce n'est pas vraiment un rendez-vous."
+                    },
+                    "next": "emelyneTaquine"
+                }
+            ]
+        },
+        "emelyneTaquine": {
+            "dialogues": [
+                {
+                    "personnage": "emelyne",
+                    "variantes": {
+                        "negative": "Je n'ai pas dit le contraire.",
+                        "neutre": "Je parlais seulement de ton programme.",
+                        "amicale": "Je n'avais pas encore employé ce mot.",
+                        "proche": "Je n'ai rien dit... C'est toi qui précises."
+                    },
+                    "son": "emelyne",
+                    "volumeSon":0.30
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Elle te laisse répondre sans chercher à te faire avouer davantage."
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Admettre ta petite gêne",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "C'est vrai. J'ai peut-être répondu un peu vite."
+                    },
+                    "effet": {
+                        "confianceEmelyne": 1
+                    },
+                    "next": "auRevoirEmelyne"
+                },
+                {
+                    "texte": "Revenir à votre promenade",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Bref. Je suis content qu'on se soit croisés ce soir."
+                    },
+                    "effet": {
+                        "relationEmelyne": 1
+                    },
+                    "next": "auRevoirEmelyne"
+                }
+            ]
+        },
+        "auRevoirEmelyne": {
+            "dialogues": [
+                {
+                    "personnage": "narrateur",
+                    "texte": "Vous arrivez au carrefour où vos chemins se séparent.",
+                    "fond": "fin_promenade_emelyne"
+                },
+                {
+                    "personnage": "emelyne",
+                    "variantes": {
+                        "negative": "Bonne soirée, {{nomJoueur}}.",
+                        "neutre": "Merci pour la promenade. À bientôt.",
+                        "amicale": "J'ai passé un bon moment. On se croisera à l'université.",
+                        "proche": "J'ai aimé ce moment avec toi. J'espère qu'on pourra recommencer sans attendre de se croiser par hasard."
+                    },
+                    "son": "emelyne",
+                    "volumeSon":0.30
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Lui proposer de vous reparler bientôt",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "J'ai apprécié ce moment. On pourra reprendre cette discussion à l'université."
+                    },
+                    "effet": {
+                        "relationEmelyne": 1,
+                        "confianceEmelyne": 1
+                    },
+                    "next": "retourAvant22h"
+                },
+                {
+                    "texte": "La saluer simplement",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Bonne soirée, Émelyne. À bientôt."
+                    },
+                    "next": "retourAvant22h"
+                }
+            ]
+        },
+        "premiereRencontreLibrairie": {
+            "dialogues": [
+                {
+                    "personnage": "narrateur",
+                    "texte": "Tu retiens la porte de la librairie pour laisser sortir une jeune femme chargée de livres. Un sac portant le nom de ton université pend à son épaule.",
+                    "fond": "rue_croise_emelyne"
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Elle te remercie et remonte l'anse de son sac sur son épaule."
+                },
+                {
+                    "personnage": "joueur",
+                    "texte": "Tu es à l'université du quartier ? J'ai reconnu le nom sur ton sac. Je viens d'y arriver."
+                },
+                {
+                    "personnage": "emelyne",
+                    "texte": "Oui. Moi, c'est Émelyne.",
+                    "son": "emelyne",
+                    "volumeSon":0.30
+                },
+                {
+                    "personnage": "joueur",
+                    "texte": "Enchanté. Je m'appelle {{nomJoueur}}."
+                },
+                {
+                    "personnage": "emelyne",
+                    "texte": "Enchantée. Tu es venu chercher un livre aussi ?"
+                },
+                {
+                    "personnage": "joueur",
+                    "texte": "Non, je prenais simplement l'air."
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Prolonger un peu la rencontre",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Tu as trouvé quelque chose de bien à lire ?"
+                    },
+                    "effet": {
+                        "rencontreEmelyne": true,
+                        "relationEmelyne": 1,
+                        "confianceEmelyne": 1
+                    },
+                    "next": "livrePremiereRencontre"
+                },
+                {
+                    "texte": "La saluer sans prolonger",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Je vais te laisser rentrer. Ravi d'avoir fait ta connaissance."
+                    },
+                    "effet": {
+                        "rencontreEmelyne": true
+                    },
+                    "next": "auRevoirPremiereRencontre"
+                }
+            ]
+        },
+        "livrePremiereRencontre": {
+            "dialogues": [
+                {
+                    "personnage": "emelyne",
+                    "texte": "Un roman historique que j'avais commandé. Je suis passée avant la fermeture.",
+                    "son": "emelyne",
+                    "volumeSon":0.30,
+                    "fond": "rencontre_emelyne_librairie"
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Elle sort le livre du sac pour te montrer la couverture, puis le remet soigneusement à l'abri."
+                },
+                {
+                    "personnage": "emelyne",
+                    "texte": "J'aime les histoires qui montrent comment les gens vivaient. Mais je ne peux pas encore te recommander celui-ci : je ne l'ai pas commencé."
+                },
+                {
+                    "personnage": "joueur",
+                    "texte": "Au moins, tu ne risques pas de me raconter la fin."
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Elle sourit brièvement, puis regarde la direction du parc."
+                },
+                {
+                    "personnage": "emelyne",
+                    "texte": "Je rentre par là. Si tu vas dans la même direction, on peut faire un petit bout de chemin."
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Accepter de marcher un moment",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Oui, je peux aller jusque-là."
+                    },
+                    "effet": {
+                        "relationEmelyne": 1
+                    },
+                    "next": "premiersPasEmelyne"
+                },
+                {
+                    "texte": "Préférer rentrer de ton côté",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Merci, mais je vais repartir de l'autre côté. Bonne lecture."
+                    },
+                    "next": "auRevoirPremiereRencontre"
+                }
+            ]
+        },
+        "premiersPasEmelyne": {
+            "effet": {
+                "baladeEmelyne": true
+            },
+            "dialogues": [
+                {
+                    "personnage": "narrateur",
+                    "texte": "Vous longez le parc, côte à côte. La conversation commence par les rues du quartier, puis revient à l'université.",
+                    "fond": "promenade_emelyne",
+                    "galerie": "chap3PromenadeEmelyne"
+                },
+                {
+                    "personnage": "emelyne",
+                    "texte": "Tu as commencé quand ?",
+                    "son": "emelyne",
+                    "volumeSon":0.30
+                },
+                {
+                    "personnage": "joueur",
+                    "texte": "Hier. Je reconnais les bâtiments, mais je cherche encore certains chemins."
+                },
+                {
+                    "personnage": "emelyne",
+                    "texte": "Ça vient avec le temps. Tu as déjà trouvé un endroit où tu te sens bien ?"
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Lui demander un conseil concret",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Pas encore. Tu connais un endroit calme pour faire une pause ?"
+                    },
+                    "effet": {
+                        "confianceEmelyne": 1
+                    },
+                    "next": "reperePremiereRencontre"
+                },
+                {
+                    "texte": "Parler de tes premières impressions",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Je prends mes marques. J'aime bien découvrir les endroits au fur et à mesure, même si je me perds un peu."
+                    },
+                    "effet": {
+                        "confianceEmelyne": 1
+                    },
+                    "next": "impressionsPremiereRencontre"
+                }
+            ]
+        },
+        "reperePremiereRencontre": {
+            "dialogues": [
+                {
+                    "personnage": "emelyne",
+                    "texte": "La bibliothèque, quand elle n'est pas trop remplie. J'y vais souvent lire avant les cours.",
+                    "son": "emelyne",
+                    "volumeSon":0.30
+                },
+                {
+                    "personnage": "emelyne",
+                    "texte": "Je préfère les endroits calmes. Après une journée dans les couloirs, ça fait du bien."
+                },
+                {
+                    "personnage": "joueur",
+                    "texte": "J'irai voir. Merci pour le conseil."
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Vous parlez encore un moment des horaires et des chemins autour du campus. Émelyne te donne quelques repères sans transformer la marche en visite guidée."
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Continuer jusqu'au carrefour",
+                    "effet": {
+                        "infoEmelyneAimeEndroitsCalmes": true,
+                        "relationEmelyne": 1
+                    },
+                    "next": "finPremierePromenade"
+                }
+            ]
+        },
+        "impressionsPremiereRencontre": {
+            "dialogues": [
+                {
+                    "personnage": "emelyne",
+                    "texte": "Je comprends. Au début, j'aimais bien savoir où tout se trouvait. Ça me rassurait.",
+                    "son": "emelyne",
+                    "volumeSon":0.30
+                },
+                {
+                    "personnage": "emelyne",
+                    "texte": "Mais tu peux aussi découvrir à ton rythme."
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Tu racontes un détour inutile dans les couloirs. Elle évoque un escalier qu'elle avait elle aussi mis du temps à trouver."
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Au fil de la marche, les silences deviennent moins gênants. Vous restez sur ces premières impressions, sans chercher à tout raconter de vous."
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Continuer jusqu'au carrefour",
+                    "effet": {
+                        "relationEmelyne": 1
+                    },
+                    "next": "finPremierePromenade"
+                }
+            ]
+        },
+        "finPremierePromenade": {
+            "dialogues": [
+                {
+                    "personnage": "narrateur",
+                    "texte": "Vous atteignez un carrefour. Émelyne doit tourner ; toi, tu peux reprendre la rue qui mène vers chez toi.",
+                    "fond": "fin_promenade_emelyne"
+                },
+                {
+                    "personnage": "emelyne",
+                    "texte": "Je vais par là. Merci pour le bout de chemin.",
+                    "son": "emelyne",
+                    "volumeSon":0.30
+                },
+                {
+                    "personnage": "emelyne",
+                    "texte": "On se recroisera peut-être à l'université."
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Laisser la porte ouverte à une autre discussion",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Avec plaisir. Si on se croise, tu me diras si ton livre vaut le coup."
+                    },
+                    "effet": {
+                        "relationEmelyne": 1,
+                        "confianceEmelyne": 1
+                    },
+                    "next": "auRevoirPremiereRencontre"
+                },
+                {
+                    "texte": "La saluer simplement",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Oui, peut-être. Bonne soirée, Émelyne."
+                    },
+                    "next": "auRevoirPremiereRencontre"
+                }
+            ]
+        },
+        "auRevoirPremiereRencontre": {
+            "dialogues": [
+                {
+                    "personnage": "emelyne",
+                    "texte": "Bonne soirée, {{nomJoueur}}.",
+                    "son": "emelyne",
+                    "volumeSon":0.30
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Vous vous séparez. Tu connais maintenant son prénom et quelques détails de son quotidien. Le reste se découvrira peut-être une autre fois.",
+                    "condition": {
+                        "variable": "baladeEmelyne",
+                        "operateur": "===",
+                        "valeur": true
+                    }
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "La rencontre s'arrête là pour ce soir. Vous savez désormais mettre un prénom sur le visage de l'autre.",
+                    "condition": {
+                        "variable": "baladeEmelyne",
+                        "operateur": "!==",
+                        "valeur": true
+                    }
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Prendre le chemin du retour",
+                    "next": "retourAvant22h"
+                }
+            ]
+        },
+        "retourAvant22h": {
+            "dialogues": [
+                {
+                    "personnage": "narrateur",
+                    "texte": "Tu reprends le chemin de chez toi.",
+                    "fond": "rue_chez_joueur"
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "La marche avec Émelyne t'a occupé une partie de la soirée.",
+                    "condition": {
+                        "variable": "baladeEmelyne",
+                        "operateur": "===",
+                        "valeur": true
+                    }
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Tu rentres assez tôt pour préparer quelque chose à manger et ranger tes affaires. Tu as apprécié cette courte sortie.",
+                    "condition": {
+                        "variable": "baladeEmelyne",
+                        "operateur": "!==",
+                        "valeur": true
+                    }
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Un peu plus tard, installé chez toi, tu regardes l'heure : 21h 52.",
+                    "fond": "chambre_joueur",
+                    "ambiance": "appartement_joueur",
+                    "volumeAmbiance":0.85,
+                    "transitionAmbiance": 1500
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Tu prends ton téléphone. Eva devrait bientôt être rentrée."
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Attendre encore quelques minutes",
+                    "message": {
+                        "personnage": "narrateur",
+                        "texte": "Tu attends 22h, comme prévu."
+                    },
+                    "next": "finChapitre3"
+                }
+            ]
+        },
+        "attenteChezSoi": {
+            "dialogues": [
+                {
+                    "personnage": "narrateur",
+                    "texte": "Tu restes chez toi. Tu prépares quelque chose à manger, puis ranges les notes de la journée."
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Le groupe de cours reste silencieux. Tu poses ton téléphone à côté de toi et prends le temps de faire autre chose."
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Peu avant 22h, tu regardes de nouveau l'écran. Tu as envie de reprendre la conversation avec Eva."
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Reprendre ton téléphone",
+                    "next": "finChapitre3"
+                }
+            ]
+        },
+        "finChapitre3": {
+            "dialogues": [
+                {
+                    "personnage": "narrateur",
+                    "texte": "Il est maintenant 22h. C'est l'heure qu'Eva t'avait proposée pour reprendre la conversation."
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Chapitre 3 terminé."
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Continuer vers le chapitre 4",
+                    "message": {
+                        "personnage": "narrateur",
+                        "texte": "Tu ouvres la conversation privée d'Eva."
+                    },
+                    "next": "chapitre4"
+                }
+            ]
+        },
+        "souvenirGeologue": {
+            "dialogues": [],
+            "choix": [],
+            "next": "souvenirGeologie"
+        },
+        "complientEva": {
+            "dialogues": [],
+            "choix": [],
+            "next": "complimentEva"
+        },
+        "groupeReponseTravaill": {
+            "dialogues": [],
+            "choix": [],
+            "next": "groupeReponseTravail"
+        },
+        "evaDefandBryan": {
+            "dialogues": [],
+            "choix": [],
+            "next": "evaDefendBryan"
+        },
+        "finpremierMessage": {
+            "dialogues": [],
+            "choix": [],
+            "next": "finPremierMessage"
+        },
+        "retrouvailleLibrairie": {
+            "dialogues": [],
+            "choix": [],
+            "next": "retrouvaillesLibrairie"
+        },
+        "levreEmelyneConnue": {
+            "dialogues": [],
+            "choix": [],
+            "next": "livreEmelyneConnue"
+        },
+        "emelyneRassure": {
+            "dialogues": [],
+            "choix": [],
+            "next": "emelyneReassure"
+        },
+        "premierRencontreLibrairie": {
+            "dialogues": [],
+            "choix": [],
+            "next": "premiereRencontreLibrairie"
+        },
+        "premierPasEmelyne": {
+            "dialogues": [],
+            "choix": [],
+            "next": "premiersPasEmelyne"
+        }
+    }
+}

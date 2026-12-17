@@ -1,0 +1,1321 @@
+{
+    "titre":"Chapitre 9 - Les premiers doutes",
+    "musique":"chapitre9",
+    "volumeMusique":0.50,
+    "debut":"soirDisparition",
+    "scenes":{
+        "soirDisparition":{
+            "fond":"appartement_joueur_début_soiree",
+            "ambiamce":"appartement_joueur",
+            "volumeAmbiance":0.85,
+            "dialogues":[
+                {
+                    "personnage":"narrateur",
+                    "texte":"Le soir tombe sur une journée qui a semblé interminable."
+                },
+                {
+                    "personnage":"narrateur",
+                    "texte":"Depuis l'appel de Christophe, tu n'arrive plus à penser à autre chose qu'à Eva."
+                },
+                {
+                    "personnage":"narrateur",
+                    "texte":"Aucune nouvelle rassurante n'est arrivée. Rester enfermé devient insupportable."
+                },
+                {
+                    "personnage":"narrateur",
+                    "texte":"Les reproches de Christophe te reviennent. tu te demande encore si tu aurait dû réagir plus tôt, sans savoir ce que cela aurait changé.",
+                    "condition":{
+                        "variable":"culpabiliteDisparitionEva",
+                        "operateur":">=",
+                        "valeur":4
+                    }
+                },
+                {
+                    "personnage":"narrateur",
+                    "texte":"Tu repense à ce que tu a expliqué à Christophe : un silence pouvait avoir tant de raison ordinaires. Maintenant, tu voudrait savoir à quel moment tout a basculé.",
+                    "condition":{
+                       "culpabiliteDisparitionEva":{
+                        "min":1,
+                        "max":3
+                       }
+                    }
+                },
+                {
+                    "personnage":"narrateur",
+                    "texte":"L'inquiétude est là. Pour autant, les reproches de Chrisophe ne te donnent aucune raison de te croire responsable de ce qui est arrivé à Eva.",
+                    "condition":{
+                        "variable":"culpabiliteDisparitionEva",
+                        "operateur":"<=",
+                        "valeur":0
+                    }
+                },
+                {
+                    "personnage":"narrateur",
+                    "texte":"Tu revois la maison de Zoé, le film et les derniers au revoir. Hier encore rien ne t'annonçait cette journée.",
+                    "condition":{
+                        "variable":"soireeHorreurAcceptee",
+                        "operateur":"===",
+                        "valeur":true
+                    }
+                },
+                {
+                    "personnage":"narrateur",
+                    "texte":"Eva avait accepté de reprendre le dialogues, en demandant de ne rien précipiter. Ce premier pas ne lui donne pas davantage de réponses aujourd'hui.",
+                    "condition":{
+                        "soireeHorreurAcceptee":true,
+                        "evaFroideApresChapitre6":true,
+                        "evaReconciliationChapitre7":{
+                            "different":true
+                        }
+                    }
+                },
+                {
+                    "personnage":"narrateur",
+                    "texte":"Tu te souvient aussi du baiser sur son front, qu'elle avait accepté. Ce souvenir ne te dit rien de ce qui s'est passé après son départ.",
+                    "condition":{
+                        "soireeHorreurAcceptee":true,
+                        "evaFroideApresChapitre6":{
+                            "different":true
+                        },
+                        "baiserEvaaccepte":true,
+                        "baiserEvaHesitation":{
+                            "different":true
+                        },
+                        "baiserEvaRefuse":{
+                            "different":true
+                        }
+                    }
+                },
+                {
+                    "personnage":"narrateur",
+                    "texte":"Eva avait hésité devant ta proposition de baiser. Tu n'avait pas insisté.",
+                    "condition":{
+                        "soireeHorreurAcceptee":true,
+                        "evaFroideApresChapitre6":{
+                            "different":true
+                        },
+                        "baiserEvaHesitation":true,
+                        "baiserEvaRefuse":{
+                            "different":true
+                        }
+                    }
+                },
+                {
+                    "personnage":"narrateur",
+                    "texte":"Eva avait refusé le baiser. Tu avait respecté sa réponse avant de lui souhhaiter bonne nuit.",
+                    "condition":{
+                        "soireeHorreurAcceptee":true,
+                        "evaFroideApresChapitre6":{
+                            "different":true
+                        },
+                        "baiserEvaRefuse":true
+                    }
+                },
+                {
+                    "personnage":"narrateur",
+                    "texte":"Tu lui avait demandé de prévenir une fois rentrée. Elle avait accepté, mais le message n'était jamais arrivé.",
+                    "condition":{
+                        "soireeHorreurAcceptee":true,
+                        "demandeMessageRetourEva":true
+                    }
+                },
+                {
+                    "personnage":"narrateur",
+                    "texte":"Tu ne lui avait pas demandé de message à son retour. Ce que tu sait, c'est que tu n'a plus eu de nouvelle depuis son départ de chez Zoé.",
+                    "condition":{
+                        "soireeHorreurAcceptee":true,
+                        "demandeMessageRetourEva":{
+                            "different":true
+                        }
+                    }
+                },
+                {
+                    "personnage":"narrateur",
+                    "texte":"Tu n'était pas à la soirée. Ton dernier échange avec Eva tient dans un SMS : « On termine la soirée. Je rentre bientôt. Je te ferai signe quand je serai chez moi. »",
+                    "condition":{
+                        "variable":"soireeHorreurAcceptee",
+                        "operateur":"!==",
+                        "valeur":true
+                    }
+                },
+                {
+                    "personnage":"narrateur",
+                    "texte":"Votre désacord au déjeuner restait en suspens. Ton dernier message ne te permet pas de savoir ce qu'elle en pensait.",
+                    "condition":{
+                        "soireeHorreurAcceptee":{
+                            "different":true
+                        },
+                        "evaFroideApresChapitre6":true
+                    }
+                },
+                {
+                    "personnage":"narrateur",
+                    "texte":"Tu as parlé à Christophe de cette promesse restée sans suite. Le père d'Eva dispose maintenant de la même information.",
+                    "condition":{
+                        "variable":"christopheInformePromesseEva",
+                        "operateur":"===",
+                        "valeur":true
+                    }
+                },
+                {
+                    "personnage":"narrateur",
+                    "texte":"Tu as raconté à Christophe ce que tu savais du départ d'Eva, en reconnaissant que tu ignorait la suite de son trajet.",
+                    "condition":{
+                        "variable":"christopheInformePromesseEva",
+                        "operateur":"!==",
+                        "valeur":true
+                    }
+                }
+            ],
+            "choix":[
+                {
+                    "texte":"Sortir prendre l'air",
+                    "message":{
+                        "personnage":"narrateur",
+                        "texte":"Tu enfile une veste et quitte ton domicile sans savoir vraiment où aller.",
+                        "fond":"sortie_joueur"
+                    },
+                    "next":"rencontreBryan"
+                }
+            ],
+            "effet":{
+                "culpabiliteDisparitionEva": 0,
+                "relationBryan": 0,
+                "confianceBryan": 0,
+                "confianceEmelyne": 0,
+                "relationEmelyne": 0,
+                "bryanApercuEva": false,
+                "bryanEtaiPresEva": false,
+                "bryanSuspectAuxYeuxJoueur": false,
+                "directionEvaSelonBryan": "",
+                "temoignageBryanNote": false,
+                "origineTemoignageBryanChapitre9": "",
+                "parolesBryanChapitre9": "",
+                "temoignageBryanSignalePolice": false,
+                "convocationPoliceAcceptee": false
+            }
+        },
+        "rencontreBryan":{
+            "fond":"rue_parisienne",
+            "ambiance":"rue_parisienne",
+            "volumeAmbiance":0.85,
+            "dialogues":[
+                {
+                    "personnage":"narrateur",
+                    "texte":"Les rues sont presque désertes.",
+                    "galerie":"chap9RencontreBryanNuit"
+                },
+                {
+                    "personnage":"bryan",
+                    "texte":"{{nomJoueur}} ?",
+                    "son":"bryan",
+                    "volumeSon":0.30,
+                    "fond":"croisee_bryan"
+                },
+                {
+                    "personnage":"narrateur",
+                    "texte":"Votre dernier échange au déjeuner s'était terminé en conflit. Le revoir dans ces circonstances ne dissipe pas cette tension.",
+                    "condition":{
+                        "variable":"issueInterventionBryanChapitre6",
+                        "operateur":"===",
+                        "valeur":"conflit"
+                    }
+                },
+                {
+                    "personnage":"narrateur",
+                    "texte":"Au déjeuner, des excuses avaient permis de désamorcer vos échange. Elles n'avaient pas tout réglé, mais vous aviez pu en rester là.",
+                    "condition":{
+                        "variable":"issueInterventionBryanChapitre6",
+                        "operateur":"===",
+                        "valeur":"excuses"
+                    }
+                },
+                {
+                    "personnage":"narrateur",
+                    "texte":"Au déjeuner, vos échange était resté calme.  Tu espère pouvoir lui parler de la même manière.",
+                    "condition":{
+                        "variable":"issueInterventionBryanChapitre6",
+                        "operateur":"===",
+                        "valeur":"calme"
+                    }
+                },
+                {
+                    "personnage":"narrateur",
+                    "texte":"Au déjeuner, Bryan avait respecté la demande d'Eva de vous laissez seuls.",
+                    "condition":{
+                        "variable":"issueInterventionBryanChapitre6",
+                        "operateur":"===",
+                        "valeur":"limite"
+                    }
+                }
+            ],
+            "choix":[
+                {
+                    "texte":"Aller lui parler",
+                    "message":{
+                        "personnage":"joueur",
+                        "texte":"Salut Bryan. Tu as appris pour Eva ?"
+                    },
+                    "next":"orientationBryanChapitre9"
+                },
+                {
+                    "texte":"Lui demander ce qu'il veut",
+                    "message":{
+                        "personnage":"joueur",
+                        "texte":"Qu'est-ce que tu veux, Bryan"
+                    },
+                    "next":"disputeBryan"
+                }
+            ]
+        },
+        "orientationBryanChapitre9":{
+            "conditions":[
+                {
+                    "si":{
+                        "variable":"issueInterventionBryanChapitre6",
+                        "operateur":"===",
+                        "valeur":"conflit"
+                    },
+                    "next":"disputeBryan"
+                },
+                {
+                    "si":{
+                        "variable":"issueInterventionBryanChapitre6",
+                        "operateur":"===",
+                        "valeur":"calme"
+                    },
+                    "next":"discussionBryanBonne"
+                },
+                {
+                    "si":{
+                        "variable":"issueInterventionBryanChapitre6",
+                        "operateur":"===",
+                        "valeur":"limite"
+                    },
+                    "next":"discussionBryanBonne"
+                },
+                {
+                    "si":{
+                        "variable":"issueInterventionBryanChapitre6",
+                        "operateur":"===",
+                        "valeur":"excuses"
+                    },
+                    "next":"discussionBryanBonne"
+                },
+                {
+                    "si":{
+                        "variable":"discussionBryanApaiseChapitre5",
+                        "operateur":"===",
+                        "valeur":true
+                    },
+                    "next":"discussionBryanBonne"
+                },
+                {
+                    "si":{
+                        "variable":"tensionBryanChapitre5",
+                        "operateur":"===",
+                        "valeur":true
+                    },
+                    "next":"disputeBryan"
+                },
+                {
+                    "si":{
+                        "variable":"confianceBryan",
+                        "operateur":"<",
+                        "valeur":0
+                    },
+                    "next":"disputeBryan"
+                },
+                {
+                    "si":{
+                        "variable":"relationBryan",
+                        "operateur":">=",
+                        "valeur":10
+                    },
+                    "next":"discussionBryanBonne"
+                },
+                {
+                    "si":{
+                        "variable":"confianceBryan",
+                        "operateur":">=",
+                        "valeur":10
+                    },
+                    "next":"discussionBryanBonne"
+                },
+                {
+                    "sinon":"disputeBryan"
+                }
+            ]
+        },
+        "discussionBryanBonne":{
+            "dialogues":[
+                {
+                    "personnage":"bryan",
+                    "son":"bryan",
+                    "volumeSon":0.30,
+                    "variantes":{
+                        "negative":"Oui.",
+                        "neutre":"Oui. Tout le monde commence à en parler.",
+                        "amicale":"Oui. J'ai appris ça cet après-midi.",
+                        "proche":"Oui. Je voulais justement savoir si tu avait eu des  nouvelles."
+                    }
+                },
+                {
+                    "personnage":"bryan",
+                    "texte":"Tu as une sale tête. Tu tiens le coup ?",
+                    "galerie":"chap9confianceBryan"
+                }
+            ],
+            "choix":[
+                {
+                    "texte":"Dire que tu te sens coupable",
+                    "message":{
+                        "personnage":"joueur",
+                        "texte":"Pas vraiment. Elle devait m'écrire en rentrant, et je n'ai appris que ce matin qu'elle n'était pas rentrée."
+                    },
+                    "condition":{
+                        "soireeHorreurAcceptee":true,
+                        "demandeMessageRetourEva":true
+                    },
+                    "effet":{
+                        "confianceBryan":2,
+                        "relationBryan":1,
+                        "culpabiliteDisparitionEva":1
+                    },
+                    "next":"bryanQuartier"
+                },
+                {
+                    "texte":"Dire que tu te sens coupable",
+                    "message":{
+                        "personnage":"joueur",
+                        "texte":"Pas vraiment. Je l'ai vue partir, puis je n'ai plus eu de nouvelles. Je me demande si j'aurais dû réagir plus tôt."
+                    },
+                    "condition":{
+                        "soireeHorreurAcceptee":true,
+                        "demandeMessageRetourEva":false
+                    },
+                    "effet":{
+                        "confianceBryan":2,
+                        "relationBryan":1,
+                        "culpabiliteDisparitionEva":1
+                    },
+                    "next":"bryanQuartier"
+                },
+                {
+                    "texte":"Dire que tu te sens coupable",
+                    "message":{
+                        "personnage":"joueur",
+                        "texte":"Pas vraiment. Je n'étais  pas à la soirée. Eva m'avait écrit qu'elle me ferait signe en rentrant, et je n'ai appris que ce matin qu'elle n'était pas rentrée."
+                    },
+                    "condition":{
+                        "variable":"soireeHorreurAcceptee",
+                        "operateur":"!==",
+                        "valeur":true
+                    },
+                    "effet":{
+                        "confianceBryan":2,
+                        "relationBryan":1,
+                        "culpabiliteDisparitionEva":1
+                    },
+                    "next":"bryanQuartier"
+                },
+                {
+                    "texte":"Dire que tu veux comprendre",
+                    "message":{
+                        "personnage":"joueur",
+                        "texte":"Je veux seulement comprendre ce qui lui est arrivé."
+                    },
+                    "effet":{
+                        "confianceBryan":1
+                    },
+                    "next":"bryanQuartier"
+                }
+            ]
+        },
+        "bryanQuartier":{
+            "dialogues":[
+                {
+                    "personnage":"bryan",
+                    "texte":"Hier soir, j'étais encore dans le quartier de Zoé.",
+                    "son":"bryan",
+                    "volumeSon":0.30
+                },
+                {
+                    "personnage":"joueur",
+                    "texte":"Poutquoi ?"
+                },
+                {
+                    "personnage":"bryan",
+                    "variantesConfiance":{
+                        "negative":"Je passais simplement dans le coin.",
+                        "faible":"Je rentrais chez moi après avoir vu quelqu'un.",
+                        "moyenne":"J'étais chez un ami qui habite à quelques  rues de chez Zoé.",
+                        "haute":"J'étais chez un ami dans le quartier. Je rentrais chez moi."
+                    }
+                },
+                {
+                    "personnage":"bryan",
+                    "texte":"En partant, je crois avoir aperçu Eva.",
+                    "effet":{
+                        "bryanApercuEva":true,
+                        "origineTemoignageBryanChapitre9":"calme",
+                        "parolesBryanChapitre9":"En partant, je crois avoir aperçu Eva."
+                    }
+                },
+                {
+                    "personnage":"bryan",
+                    "texte":"Je n'y ai pas vraiment fait attention. Si j'avais su..."
+                }
+            ],
+            "choix":[
+                {
+                    "texte":"Lui demander ce qu'il a vu",
+                    "message":{
+                        "personnage":"joueur",
+                        "texte":"Tu te souviens de la direction qu'elle prenait ou de quelqu'un près d'elle ?"
+                    },
+                    "effet":{
+                        "confianceBryan":1
+                    },
+                    "next":"souvenirBryan"
+                },
+                {
+                    "texte":"Ne pas insister",
+                    "message":{
+                        "personnage":"joueur",
+                        "texte":"Personne ne pouvait savoir."
+                    },
+                    "effet":{
+                        "relationBryan":2,
+                        "confianceBryan":1
+                    },
+                    "next":"finBryanCalme"
+                }
+            ]
+        },
+        "souvenirBryan":{
+            "dialogues":[
+                {
+                    "personnage":"bryan",
+                    "texte":"Je ne suis même pas certain que c'était bien elle.",
+                    "son":"bryan",
+                    "volumeSon":0.30
+                },
+                {
+                    "personnage":"bryan",
+                    "texte":"J'ai vu une fille mmarcher seule en direction de la grande avenue. Il faisait sombre.",
+                    "effet":{
+                        "directionEvaSelonBryan":"grande_avenue",
+                        "parolesBryanChapitre9":"Je ne suis même pas certain que c'était bien elle. J'ai vu une fille marcher seule en direction de la grande avenue. Il faisait sombre."
+                    }
+                },
+                {
+                    "personnage":"bryan",
+                    "texte":"Je racontrai tout ça à la police si elle me contacte."
+                }
+            ],
+            "choix":[
+                {
+                    "texte":"Le remercier",
+                    "message":{
+                        "personnage":"joueur",
+                        "texte":"Merci de me l'avoir dit."
+                    },
+                    "effet":{
+                        "relationBryan":2,
+                        "confianceBryan":2
+                    },
+                    "next":"finBryanCalme"
+                }
+            ]
+        },
+        "finBryanCalme":{
+            "dialogues":[
+                {
+                    "personnage":"bryan",
+                    "son":"bryan",
+                    "volumeSon":0.30,
+                    "variantes":{
+                        "negative":"Je dois y aller.",
+                        "neutre":"Previens-moi si tu apprends quelque chose.",
+                        "amicale":"Si tu as bbesoin d'aide, appelle-moi.",
+                        "proche":"Tu n'es pas obligé de gérer ça seul. Appelle-moi si tu as besoin."
+                    }
+                },
+                {
+                    "personnage":"narrateur",
+                    "texte":"Bryan s'éloigne, te laissant avec cette nouvelle information.",
+                    "fond":"bryan_depart"
+                }
+            ],
+            "choix":[
+                {
+                    "texte":"Rentrer chez toi",
+                    "message":{
+                        "personnage":"narrateur",
+                        "texte":"Tu reprend le chemin de ton domicile."
+                    },
+                    "next":"retourCalme"
+                }
+            ]
+        },
+        "dispputeBryan":{
+            "dialogues":[
+                {
+                    "personnage":"bryan",
+                    "texte":"Félicitations",
+                    "son":"bryan",
+                    "volumeSon":0.30
+                },
+                {
+                    "personnage":"joueur",
+                    "texte":"De quoi tu parles ?"
+                },
+                {
+                    "personnage":"bryan",
+                    "texte":"Eva disparaît après avoir passé la soirée avec toi, et tu te promènes comme si de rien n'était.",
+                    "condition":{
+                        "variable":"soireeHorreurAcceptee",
+                        "operateur":"===",
+                        "valeur":true
+                    }
+                },
+                {
+                    "personnage":"joueur",
+                    "texte":"Je n'étais pas chez Zoé. J'ai seulement échangé des messages avec Eva.",
+                    "condition":{
+                        "variable":"soireeHorreurAcceptee",
+                        "operateur":"!==",
+                        "valeur":true
+                    }
+                },
+                {
+                    "personnage":"bryan",
+                    "texte":"Alors tu avais de ses nouvelles, et maintenant tu te promènes comme si de rien n'était ?",
+                    "condition":{
+                        "variable":"soireeHorreurAcceptee",
+                        "operateur":"!==",
+                        "valeur":true
+                    },
+                    "galerie":"chap9MefianceBryan"
+                }
+            ],
+            "choix":[
+                {
+                    "texte":"Lui dire qu'il ne sait rien",
+                    "message":{
+                        "personnage":"joueur",
+                        "texte":"Tu ne sais rien de ce qui s'est passé. Arrête de m'acuser."
+                    },
+                    "effet":{
+                        "relationBryan":-2,
+                        "confianceBryan":-1
+                    },
+                    "next":"escaladeBryan"
+                },
+                {
+                    "texte":"Lui demander ce qu'il sait",
+                    "message":{
+                        "personnage":"joueur",
+                        "texte":"Pourquoi tu m'acuses directement ? Qu'est-ce que tu sais ?"
+                    },
+                    "effet":{
+                        "relationBryan":-1,
+                        "confianceBryan":-1
+                    },
+                    "next":"escaladeBryan"
+                }
+            ]
+        },
+        "escaladeBryan":{
+            "dialogues":[
+                {
+                    "personnage":"bryan",
+                    "texte":"Je sais que tu étais avec elle avant qu'elle disparaisse. Tu aurais dû faire attention à elle.",
+                    "condition":{
+                        "variable":"soireeHorreurAcceptee",
+                        "operateur":"===",
+                        "valeur":true
+                    }
+                },
+                {
+                    "personnage":"bryan",
+                    "texte":"Tu avais reçu son message. Tu aurais dû t'inquiéter de ne plus avoir de nouvelles.",
+                    "condition":{
+                        "variable":"soireeHorreurAcceptee",
+                        "operateur":"!==",
+                        "valeur":true
+                    }
+                },
+                {
+                    "personnage":"joueur",
+                    "texte":"Je ne pouvais pas savoir ce qui allait arriver."
+                },
+                {
+                    "personnage":"bryan",
+                    "texte":"Moi au moins, si j'avais compris ce qui se passait quand je l'ai vue, je ne l'aurais pas laissée continuer seule.",
+                    "effet":{
+                        "bryanApercuEva":true,
+                        "origineTemoignageBryanChapitre9":"dispute",
+                        "parolesBryanChapitre9":"Si j'avais compris ce qui se passait quand je l'ai vue, je ne l'aurais pas laissée continuer seule."
+                    }
+                },
+                {
+                    "personnage":"narrateur",
+                    "texte":"Bryan s'interrompt brusquement."
+                }
+            ],
+            "choix":[
+                {
+                    "texte":"Relever sa phrase",
+                    "message":{
+                        "personnage":"joueur",
+                        "texte":"Attends... Tu viens  de dire que tu l'as vue ?",
+                        "son":"système",
+                        "volumeSon":0.30
+                    },
+                    "effet":{
+                        "confianceBryan":-1
+                    },
+                    "next":"phraseDeTrop"
+                }
+            ]
+        },
+        "phraseDeTrop":{
+            "dialogues":[
+                {
+                    "personnage":"bryan",
+                    "texte":"Laisse tomber.",
+                    "son":"bryan",
+                    "volumeSon":0.30
+                },
+                {
+                    "personnage":"joueur",
+                    "texte":"Bryan, tu étais où hier soir ?",
+                    "galerie":"chap9PremiersSoupcons"
+                },
+                {
+                    "personnage":"bryan",
+                    "texte":"ça ne te regarde pas."
+                },
+                {
+                    "personnage":"joueur",
+                    "texte":"Tu m'accuses alors que tu viens de dire que tu l'as vue ?"
+                },
+                {
+                    "personnage":"bryan",
+                    "texte":"Je n'ai rien à te dire."
+                },
+                {
+                    "personnage":"narrateur",
+                    "texte":"Bryan tourne les talons et s'éloigne rapidemant.",
+                    "fond":"bryan_depart"
+                }
+            ],
+            "choix":[
+                {
+                    "texte":"Le laisser partir en gardant tes soupçons",
+                    "message":{
+                        "personnage":"narrateur",
+                        "texte":"Tu reste immobile. Le refus de Bryan de répondre tu fait soupçonner qu'il retient quelque chose, sans te permettre de savoir quoi."
+                    },
+                    "effet":{
+                        "relationBryan":-3,
+                        "confianceBryan":-2,
+                        "bryanSuspectAuxYeuxJoueur":true
+                    },
+                    "next":"retourDispute"
+                },
+                {
+                    "texte":"Le laisser partir sans tirer de conclusion",
+                    "message":{
+                        "personnage":"narrateur",
+                        "texte":"Tu retient tes paroles. Bryan dit l'avoir vue, mais il manque encore trop d'éléments pour en conclure quoi que ce soit."
+                    },
+                    "effet":{
+                        "relationBryan":-1,
+                        "confianceBryan":-1,
+                        "bryanSuspectAuxYeuxJoueur":false
+                    },
+                    "next":"retourDispute"
+                }
+            ]
+        },
+        "retourDispute":{
+            "dialogues":[
+                {
+                    "personnage":"narrateur",
+                    "texte":"Sur le chemin du retour,  les accusation de Bryan tournent en boucledans ton esprit.",
+                    "fond":"rue_chez_joueur"
+                },
+                {
+                    "personnage":"narrateur",
+                    "texte":"Une partie de toi sait que tu ne pouvait rien prévoir. Une autre se demande si tu aurait dû réagir plus tôt.",
+                    "condition":{
+                        "variable":"culpabiliteDisparitionEva",
+                        "operateur":">",
+                        "valeur":0
+                    }
+                },
+                {
+                    "personnage":"narrateur",
+                    "texte":"Tu refuse de prendre  les accusation de Bryan pour une preuve de ta propre responsabilité tu veut comprendre ce qui est arrivé à Eva.",
+                    "condition":{
+                        "variable":"culpabiliteDisparitionEva",
+                        "operateur":"<=",
+                        "valeur":0
+                    }
+                },
+                {
+                    "personnage":"narrateur",
+                    "texte":"Tu n'a pas vu Bryan avec Eva. Tu l'a seulement entendu dire qu'il l'avait vue, sans obtenir de lieu ni d'heure."
+                }
+            ],
+            "choix":[
+                {
+                    "texte":"Appeler Emelyne",
+                    "message":{
+                        "personnage":"narrateur",
+                        "texte":"UNe fois chez toi, tu appelle Emelyne."
+                    },
+                    "next":"appelEmelyne"
+                }
+            ]
+        },
+        "appelEmelyne":{
+            "dialogues":[
+                {
+                    "personnage":"narrateur",
+                    "texte":"Après quelques sonneries, Emelyne décroche.",
+                    "fond":"appel_emelyne"
+                },
+                {
+                    "personnage":"emelyne",
+                    "son":"emelyne",
+                    "volumeSon":0.30,
+                    "variantes":{
+                        "negative":"Allô ?",
+                        "neutre":"Salut. Il y a un problème ?",
+                        "amicale":"Salut, {{nomJoueur}}. Ta voix n'a pas l'air normale.",
+                        "proche":"{{nomJoueur}} ? Qu'est-ce qui se passe ?"
+                    }
+                }
+            ],
+            "choix":[
+                {
+                    "texte":"Raconter la dispute",
+                    "message":{
+                        "personnage":"joueur",
+                        "texte":"Bryan m'a accusé pour la disparition d'Eva, puis il a laissé entendre qu'il l'avait vue. Il a refusé de me dire où il était hier soir."
+                    },
+                    "effet":{
+                        "relationEmelyne":1,
+                        "confianceEmelyne":2
+                    },
+                    "next":"reactionEmelyne"
+                }
+            ],
+            "ambiance":"appartement_joueur",
+            "volumeAmbiance":0.85
+        },
+        "reactionEmelyne":{
+            "dialogues":[
+                {
+                    "personnage":"emelyne",
+                    "son":"emelyne",
+                    "volumeSon":0.30,
+                    "variantesConfiance":{
+                        "negative":"Tu devrais le dire à la police.",
+                        "faible":"Ne tire  pas de conclusion trop vite, laus parle-en à  la police.",
+                        "moyenne":"Bryan cache peut-être quelque chose, ou il culpabilise. Dans les deux cas, la police doit le savoir.",
+                        "haute":"Je comprends que tu doutes. Mais ne reste pas seul à imaginer le pire. Tu raconteras exactement ses paroles à la police."
+                    }
+                },
+                {
+                    "personnage":"emelyne",
+                    "variantes":{
+                        "negative":"Je n'en sais  pas d'avantage que toi.",
+                        "neutre":"Essaie de te calmer.",
+                        "amicale":"Tu n'es pas responsable de ce que Bryan ressent.",
+                        "proche":"Tu n'es pas obligé d'affronter ça tout seul. Je peux rester au téléphone."
+                    }
+                }
+            ],
+            "choix":[
+                {
+                    "texte":"Dire que tu te sens coupable",
+                    "message":{
+                        "personnage":"joueur",
+                        "texte":"Et s'il avait raison ? J'aurais peut-être dû chercher à avoir des nouvelles plus tôt."
+                    },
+                    "effet":{
+                        "confianceEmelyne":2,
+                        "culpabiliteDisparitionEva":1
+                    },
+                    "next":"confidanceEmelyne"
+                },
+                {
+                    "texte":"Parler de tes soupçons",
+                    "message":{
+                        "personnage":"joueur",
+                        "texte":"Il dit avoir vu Eva, puis refuse de répondre. Je me demande ce qu'il ne veut pas raconter."
+                    },
+                    "effet":{
+                        "confianceEmelyne":1,
+                        "bryanSuspectAuxYeuxJoueur":true
+                    },
+                    "next":"conseilEmelyne"
+                },
+                {
+                    "texte":"Demander comment rester précis.",
+                    "message":{
+                        "personnage":"joueur",
+                        "texte":"Je ne sais pas ce que son silence signifie. Comment raconter ça sans ajouter mes propres suppositions ?"
+                    },
+                    "effet":{
+                        "confianceEmelyne":1
+                    },
+                    "next":"conseilEmelyne"
+                }
+            ]
+        },
+        "confidenceEmelyne":{
+            "dialogues":[
+                {
+                    "personnage":"emelyne",
+                    "son":"emelyne",
+                    "volumeSon":0.30,
+                    "variantesConfiance":{
+                        "negative":"Tu ne pouvais pas savoir.",
+                        "faible":"Tu ne pouvais pas deviner qu'elle avait disparu.",
+                        "moyenne":"L'incertitude pousse à réécrire les évenements après coup. Tu n'avais pas les informations que tu as maintenant.",
+                        "haute":"Je connais cette sensation : chercher le moment précis où l'on aurait pu empècher quelque chose, jusqu'à se convaincre que tout est de notre faute."
+                    }
+                },
+                {
+                    "personnage":"emelyne",
+                    "texte":"J'ai déjà attendu des nouvelles de quelqu'un qui avait décidé de partir sans rien expliquer.",
+                    "condition":{
+                        "variable":"confianceEmelyne",
+                        "operateur":">=",
+                        "valeur":15
+                    }
+                },
+                {
+                    "personnage":"emelyne",
+                    "texte":"Depuis, je supporte mal de ne pas comprendrre pourquoi les gens disparaissent de ma vie. c'est aussi pour ça que je garde mes distances.",
+                    "condition":{
+                        "variable":"confianceEmelyne",
+                        "operateur":">=",
+                        "valeur":15
+                    },
+                    "effet":{
+                        "emelyneAParleDeSonPasse":true
+                    }
+                },
+                {
+                    "personnage":"systeme",
+                    "texte":"Nouvelle information sur Emelyne",
+                    "son":"système",
+                    "volumeSon":0.30
+                },
+                {
+                    "personnage":"emelyne",
+                    "texte":"Je ne dis pas qu'Eva a choisi de partir. Ce que j'ai vécu ne nous dit pas ce qui lui est arrivé.",
+                    "condition":{
+                        "variable":"confianceEmelyne",
+                        "operateur":">=",
+                        "valeur":15
+                    }
+                }
+            ],
+            "choix":[
+                {
+                    "texte":"La remercier de s'être confiée",
+                    "message":{
+                        "personnage":"Merci de m'avoir raconté ça. Je comprends mieux."
+                    },
+                    "condition":{
+                        "variable":"confianceEmelyne",
+                        "operateur":">=",
+                        "valeur":15
+                    },
+                    "effet":{
+                        "relationEmelyne":3,
+                        "confianceEmelyne":3
+                    },
+                    "next":"finAppelEmelyne"
+                },
+                {
+                    "texte":"Accepter son conseil",
+                    "message":{
+                        "personnage":"joueur",
+                        "texte":"Tu as raison. Je vais attendre les faits avant de me condamner."
+                    },
+                    "condition":{
+                        "variable":"confianceEmelyne",
+                        "operateur":">=",
+                        "valeur":15
+                    },
+                    "effet":{
+                        "relationEmelyne":1,
+                        "confianceEmelyne":1
+                    },
+                    "next":"finAppelEmelyne"
+                }
+            ]
+        },
+        "conseilEmelyne":{
+            "dialogues":[
+                {
+                    "personnage":"emelyne",
+                    "texte":"Tu n'as pas besoin de décider ce soir s'il est coupable ou innocent.",
+                    "son":"emelyne",
+                    "volumeSon":0.30
+                },
+                {
+                    "personnage":"emelyne",
+                    "texte":"Note exactement ses paroles, son comportement et l'endroit où vous étiez. Tu transmettras tout à la police."
+                },
+                {
+                    "personnage":"emelyne",
+                    "texte":"Tu sais où vous vous êtes parlé ce soir. En revanche, il ne t'a pas donné d'endroit ni d'heure pour le moment où il dit avoir vu Eva. Ne complète pas à sa place."
+                }
+            ],
+            "choix":[
+                {
+                    "texte":"Noter les paroles de Bryan",
+                    "message":{
+                        "personnage":"narrateur",
+                        "texte":"Tu note les paroles de Bryan dans ton téléphone : « si j'avais compris ce qui se passait quand je l'ai vue, je ne l'aurais pas laissée continuer seule. » Tu ajoute le lieu de votre rencontre et le refus de Bryan de préciser son récit."
+                    },
+                    "effet":{
+                        "temoignageBryanNote":true,
+                        "confianceEmelyne":1
+                    },
+                    "next":"finAppelEmelyne"
+                },
+                {
+                    "texte":"Garder l'échange en mémoire sans le noter.",
+                    "message":{
+                        "personnage":"joueur",
+                        "texte":"Je raconterai ce dont  je me souviens, en précisant ce qui reste incertain."
+                    },
+                    "effet":{
+                        "temoignageBryanNote":false
+                    },
+                    "next":"finAppelEmelyne"
+                }
+            ]
+        },
+        "finAppelEmelyne":{
+            "dialogues":[
+                {
+                    "personnage":"emelyne",
+                    "son":"emelyne",
+                    "volumeSon":0.30,
+                    "variantes":{
+                        "negative":"Je vais te laisser.",
+                        "neutre":"Essaie de dormir un peu.",
+                        "amicale":"Appelle-moi si ça ne va pas.",
+                        "proche":"Je peux rester au téléphone aussi longtemps qu'il le faudra."
+                    }
+                }
+            ],
+            "choix":[
+                {
+                    "texte":"Terminer l'appel",
+                    "message":{
+                        "personnage":"joueur",
+                        "texte":"Merci, Emelyne. ça m'a fait du bien de te parler."
+                    },
+                    "effet":{
+                        "relationEmelyne":2,
+                        "confianceEmelyne":1
+                    },
+                    "next":"appelPolice"
+                }
+            ]
+        },
+        "retourCalme":{
+            "dialogues":[
+                {
+                    "personnage":"narrateur",
+                    "texte":"De retout chez toi, tu repense à ce que ryan croit avoir aperçu dans le quartier."
+                },
+                {
+                    "personnage":"narrateur",
+                    "texte":"Cette information pourrait être importante pour l'enquête."
+                },
+                {
+                    "personnage":"narrateur",
+                    "texte":"Il s'agit du récit de Bryan. Tu n'a pas assisté à cette scène et ne peut pas confirmer qu'il s'agissait bien d'Eva."
+                }
+            ],
+            "choix":[
+                {
+                    "texte":"Garder ton télephone près de toi",
+                    "message":{
+                        "personnage":"narrateur",
+                        "texte":"Tu t'assoit, ton téléphone posé à côté de toi.",
+                        "fond":"appartement_joueur"
+                    },
+                    "next":"appelPolice"
+                }
+            ],
+            "ambiance":"appartement_joueur",
+            "volumeAmbiance":0.85
+        },
+        "appelPolice":{
+            "dialogues":[
+                {
+                    "personnage":"narrateur",
+                    "texte":"Ton téléphone se met soudainement à sonner."
+                },
+                {
+                    "personnage":"systeme",
+                    "texte":"Appel entrant : numéro privé.",
+                    "son":"système",
+                    "volumeSon":0.30
+                }
+            ],
+            "choix":[
+                {
+                    "texte":"Décrocher",
+                    "message":{
+                        "personnage":"joueur",
+                        "texte":"Allô ?"
+                    },
+                    "next":"convocationPolice"
+                }
+            ]
+        },
+        "convocationPolice":{
+            "dialogues":[
+                {
+                    "personnage":"lieutenant-morel",
+                    "texte":"Bonsoir, monsieur. Je suis le lieutenant Morel. Je vous appelle dans le cadre de l'enquête concernant la disparation de mademoiselle Eva Belle.",
+                    "son":"lieutenant morel",
+                    "volumeSon":0.30
+                },
+                {
+                    "personnage":"lieutenant-morel",
+                    "texte":"Je dois recueillir votre déposition. Vous faisiez partie des dernières personnes à avoir passé la soirée avec elle.",
+                    "condition":{
+                        "variable":"soireeHorreurAcceptee",
+                        "operateur":"===",
+                        "valeur":true
+                    }
+                },
+                {
+                    "personnage":"lieutenant-morel",
+                    "texte":"Je dois recueillir votre déposition. Son père m'a indiqué que vous aviez échangé des mesages avex elle hier soir, sans  participer à la soirée chez Zoé.",
+                    "condition":{
+                        "variable":"soireeHorreurAcceptee",
+                        "operateur":"!==",
+                        "valeur":true
+                    } 
+                },
+                {
+                    "personnage":"lieutenant-morel",
+                    "texte":"Il m'a également parlé du message qu'elle devait vous envoyer après son retour et que vous n'avez pas reçu.",
+                    "condition":{
+                        "variable":"christopheInformePromesseEva",
+                        "operateur":"===",
+                        "valeur":true
+                    }
+                },
+                {
+                    "personnage":"lieutenant-morel",
+                    "texte":"Son père m'a indiqué que vous n'aviez plus eu de nouvelles depios son départ. Nous reprendrons ce que vous savez, sans  supposer ce qui s'est passé ensuite.",
+                    "condition":{
+                        "variable":"christopheInformePromesseEva",
+                        "operateur":"!==",
+                        "valeur":true
+                    }
+                },
+                {
+                    "personnage":"lieutenant-morel",
+                    "texte":"Je vous attends donc demain matin au commissariat."
+                }
+            ],
+            "choix":[
+                {
+                    "texte":"Accepter",
+                    "message":{
+                        "personnage":"joueur",
+                        "texte":"D'accord. Je serai présent."
+                    },
+                    "effet":{
+                        "convocationPoliceAcceptee":true
+                    },
+                    "next":"instructionPolice"
+                },
+                {
+                    "texte":"Demander si tu es suspect",
+                    "message":{
+                        "personnage":"joueur",
+                        "texte":"Est-ce que je suis considéré comme suspect ?"
+                    },
+                    "effet":{
+                        "insuietudePolice":2
+                    },
+                    "next":"reponsePolice"
+                }
+            ]
+        },
+        "reponsePolice":{
+            "dialogues":[
+                {
+                    "personnage":"lieutenant-morel",
+                    "texte":"Je vous contacte  pour recueillir votre témoignage. Nous devont entendre les personnes qui ont vu mademoiselle Belle ou échangé avec elle avant sa disparition.",
+                    "son":"lieutenant morel",
+                    "volumeSon":0.30
+                },
+                {
+                    "personnage":"lieutenant-morel",
+                    "texte":"Votre déposition peut nous aider à reconstituer précisément sa soirée."
+                }
+            ],
+            "choix":[
+                {
+                    "texte":"Accepter de venir",
+                    "message":{
+                        "personnage":"joueur",
+                        "texte":"D'accord, je viendrai demain."
+                    },
+                    "effet":{
+                        "convocationPoliceAcceptee":true
+                    },
+                    "next":"instructionPolice"
+                }
+            ]
+        },
+        "instructionPolice":{
+            "dialogues":[
+                {
+                    "personnage":"lieutenant-morel",
+                    "texte":"Apportez votre téléphone et ne supprimez auxun message lié à mademoiselle Belle.",
+                    "son":"lieutenant morel",
+                    "volumeSon":0.30
+                },
+                {
+                    "personnage":"lieutenant-morel",
+                    "texte":"Notez aussi tout ce dont vous vous souvenez avant votre arrivée."
+                },
+                {
+                    "personnage":"lieutenant-morel",
+                    "texte":"Toute information sur les déplacements de mademoiselle Belle devra nous être transmis."
+                },
+                {
+                    "personnage":"lieutenant-morel",
+                    "texte":"Même une phrase étrange ou imprécise peut être utile."
+                },
+                {
+                    "personnage":"joueur",
+                    "texte":"J'ai parlé à Bryan ce soir. Il m'a dit qu'il était dans le quartier de Zoé hier soir et qu'il croyait avoir aperçu Eva.",
+                    "condition":{
+                        "variable":"origineTemoignageBryanChapitre9",
+                        "operateur":"===",
+                        "valeur":"calme"
+                    },
+                    "effet":{
+                        "temoignageBryanSignalePolice":true
+                    }
+                },
+                {
+                    "personnage":"joueur",
+                    "texte":"Il a parlé d'une fille qui marchait seule vers la grande avenue. Il faisait sombre et il n'est pas certain que c'était Eva.",
+                    "condition":{
+                        "variable":"directionEvaSelonBryan",
+                        "operateur":"===",
+                        "valeur":"grande_avenue"
+                    }
+                },
+                {
+                    "personnage":"joueur",
+                    "texte":"J'ai eu une conversation tendue avec Bryan ce soir. Il m'a accusé, puis il a dit avoir vu Eva continuer seule. Quand je lui ai demandé où il était hier soir, il a refusé de répondre.",
+                    "condition":{
+                        "variable":"origineTemoignageBryanChapitre9",
+                        "operateur":"===",
+                        "valeur":"dispute"
+                    },
+                    "effet":{
+                        "temoignageBryanSignalePolice":true
+                    }
+                },
+                {
+                    "personnage":"joueur",
+                    "texte":"J'ai noté ses paroles dans mon téléphones.",
+                    "condition":{
+                        "variable":"temoignageBryanNote",
+                        "operateur":"===",
+                        "valeur":true
+                    }
+                },
+                {
+                    "personnage":"lieutenant-morel",
+                    "texte":"Très bien. Nous reprendrons précisément cette conversation demain. Distinguez ce que vous avez constaté vous-même de ce que Bryan vous a raconté."
+                },
+                {
+                    "personnage":"lieutenant-morel",
+                    "texte":"S'il vous manque un lieu, une heure ou une certitude, dite-le. Nous vérifierons ces éléments."
+                }
+            ],
+            "choix":[
+                {
+                    "texte":"Confirmer",
+                    "message":{
+                        "personnage":"joueur",
+                        "texte":"J'ai compris."
+                    },
+                    "next":"finChapitre9"
+                }
+            ]
+        },
+        "finChapitre9":{
+            "dialogues":[
+                {
+                    "personnage":"narrateur",
+                    "texte":"L'appel se termine."
+                },
+                {
+                    "personnage":"narrateur",
+                    "texte":"Demain, tu devras raconter ce dont tu te souvient de la  soirée et du départ d'Eva.",
+                    "condition":{
+                        "variable":"soireeHorreurAcceptee",
+                        "operateur":"===",
+                        "valeur":true
+                    }
+                },
+                {
+                    "personnage":"narrateur",
+                    "texte":"Demain, tu devras présenter tes deniers échanges avec Eva. Tu n'étais pas à la soirée et ne peut pas en raconter le déroulement comme si tu y avais assisté.",
+                    "condition":{
+                        "variable":"soireeHorreurAcceptee",
+                        "operateur":"!==",
+                        "valeur":true
+                    }
+                },
+                {
+                    "personnage":"narrateur",
+                    "texte":"Tu devra aussi rapporter les paroles de Bryan, en gardant distincts ses déclarations, les détails manquants et tes propres suppositions."
+                },
+                {
+                    "personnage":"narrateur",
+                    "texte":"Chapitre 9 terminé."
+                }
+            ],
+            "choix":[
+                {
+                    "texte":"Continuer vers le chapitre 10",
+                    "message":{
+                        "personnage":"narrateur",
+                        "texte":"T'a déposition est sur le point de commencer."
+                    },
+                    "next":"chapitre10"
+                }
+            ]
+        }
+    }
+}

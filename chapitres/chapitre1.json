@@ -1,0 +1,2405 @@
+{
+    "titre": "Chapitre 1 - Une nouvelle rencontre",
+    "musique": "chapitre1",
+    "volumeMusique": 0.50,
+    "debut": "intro",
+    "scenes": {
+        "intro": {
+            "fond": "universite",
+            "ambiance": "rue_parisienne",
+            "volumeAmbiance": 0.85,
+            "transitionAmbiance": 1500,
+            "dialogues": [
+                {
+                    "personnage": "narrateur",
+                    "texte": "Tu arrives dans ta nouvelle université."
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Tu ne connais encore personne. Une nouvelle année commence."
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Aller à la cafétéria",
+                    "message": {
+                        "personnage": "narrateur",
+                        "texte": "Tu décides de te diriger vers la cafétéria."
+                    },
+                    "next": "cafeteria"
+                },
+                {
+                    "texte": "Aller en cours",
+                    "message": {
+                        "personnage": "narrateur",
+                        "texte": "Tu décides de rejoindre ta salle de cours."
+                    },
+                    "next": "cours"
+                }
+            ]
+        },
+        "cafeteria": {
+            "dialogues": [
+                {
+                    "personnage": "narrateur",
+                    "texte": "Tu arrives à la cafétéria.",
+                    "fond": "cafeteria_arrivee"
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "La salle est déjà remplie d'étudiants qui discutent autour des tables."
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Alors que tu cherches une place, un incident attire ton attention."
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Regarder ce qui se passe",
+                    "message": {
+                        "personnage": "narrateur",
+                        "texte": "Tu te rapproches légèrement pour comprendre ce qui vient de se passer."
+                    },
+                    "next": "chocolat"
+                }
+            ]
+        },
+        "chocolat": {
+            "ambiance": "cafeteria",
+            "volumeAmbiance": 0.85,
+            "transitionAmbiance": 1500,
+            "dialogues": [
+                {
+                    "personnage": "narrateur",
+                    "texte": "Une fille traverse la cafétéria avec deux chocolats chauds dans les mains."
+                },
+                {
+                    "fond": "cafeteria_accident",
+                    "personnage": "narrateur",
+                    "texte": "En passant entre les tables, elle trébuche et renverse l'un des chocolats sur une étudiante assise à proximité.",
+                    "galerie": "cafeteriaAccident"
+                },
+                {
+                    "personnage": "zoe",
+                    "texte": "Oups... Je crois que j'ai encore fait une bêtise.",
+                    "son": "zoe",
+                    "volumeSon": 0.30
+                },
+                {
+                    "fond": "cafeteria_réaction_emelyne",
+                    "personnage": "narrateur",
+                    "texte": "La jeune fille qui a reçu le chocolat tente rapidement d'éloigner ses cahiers et ses affaires."
+                },
+                {
+                    "fond": "reaction_eleve_cafeteria",
+                    "personnage": "narrateur",
+                    "texte": "Plusieurs étudiants regardent la scène, mais personne ne semble vouloir intervenir."
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Aider la personne qui a reçu le chocolat",
+                    "message": {
+                        "personnage": "narrateur",
+                        "texte": "Tu décides d'aider l'étudiante qui vient de recevoir le chocolat chaud."
+                    },
+                    "effet": {
+                        "gentillesse": 5,
+                        "relationEmelyne": 2,
+                        "confianceEmelyne": 2,
+                        "rencontreEmelyne": true,
+                        "aideEmelyneCafeteria": true
+                    },
+                    "next": "emelyne"
+                },
+                {
+                    "texte": "Aider la fille qui a renversé le chocolat",
+                    "message": {
+                        "personnage": "narrateur",
+                        "texte": "Tu décides d'aider la fille qui a renversé le chocolat à nettoyer les dégâts."
+                    },
+                    "effet": {
+                        "relationZoe": 2,
+                        "confianceZoe": 2,
+                        "relationEva": 1,
+                        "confianceEva": 1,
+                        "gentillesse": 5,
+                        "rencontreZoe": true,
+                        "aideZoeCafeteria": true
+                    },
+                    "next": "zoe"
+                },
+                {
+                    "texte": "Ne pas intervenir",
+                    "message": {
+                        "personnage": "narrateur",
+                        "texte": "Tu préfères rester en retrait et observer la situation."
+                    },
+                    "effet": {
+                        "relationEva": -1,
+                        "confianceEva": -1,
+                        "relationZoe": -1,
+                        "rencontreEva": true
+                    },
+                    "next": "rencontreEva"
+                }
+            ]
+        },
+        "emelyne": {
+            "dialogues": [
+                {
+                    "personnage": "narrateur",
+                    "texte": "Tu récupères rapidement quelques serviettes avant de rejoindre l'étudiante."
+                },
+                {
+                    "fond": "cafeteria_joeur_aide_emelyne",
+                    "personnage": "narrateur",
+                    "texte": "Tu l'aides à déplacer ses cahiers et à essuyer le chocolat renversé sur la table.",
+                    "galerie": "chap1RencontreEmelyne"
+                },
+                {
+                    "personnage": "emelyne",
+                    "texte": "Merci. Heureusement que quelqu'un a réagi rapidement.",
+                    "son": "emelyne",
+                    "volumeSon": 0.30
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Elle vérifie soigneusement que ses affaires ne sont pas trop abîmées."
+                },
+                {
+                    "personnage": "emelyne",
+                    "texte": "Au fait, je ne t'ai jamais vu ici."
+                },
+                {
+                    "fond": "cafeteria_discussion_emelyne",
+                    "personnage": "emelyne",
+                    "texte": "Tu es nouveau ?"
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Dire que tu viens d'arriver et te présenter.",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Oui, je viens d'arriver. Je m'appelle {{nomJoueur}}."
+                    },
+                    "effet": {
+                        "relationEmelyne": 3,
+                        "confianceEmelyne": 1
+                    },
+                    "next": "discussionEmelyneNouveau"
+                },
+                {
+                    "texte": "Lui demander si elle connaît beaucoup de monde",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Tu connais beaucoup de monde ici ?"
+                    },
+                    "effet": {
+                        "relationEmelyne": 2
+                    },
+                    "next": "discussionEmelyneEcole"
+                }
+            ]
+        },
+        "discussionEmelyneNouveau": {
+            "dialogues": [
+                {
+                    "personnage": "emelyne",
+                    "texte": "Enchantée, {{nomJoueur}}. Moi, c'est Émelyne.",
+                    "son": "emelyne",
+                    "volumeSon": 0.30
+                },
+                {
+                    "personnage": "emelyne",
+                    "texte": "Si tu viens d'arriver, tu vas sûrement avoir besoin de quelques repères."
+                },
+                {
+                    "personnage": "emelyne",
+                    "texte": "L'université est assez grande. On peut facilement s'y perdre au début."
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "La remercier pour ses conseils",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Merci pour les conseils."
+                    },
+                    "effet": {
+                        "relationEmelyne": 2,
+                        "confianceEmelyne": 1
+                    },
+                    "next": "finJourneeEmelyne"
+                },
+                {
+                    "texte": "Lui demander des informations sur l'université",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Tu pourrais m'en dire un peu plus sur l'université ?"
+                    },
+                    "effet": {
+                        "relationEmelyne": 3,
+                        "confianceEmelyne": 2
+                    },
+                    "next": "visiteProposee"
+                }
+            ]
+        },
+        "discussionEmelyneEcole": {
+            "dialogues": [
+                {
+                    "personnage": "emelyne",
+                    "texte": "Je connais surtout les personnes de ma classe et quelques membres des clubs.",
+                    "son": "emelyne",
+                    "volumeSon": 0.30
+                },
+                {
+                    "personnage": "emelyne",
+                    "texte": "Au fait, moi c'est Émelyne. Et toi ?"
+                },
+                {
+                    "personnage": "joueur",
+                    "texte": "Moi, c'est {{nomJoueur}}. Je viens juste d'arriver."
+                },
+                {
+                    "personnage": "emelyne",
+                    "texte": "Je vois. Dans ce cas, tu risques d'avoir besoin de quelques repères."
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "La remercier",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Merci, c'est gentil de vouloir m'aider."
+                    },
+                    "effet": {
+                        "relationEmelyne": 3,
+                        "confianceEmelyne": 1
+                    },
+                    "next": "finJourneeEmelyne"
+                },
+                {
+                    "texte": "Lui demander de te présenter l'université",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Tu pourrais me montrer les endroits les plus importants ?"
+                    },
+                    "effet": {
+                        "relationEmelyne": 3
+                    },
+                    "next": "visiteProposee"
+                }
+            ]
+        },
+        "visiteProposee": {
+            "dialogues": [
+                {
+                    "fond": "cafeteria_reflexion_emelyne",
+                    "personnage": "narrateur",
+                    "texte": "Émelyne réfléchit quelques secondes."
+                },
+                {
+                    "personnage": "emelyne",
+                    "texte": "Si tu veux, {{nomJoueur}}, je peux te faire visiter rapidement l'université.",
+                    "son": "emelyne",
+                    "volumeSon": 0.30
+                },
+                {
+                    "personnage": "emelyne",
+                    "texte": "Comme ça, tu connaîtras déjà les salles principales et les endroits importants."
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Elle attend ta réponse."
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Accepter sa proposition",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Oui, je veux bien. Merci."
+                    },
+                    "effet": {
+                        "relationEmelyne": 5,
+                        "confianceEmelyne": 3,
+                        "visiteUniversiteAvecEmelyne": true
+                    },
+                    "next": "debutVisiteEcole"
+                },
+                {
+                    "texte": "Refuser poliment",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Merci, mais je préfère découvrir l'université par moi-même."
+                    },
+                    "effet": {
+                        "relationEmelyne": -2,
+                        "confianceEmelyne": 1
+                    },
+                    "next": "refusVisite"
+                }
+            ]
+        },
+        "debutVisiteEcole": {
+            "dialogues": [
+                {
+                    "fond": "cafeteria_emelyne_affaire",
+                    "personnage": "narrateur",
+                    "texte": "Émelyne range rapidement ses affaires."
+                },
+                {
+                    "personnage": "emelyne",
+                    "texte": "D'accord. Suis-moi.",
+                    "son": "emelyne",
+                    "volumeSon": 0.30
+                },
+                {
+                    "personnage": "emelyne",
+                    "texte": "On va commencer par le bâtiment principal."
+                },
+                {
+                    "fond": "cafeteria_quitter_emelyne",
+                    "personnage": "narrateur",
+                    "texte": "Tu quittes la cafétéria avec elle."
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "La suivre",
+                    "message": {
+                        "fond": "couloir_chapitre1",
+                        "personnage": "narrateur",
+                        "texte": "Tu suis Émelyne dans les couloirs de l'université."
+                    },
+                    "next": "visiteBatimentPrincipal"
+                }
+            ]
+        },
+        "visiteBatimentPrincipal": {
+            "ambiance": "administration",
+            "volumeAmbiance": 0.85,
+            "transitionAmbiance": 1500,
+            "dialogues": [
+                {
+                    "personnage": "narrateur",
+                    "texte": "Émelyne te conduit dans le bâtiment principal."
+                },
+                {
+                    "personnage": "emelyne",
+                    "texte": "Ici, tu trouveras l’administration et le service de scolarité.",
+                    "son": "emelyne",
+                    "volumeSon": 0.30,
+                    "fond": "administration"
+                },
+                {
+                    "personnage": "emelyne",
+                    "texte": "La plupart des salles de cours sont dans les deux étages au-dessus."
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Elle semble connaître chaque couloir et chaque raccourci."
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Lui demander comment elle connaît si bien l'université",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Comment tu fais pour connaître aussi bien l'université ?"
+                    },
+                    "effet": {
+                        "relationEmelyne": 2
+                    },
+                    "next": "reponseEmelyneConnaissance"
+                },
+                {
+                    "texte": "Continuer la visite",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "D'accord. Qu'est-ce qu'il reste à voir ?"
+                    },
+                    "next": "visiteBibliotheque"
+                }
+            ]
+        },
+        "reponseEmelyneConnaissance": {
+            "dialogues": [
+                {
+                    "personnage": "emelyne",
+                    "texte": "Je suis ici depuis plusieurs années.",
+                    "son": "emelyne",
+                    "volumeSon": 0.30
+                },
+                {
+                    "personnage": "emelyne",
+                    "texte": "Et puis j'aime bien savoir où se trouvent les choses."
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Elle répond avec sérieux, comme si connaître parfaitement l'université était quelque chose de naturel."
+                },
+                {
+                    "personnage": "systeme",
+                    "texte": "Nouvelle information sur Émelyne.",
+                    "son": "systeme",
+                    "volumeSon": 0.30
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Continuer la visite",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Je vois. On continue ?"
+                    },
+                    "effet": {
+                        "infoEmelyneConnaitUniversite": true
+                    },
+                    "next": "visiteBibliotheque"
+                }
+            ]
+        },
+        "visiteBibliotheque": {
+            "ambiance": "bibliotheque",
+            "volumeAmbiance": 0.85,
+            "transitionAmbiance": 1500,
+            "dialogues": [
+                {
+                    "personnage": "narrateur",
+                    "texte": "Émelyne te conduit ensuite dans la bibliothèque.",
+                    "fond": "couloir"
+                },
+                {
+                    "personnage": "emelyne",
+                    "texte": "La bibliothèque est généralement calme.",
+                    "son": "emelyne",
+                    "volumeSon": 0.30,
+                    "fond": "bibliotheque"
+                },
+                {
+                    "personnage": "emelyne",
+                    "texte": "C'est pratique pour travailler ou pour éviter le bruit de la cour."
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Tu remarques qu'elle parle de cet endroit avec un peu plus d'enthousiasme."
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Lui demander si elle vient souvent ici",
+                    "message": {
+                        "son": "joueur",
+                        "volumeSon": 0.30,
+                        "personnage": "joueur",
+                        "texte": "Tu viens souvent travailler ici ?"
+                    },
+                    "effet": {
+                        "confianceEmelyne": 2,
+                        "relationEmelyne": 1
+                    },
+                    "next": "reponseEmelyneBibliotheque"
+                },
+                {
+                    "texte": "Continuer vers le gymnase",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "D'accord. Tu peux aussi me montrer le gymnase ?"
+                    },
+                    "next": "visiteGymnase"
+                }
+            ]
+        },
+        "reponseEmelyneBibliotheque": {
+            "dialogues": [
+                {
+                    "personnage": "emelyne",
+                    "texte": "Oui, assez souvent.",
+                    "son": "emelyne",
+                    "volumeSon": 0.30
+                },
+                {
+                    "personnage": "emelyne",
+                    "texte": "J'aime bien lire et travailler quand il n'y a pas trop de monde."
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Tu comprends qu'Émelyne préfère les endroits calmes."
+                },
+                {
+                    "personnage": "systeme",
+                    "texte": "Nouvelle information sur Émelyne.",
+                    "son": "systeme",
+                    "volumeSon": 0.30
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Continuer la visite",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Je comprends. On continue ?"
+                    },
+                    "effet": {
+                        "relationEmelyne": 3,
+                        "confianceEmelyne": 1,
+                        "infoEmelyneAimeEndroitsCalmes": true
+                    },
+                    "next": "visiteGymnase"
+                }
+            ]
+        },
+        "visiteGymnase": {
+            "ambiance": "gymnase",
+            "volumeAmbiance": 0.85,
+            "transitionAmbiance": 1500,
+            "dialogues": [
+                {
+                    "personnage": "narrateur",
+                    "texte": "Vous traversez la cour pour rejoindre le gymnase.",
+                    "fond": "cour_universite"
+                },
+                {
+                    "personnage": "emelyne",
+                    "texte": "Les cours de sport ont lieu ici.",
+                    "son": "emelyne",
+                    "volumeSon": 0.30,
+                    "fond": "gymnase"
+                },
+                {
+                    "personnage": "emelyne",
+                    "texte": "Les clubs utilisent aussi le bâtiment après les cours."
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Des étudiants s'entraînent déjà à l'intérieur."
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Lui demander si elle pratique un sport",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Tu pratiques un sport ici ?"
+                    },
+                    "effet": {
+                        "relationEmelyne": 1,
+                        "confianceEmelyne": 2
+                    },
+                    "next": "reponseEmelyneSport"
+                },
+                {
+                    "texte": "Terminer la visite",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Je pense que je connais déjà mieux l'université grâce à toi."
+                    },
+                    "next": "finVisiteEcole"
+                }
+            ]
+        },
+        "reponseEmelyneSport": {
+            "dialogues": [
+                {
+                    "personnage": "emelyne",
+                    "texte": "Pas vraiment.",
+                    "son": "emelyne",
+                    "volumeSon": 0.30
+                },
+                {
+                    "personnage": "emelyne",
+                    "texte": "Je préfère les activités plus calmes."
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Sa réponse est brève, mais elle ne semble pas gênée par ta question."
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Terminer la visite",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "D'accord. Merci pour la visite."
+                    },
+                    "effet": {
+                        "confianceEmelyne": 1,
+                        "relationEmelyne": 4,
+                        "infoEmelyneAimeEndroitsCalmes": true
+                    },
+                    "next": "finVisiteEcole"
+                }
+            ]
+        },
+        "finVisiteEcole": {
+            "fond": "couloir",
+            "ambiance": "classe",
+            "volumeAmbiance": 0.85,
+            "transitionAmbiance": 1500,
+            "dialogues": [
+                {
+                    "personnage": "narrateur",
+                    "texte": "Après avoir parcouru les principaux bâtiments, vous retournez près de la cafétéria."
+                },
+                {
+                    "personnage": "emelyne",
+                    "texte": "Voilà, {{nomJoueur}}. Tu devrais déjà avoir moins de mal à te repérer.",
+                    "son": "emelyne",
+                    "volumeSon": 0.30
+                },
+                {
+                    "personnage": "emelyne",
+                    "texte": "Si tu as besoin d'aide plus tard, tu peux toujours venir me voir."
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "La remercier sincèrement",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Merci, Émelyne. Tu m'as vraiment aidé."
+                    },
+                    "effet": {
+                        "relationEmelyne": 4,
+                        "confianceEmelyne": 2
+                    },
+                    "next": "finJourneeEmelyne"
+                },
+                {
+                    "texte": "Lui dire que tu te débrouilleras maintenant",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Merci. Je pense que je pourrai me débrouiller maintenant."
+                    },
+                    "effet": {
+                        "relationEmelyne": 1
+                    },
+                    "next": "finJourneeEmelyne"
+                }
+            ]
+        },
+        "refusVisite": {
+            "dialogues": [
+                {
+                    "personnage": "narrateur",
+                    "texte": "Émelyne reste silencieuse pendant quelques secondes.",
+                    "fond": "cafeteria_discussion_emelyne"
+                },
+                {
+                    "personnage": "emelyne",
+                    "texte": "D'accord, {{nomJoueur}}.",
+                    "son": "emelyne",
+                    "volumeSon": 0.30
+                },
+                {
+                    "personnage": "emelyne",
+                    "texte": "Si tu changes d'avis, n'hésite pas."
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Elle essaie de sourire, mais tu remarques une légère déception."
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Continuer la journée",
+                    "message": {
+                        "personnage": "narrateur",
+                        "texte": "Tu salues Émelyne avant de continuer ta journée."
+                    },
+                    "next": "finJourneeEmelyne"
+                }
+            ]
+        },
+        "finJourneeEmelyne": {
+            "fond": "universite",
+            "dialogues": [
+                {
+                    "personnage": "narrateur",
+                    "texte": "Le reste de la journée se poursuit entre les cours et la découverte de ton nouvel environnement."
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Cette première journée t'a permis de faire la connaissance d'Émelyne."
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Tu connais désormais quelqu'un vers qui te tourner si tu as besoin d'aide."
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Continuer",
+                    "message": {
+                        "personnage": "narrateur",
+                        "texte": "La journée finit par toucher à sa fin."
+                    },
+                    "next": "fin"
+                }
+            ]
+        },
+        "zoe": {
+            "dialogues": [
+                {
+                    "personnage": "narrateur",
+                    "texte": "Tu aides la fille qui a renversé le chocolat à ramasser les gobelets et à nettoyer la table.",
+                    "fond": "cafeteria_aide_zoe",
+                    "galerie": "chap1AiderZoe"
+                },
+                {
+                    "personnage": "zoe",
+                    "texte": "Merci, vraiment.",
+                    "son": "zoe",
+                    "volumeSon": 0.30
+                },
+                {
+                    "personnage": "zoe",
+                    "texte": "Je m'appelle Zoé. Et toi ?"
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Te présenter",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Enchanté. Je viens d'arriver à l'université. Je m'appelle {{nomJoueur}}."
+                    },
+                    "effet": {
+                        "relationZoe": 3,
+                        "confianceZoe": 1
+                    },
+                    "next": "presentationEva"
+                },
+                {
+                    "texte": "Minimiser ton geste et te présenter",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Ce n'était rien. Je voulais simplement donner un coup de main. Moi, c'est {{nomJoueur}}. Je viens d'arriver à l'université."
+                    },
+                    "effet": {
+                        "relationZoe": 2,
+                        "confianceZoe": 1,
+                        "gentillesse": 2
+                    },
+                    "next": "presentationEva"
+                }
+            ]
+        },
+        "presentationEva": {
+            "dialogues": [
+                {
+                    "personnage": "narrateur",
+                    "texte": "Zoé se tourne vers la fille qui se tenait près d'elle."
+                },
+                {
+                    "personnage": "zoe",
+                    "texte": "{{nomJoueur}}, je te présente Eva.",
+                    "fond": "cafeteria_discussion_zoe",
+                    "son": "zoe",
+                    "volumeSon": 0.30
+                },
+                {
+                    "personnage": "zoe",
+                    "texte": "C'est ma meilleure amie."
+                },
+                {
+                    "personnage": "eva",
+                    "texte": "Salut.",
+                    "son": "eva",
+                    "volumeSon": 0.30,
+                    "galerie": "chap1PremiereRencontreEva"
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Eva t'adresse un sourire discret."
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "La saluer poliment",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Enchanté, Eva."
+                    },
+                    "effet": {
+                        "relationEva": 2,
+                        "confianceEva": 1,
+                        "rencontreEva": true,
+                        "infoEvaZoeSontProches": true
+                    },
+                    "next": "premierDialogueEva"
+                },
+                {
+                    "texte": "Lui dire que tu es nouveau",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Salut. Je viens juste d'arriver dans l'université."
+                    },
+                    "effet": {
+                        "confianceEva": 1,
+                        "rencontreEva": true,
+                        "infoEvaZoeSontProches": true
+                    },
+                    "next": "premierDialogueEva"
+                }
+            ]
+        },
+        "premierDialogueEva": {
+            "dialogues": [
+                {
+                    "personnage": "eva",
+                    "texte": "Merci encore d'avoir aidé Zoé.",
+                    "son": "eva",
+                    "volumeSon": 0.30
+                },
+                {
+                    "personnage": "eva",
+                    "texte": "Elle peut parfois être un peu maladroite."
+                },
+                {
+                    "personnage": "zoe",
+                    "texte": "Hé, je suis juste tombée une fois !",
+                    "son": "zoe",
+                    "volumeSon": 0.30
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Eva sourit légèrement en entendant la protestation de son amie."
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Tu remarques ensuite une table libre un peu plus loin."
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Proposer à Eva de s'asseoir avec toi",
+                    "message": {
+                        "fond": "cafeteria_proposition_table_eva",
+                        "personnage": "joueur",
+                        "texte": "Il y a une table libre. Tu veux venir t'asseoir avec moi ?"
+                    },
+                    "effet": {
+                        "relationEva": 2,
+                        "confianceEva": 1
+                    },
+                    "next": "reponseEvaTable"
+                }
+            ]
+        },
+        "reponseEvaTable": {
+            "dialogues": [
+                {
+                    "personnage": "narrateur",
+                    "texte": "Eva regarde la table, puis se tourne vers Zoé."
+                },
+                {
+                    "personnage": "eva",
+                    "texte": "Oui, pourquoi pas, {{nomJoueur}}.",
+                    "fond": "cafeteria_instalation",
+                    "son": "eva",
+                    "volumeSon": 0.30
+                },
+                {
+                    "personnage": "eva",
+                    "texte": "Mais ça te dérange si Zoé vient aussi ?"
+                },
+                {
+                    "personnage": "eva",
+                    "texte": "On devait manger ensemble aujourd'hui."
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Accepter que Zoé vienne",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Bien sûr. Plus on est nombreux, mieux c'est."
+                    },
+                    "effet": {
+                        "relationEva": 5,
+                        "confianceEva": 3,
+                        "relationZoe": 3
+                    },
+                    "next": "discussionGroupe"
+                },
+                {
+                    "texte": "Dire que tu préférais être seul avec Eva",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "J'espérais plutôt pouvoir discuter un peu seul avec toi."
+                    },
+                    "effet": {
+                        "relationEva": -2,
+                        "confianceEva": -1,
+                        "relationZoe": -2,
+                        "confianceZoe": -2
+                    },
+                    "next": "reactionRefusZoe"
+                }
+            ]
+        },
+        "discussionGroupe": {
+            "dialogues": [
+                {
+                    "fond": "cafeteria_discussion_zoe_eva",
+                    "personnage": "narrateur",
+                    "texte": "Vous vous installez tous les trois autour de la table."
+                },
+                {
+                    "personnage": "zoe",
+                    "texte": "Alors, tu viens d'où exactement ?",
+                    "son": "zoe",
+                    "volumeSon": 0.30
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Zoé enchaîne rapidement les questions tout en racontant plusieurs anecdotes sur l'université."
+                },
+                {
+                    "personnage": "eva",
+                    "texte": "Ne fais pas attention. Elle parle beaucoup quand elle rencontre quelqu'un.",
+                    "son": "eva",
+                    "volumeSon": 0.30
+                },
+                {
+                    "personnage": "zoe",
+                    "texte": "Je suis simplement sociable."
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "L'ambiance devient rapidement détendue."
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Participer à la conversation",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Ça me va. Au moins, j'apprends quelques trucs sur l'université."
+                    },
+                    "effet": {
+                        "relationEva": 2,
+                        "relationZoe": 3,
+                        "confianceEva": 1,
+                        "confianceZoe": 1
+                    },
+                    "next": "discussionGroupeSuite"
+                },
+                {
+                    "texte": "Poser une question à Eva",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Et toi, Eva ? Tu es ici depuis longtemps ?"
+                    },
+                    "effet": {
+                        "relationEva": 3,
+                        "confianceEva": 1
+                    },
+                    "next": "discussionGroupeEva"
+                }
+            ]
+        },
+        "discussionGroupeSuite": {
+            "dialogues": [
+                {
+                    "personnage": "zoe",
+                    "texte": "Tu verras, l'université n'est pas aussi compliquée qu'elle en a l'air.",
+                    "son": "zoe",
+                    "volumeSon": 0.30
+                },
+                {
+                    "personnage": "eva",
+                    "texte": "Il faut surtout éviter certains couloirs entre deux cours.",
+                    "son": "eva",
+                    "volumeSon": 0.30
+                },
+                {
+                    "personnage": "eva",
+                    "texte": "Ils sont toujours bondés."
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Eva semble progressivement plus à l'aise dans la conversation."
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Continuer la journée",
+                    "message": {
+                        "personnage": "narrateur",
+                        "texte": "Après avoir discuté un moment avec Eva et Zoé, tu quittes la cafétéria."
+                    },
+                    "next": "fin"
+                }
+            ]
+        },
+        "discussionGroupeEva": {
+            "dialogues": [
+                {
+                    "personnage": "eva",
+                    "texte": "Oui, depuis quelques années.",
+                    "son": "eva",
+                    "volumeSon": 0.30
+                },
+                {
+                    "personnage": "eva",
+                    "texte": "Je connais assez bien les lieux maintenant."
+                },
+                {
+                    "personnage": "zoe",
+                    "texte": "Elle connaît surtout les endroits tranquilles.",
+                    "son": "zoe",
+                    "volumeSon": 0.30
+                },
+                {
+                    "personnage": "eva",
+                    "texte": "Parce que tu fais trop de bruit."
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Les deux amies échangent un sourire complice."
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Leur dire qu'elles semblent proches",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "On voit que vous vous connaissez bien toutes les deux."
+                    },
+                    "effet": {
+                        "relationEva": 2,
+                        "relationZoe": 2
+                    },
+                    "next": "finDiscussionGroupe"
+                },
+                {
+                    "texte": "Demander comment elles se sont rencontrées",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Vous vous êtes rencontrées ici ?"
+                    },
+                    "effet": {
+                        "confianceEva": 2,
+                        "relationZoe": 2,
+                        "relationEva": 2
+                    },
+                    "next": "rencontreEvaZoe"
+                }
+            ]
+        },
+        "rencontreEvaZoe": {
+            "dialogues": [
+                {
+                    "personnage": "zoe",
+                    "texte": "Oui. On était dans la même classe.",
+                    "son": "zoe",
+                    "volumeSon": 0.30
+                },
+                {
+                    "personnage": "eva",
+                    "texte": "Elle m'a parlé dès le premier jour."
+                },
+                {
+                    "personnage": "zoe",
+                    "texte": "Et depuis, elle ne peut plus se passer de moi."
+                },
+                {
+                    "personnage": "eva",
+                    "texte": "C'est plutôt toi qui ne me lâches plus.",
+                    "son": "eva",
+                    "volumeSon": 0.30
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Eva semble beaucoup plus détendue lorsqu'elle parle avec Zoé."
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Continuer la journée",
+                    "message": {
+                        "personnage": "narrateur",
+                        "texte": "Après cette discussion, tu salues Eva et Zoé avant de quitter la cafétéria."
+                    },
+                    "effet": {
+                        "infoEvaZoeSontProches": true,
+                        "infoEvaZoeRencontreesMemeClasse": true
+                    },
+                    "next": "fin"
+                }
+            ]
+        },
+        "finDiscussionGroupe": {
+            "dialogues": [
+                {
+                    "personnage": "zoe",
+                    "texte": "On se connaît depuis assez longtemps maintenant.",
+                    "son": "zoe",
+                    "volumeSon": 0.30
+                },
+                {
+                    "personnage": "systeme",
+                    "texte": "Nouvelle information sur Eva et Zoé.",
+                    "son": "systeme",
+                    "volumeSon": 0.40
+                },
+                {
+                    "personnage": "eva",
+                    "texte": "Oui, malheureusement.",
+                    "son": "eva",
+                    "volumeSon": 0.30
+                },
+                {
+                    "personnage": "zoe",
+                    "texte": "Tu vois ? Elle m'adore."
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "La discussion se termine dans une ambiance légère."
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Continuer la journée",
+                    "message": {
+                        "personnage": "narrateur",
+                        "texte": "Tu quittes la table après avoir passé un moment agréable avec elles."
+                    },
+                    "effet": {
+                        "infoEvaZoeSontProches": true
+                    },
+                    "next": "fin"
+                }
+            ]
+        },
+        "reactionRefusZoe": {
+            "dialogues": [
+                {
+                    "personnage": "narrateur",
+                    "texte": "Eva semble surprise par ta réponse."
+                },
+                {
+                    "fond": "cafeteria_discussion_eva",
+                    "personnage": "eva",
+                    "texte": "D'accord... {{nomJoueur}}.",
+                    "son": "eva",
+                    "volumeSon": 0.30
+                },
+                {
+                    "personnage": "eva",
+                    "texte": "Mais Zoé est mon amie. Elle comptait manger avec moi aujourd'hui."
+                },
+                {
+                    "personnage": "zoe",
+                    "texte": "Ce n'est pas grave. Je dois passer quelque part avant mon prochain cours, de toute façon.",
+                    "son": "zoe",
+                    "volumeSon": 0.30
+                },
+                {
+                    "personnage": "eva",
+                    "texte": "D'accord... Mais je ne vais pas rester très longtemps."
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Zoé s'éloigne. Eva reste avec toi et finit par s'asseoir en face de toi, visiblement plus réservée."
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "T'excuser auprès d'Eva",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Désolé. Je ne voulais pas mettre Zoé à l'écart."
+                    },
+                    "effet": {
+                        "relationEva": 1,
+                        "confianceEva": 1
+                    },
+                    "next": "discussionSeule"
+                },
+                {
+                    "texte": "Changer directement de sujet",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Alors... tu fais quoi en dehors des cours ?"
+                    },
+                    "effet": {
+                        "relationEva": -1,
+                        "confianceEva": -1
+                    },
+                    "next": "discussionEvaLoisirs"
+                }
+            ]
+        },
+        "discussionSeule": {
+            "dialogues": [
+                {
+                    "personnage": "eva",
+                    "texte": "Ce n'est pas à moi qu'il faut présenter tes excuses.",
+                    "son": "eva",
+                    "volumeSon": 0.30
+                },
+                {
+                    "personnage": "eva",
+                    "texte": "Mais bon... On peut quand même discuter un peu."
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Malgré tes excuses, Eva garde une certaine distance."
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Lui demander ce qu'elle aime faire",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Qu'est-ce que tu aimes faire en dehors des cours ?"
+                    },
+                    "effet": {
+                        "relationEva": 1
+                    },
+                    "next": "discussionEvaLoisirs"
+                },
+                {
+                    "texte": "Lui demander si elle connaît beaucoup de monde",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Tu connais beaucoup de monde ici ?"
+                    },
+                    "effet": {
+                        "confianceEva": 1
+                    },
+                    "next": "discussionEvaEcole"
+                },
+                {
+                    "texte": "Lui parler de toi",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Je peux peut-être commencer par te parler un peu de moi."
+                    },
+                    "effet": {
+                        "relationEva": 2,
+                        "confianceEva": 1
+                    },
+                    "next": "discussionEvaJoueur"
+                }
+            ]
+        },
+        "discussionEvaLoisirs": {
+            "dialogues": [
+                {
+                    "personnage": "eva",
+                    "texte": "Ça dépend des jours.",
+                    "son": "eva",
+                    "volumeSon": 0.30
+                },
+                {
+                    "personnage": "eva",
+                    "texte": "J'aime bien lire, écouter de la musique et passer du temps avec mes amis."
+                },
+                {
+                    "personnage": "eva",
+                    "texte": "Rien de très original."
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Tu sens qu'elle reste volontairement vague."
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Insister pour en savoir plus",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Tu dois bien avoir une passion particulière."
+                    },
+                    "effet": {
+                        "relationEva": -1,
+                        "confianceEva": -1
+                    },
+                    "next": "evaFermee"
+                },
+                {
+                    "texte": "Respecter sa réserve",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Je comprends. On n'est pas obligé de tout raconter dès la première discussion."
+                    },
+                    "effet": {
+                        "confianceEva": 3,
+                        "relationEva": 1
+                    },
+                    "next": "evaApprecieRespect"
+                }
+            ]
+        },
+        "discussionEvaEcole": {
+            "dialogues": [
+                {
+                    "personnage": "eva",
+                    "texte": "Je ne connais pas tant de monde que ça.",
+                    "son": "eva",
+                    "volumeSon": 0.30
+                },
+                {
+                    "personnage": "eva",
+                    "texte": "J'ai simplement rencontré quelques personnes avec le temps."
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Elle répond avec un sourire, mais ne semble pas vouloir développer."
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Lui demander depuis combien de temps elle est ici",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Tu es dans cette université depuis combien de temps ?"
+                    },
+                    "effet": {
+                        "relationEva": 1
+                    },
+                    "next": "evaAnciennete"
+                },
+                {
+                    "texte": "Ne pas insister",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "D'accord. Je ne vais pas te poser trop de questions."
+                    },
+                    "effet": {
+                        "confianceEva": 2
+                    },
+                    "next": "evaApprecieRespect"
+                }
+            ]
+        },
+        "discussionEvaJoueur": {
+            "dialogues": [
+                {
+                    "personnage": "narrateur",
+                    "texte": "Tu commences à parler de ton arrivée à l'université et de tes premières impressions."
+                },
+                {
+                    "personnage": "eva",
+                    "texte": "C'est toujours un peu compliqué d'arriver dans un nouvel endroit.",
+                    "son": "eva",
+                    "volumeSon": 0.30
+                },
+                {
+                    "personnage": "eva",
+                    "texte": "Il faut simplement prendre le temps de s'habituer."
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Eva t'écoute attentivement, même si elle parle encore peu d'elle-même."
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Lui demander si elle a déjà vécu cela",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Tu as déjà dû recommencer quelque part toi aussi ?"
+                    },
+                    "effet": {
+                        "confianceEva": 3,
+                        "relationEva": 3
+                    },
+                    "next": "evaEvasivePasse"
+                },
+                {
+                    "texte": "La remercier de t'avoir écouté",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Merci de m'avoir écouté."
+                    },
+                    "effet": {
+                        "relationEva": 2
+                    },
+                    "next": "finDiscussionSeule"
+                }
+            ]
+        },
+        "evaFermee": {
+            "dialogues": [
+                {
+                    "personnage": "eva",
+                    "texte": "Je préfère garder ça pour moi pour le moment.",
+                    "son": "eva",
+                    "volumeSon": 0.30
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Son ton reste poli, mais la conversation devient plus froide."
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Mettre fin à la discussion",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "D'accord. Je ne vais pas insister."
+                    },
+                    "effet": {
+                        "relationEva": 1,
+                        "confianceEva": 2
+                    },
+                    "next": "finDiscussionSeule"
+                }
+            ]
+        },
+        "evaApprecieRespect": {
+            "dialogues": [
+                {
+                    "personnage": "eva",
+                    "texte": "Merci.",
+                    "son": "eva",
+                    "volumeSon": 0.30
+                },
+                {
+                    "personnage": "eva",
+                    "texte": "Tout le monde n'est pas aussi patient."
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Elle semble apprécier que tu respectes ses limites."
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Continuer la discussion",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Et sinon, ta journée se passe bien ?"
+                    },
+                    "effet": {
+                        "relationEva": 2,
+                        "confianceEva": 2
+                    },
+                    "next": "petiteDiscussionEva"
+                }
+            ]
+        },
+        "petiteDiscussionEva": {
+            "dialogues": [
+                {
+                    "personnage": "eva",
+                    "texte": "Plutôt bien. Un peu longue, mais ça va."
+                },
+                {
+                    "personnage": "eva",
+                    "texte": "Et toi ? Pas trop perdu pour ton premier jour ?"
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Dire que tu commences à prendre tes marques",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Un peu au début, mais je commence à prendre mes marques."
+                    },
+                    "effet": {
+                        "relationEva": 1
+                    },
+                    "next": "evaFinPetiteDiscussion"
+                },
+                {
+                    "texte": "Admettre que tu es encore un peu perdu",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Pour être honnête, je suis encore un peu perdu."
+                    },
+                    "effet": {
+                        "confianceEva": 1
+                    },
+                    "next": "evaFinPetiteDiscussion"
+                }
+            ]
+        },
+        "evaFinPetiteDiscussion": {
+            "dialogues": [
+                {
+                    "personnage": "eva",
+                    "texte": "C'est normal. Les premiers jours sont toujours un peu comme ça."
+                },
+                {
+                    "personnage": "eva",
+                    "texte": "Tu finiras vite par t'y retrouver."
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "La remercier",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "J'espère. Merci en tout cas."
+                    },
+                    "next": "finDiscussionSeule"
+                }
+            ]
+        },
+        "evaAnciennete": {
+            "dialogues": [
+                {
+                    "personnage": "eva",
+                    "texte": "Depuis quelques années.",
+                    "son": "eva",
+                    "volumeSon": 0.30
+                },
+                {
+                    "personnage": "eva",
+                    "texte": "J'ai eu le temps de m'habituer à l'endroit."
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Elle ne donne pas davantage de détails."
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Ne pas insister",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "D'accord. Je découvrirai sûrement l'université petit à petit."
+                    },
+                    "effet": {
+                        "relationEva": 1
+                    },
+                    "next": "finDiscussionSeule"
+                }
+            ]
+        },
+        "evaEvasivePasse": {
+            "dialogues": [
+                {
+                    "personnage": "eva",
+                    "texte": "On peut dire ça.",
+                    "son": "eva",
+                    "volumeSon": 0.30
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Pendant une seconde, son expression change."
+                },
+                {
+                    "personnage": "eva",
+                    "texte": "Mais ce n'est pas vraiment important."
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Elle détourne légèrement le regard."
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Respecter son silence",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "D'accord. Tu n'es pas obligée d'en parler."
+                    },
+                    "effet": {
+                        "confianceEva": 4,
+                        "relationEva": 2
+                    },
+                    "next": "finDiscussionSeule"
+                },
+                {
+                    "texte": "Lui demander ce qu'elle veut dire",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Qu'est-ce que tu veux dire par là ?"
+                    },
+                    "effet": {
+                        "confianceEva": -2,
+                        "relationEva": -1
+                    },
+                    "next": "evaFermee"
+                }
+            ]
+        },
+        "finDiscussionSeule": {
+            "dialogues": [
+                {
+                    "personnage": "narrateur",
+                    "texte": "Après quelques minutes, Eva regarde l'heure."
+                },
+                {
+                    "personnage": "eva",
+                    "texte": "Je vais devoir y aller.",
+                    "son": "eva",
+                    "volumeSon": 0.30
+                },
+                {
+                    "personnage": "eva",
+                    "texte": "On se reverra sûrement dans l'université."
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Elle se lève et récupère ses affaires."
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "La saluer",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "À bientôt, Eva."
+                    },
+                    "effet": {
+                        "relationEva": 1
+                    },
+                    "next": "fin"
+                }
+            ]
+        },
+        "rencontreEva": {
+            "dialogues": [
+                {
+                    "personnage": "narrateur",
+                    "texte": "Tu restes à distance pendant que plusieurs étudiants aident finalement à nettoyer."
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Une fille qui se trouvait près de la scène tourne brièvement son regard vers toi."
+                },
+                {
+                    "personnage": "eva",
+                    "texte": "Tu aurais pu aider.",
+                    "son": "eva",
+                    "volumeSon": 0.30,
+                    "galerie": "chap1PremiereRencontreEva"
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Son ton n'est pas agressif, mais son regard est clairement désapprobateur."
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Reconnaître qu'elle a raison",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Oui... tu as raison. J'aurais probablement dû intervenir."
+                    },
+                    "effet": {
+                        "relationEva": 2,
+                        "confianceEva": 2,
+                        "gentillesse": 1
+                    },
+                    "next": "evaApresNonIntervention"
+                },
+                {
+                    "texte": "Dire que ce n'était pas ton problème",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Ce n'était pas vraiment mon problème."
+                    },
+                    "effet": {
+                        "relationEva": -3,
+                        "confianceEva": -3
+                    },
+                    "next": "evaMauvaiseImpression"
+                }
+            ]
+        },
+        "evaApresNonIntervention": {
+            "dialogues": [
+                {
+                    "personnage": "eva",
+                    "texte": "Au moins, tu le reconnais.",
+                    "son": "eva",
+                    "volumeSon": 0.30
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Elle semble légèrement moins froide."
+                },
+                {
+                    "personnage": "eva",
+                    "texte": "Je m'appelle Eva."
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Te présenter",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Moi, c'est {{nomJoueur}}. Je viens d'arriver ici."
+                    },
+                    "effet": {
+                        "relationEva": 2,
+                        "confianceEva": 1
+                    },
+                    "next": "discussionEvaNouvelArrivant"
+                }
+            ]
+        },
+        "evaMauvaiseImpression": {
+            "dialogues": [
+                {
+                    "personnage": "eva",
+                    "texte": "Je vois.",
+                    "son": "eva",
+                    "volumeSon": 0.30
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Son expression se ferme immédiatement."
+                },
+                {
+                    "personnage": "eva",
+                    "texte": "Bonne journée."
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Une étudiante l'appelle : « Eva, tu viens ? » Elle rejoint les autres sans ajouter un mot."
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Continuer ta journée",
+                    "message": {
+                        "personnage": "narrateur",
+                        "texte": "Tu quittes finalement la cafétéria."
+                    },
+                    "next": "finJourneeEvaNegative"
+                }
+            ]
+        },
+        "discussionEvaNouvelArrivant": {
+            "dialogues": [
+                {
+                    "personnage": "eva",
+                    "texte": "Tu es nouveau ?",
+                    "son": "eva",
+                    "volumeSon": 0.30
+                },
+                {
+                    "personnage": "joueur",
+                    "texte": "Oui. C'est mon premier jour."
+                },
+                {
+                    "personnage": "eva",
+                    "texte": "Alors je comprends un peu mieux."
+                },
+                {
+                    "personnage": "eva",
+                    "texte": "Les premiers jours peuvent être... particuliers."
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Lui demander si elle peut t'aider à te repérer",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Tu pourrais peut-être m'aider à comprendre un peu comment fonctionne l'université ?"
+                    },
+                    "effet": {
+                        "relationEva": 3,
+                        "confianceEva": 2
+                    },
+                    "next": "evaConseilsUniversite"
+                },
+                {
+                    "texte": "Lui dire que tu te débrouilleras",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Je finirai bien par m'habituer."
+                    },
+                    "effet": {
+                        "relationEva": 1
+                    },
+                    "next": "finRencontreEva"
+                }
+            ]
+        },
+        "evaConseilsUniversite": {
+            "dialogues": [
+                {
+                    "personnage": "eva",
+                    "texte": "Je peux au moins te donner quelques conseils.",
+                    "son": "eva",
+                    "volumeSon": 0.30
+                },
+                {
+                    "personnage": "eva",
+                    "texte": "Évite la cafétéria juste après midi si tu veux trouver une table."
+                },
+                {
+                    "personnage": "eva",
+                    "texte": "Et ne traverse pas le bâtiment principal pendant les changements de cours."
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Malgré votre première interaction un peu maladroite, Eva accepte de t'aider."
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "La remercier",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Merci. Je vais essayer de m'en souvenir."
+                    },
+                    "effet": {
+                        "relationEva": 2,
+                        "confianceEva": 1
+                    },
+                    "next": "finRencontreEva"
+                }
+            ]
+        },
+        "finRencontreEva": {
+            "dialogues": [
+                {
+                    "personnage": "eva",
+                    "texte": "Je dois rejoindre mes amis.",
+                    "son": "eva",
+                    "volumeSon": 0.30
+                },
+                {
+                    "personnage": "eva",
+                    "texte": "On se croisera sûrement à nouveau."
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Eva s'éloigne dans la cafétéria."
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Continuer ta journée",
+                    "message": {
+                        "personnage": "narrateur",
+                        "texte": "Tu reprends ton chemin dans l'université."
+                    },
+                    "next": "fin"
+                }
+            ]
+        },
+        "cours": {
+            "fond": "couloir",
+            "ambiance": "classe",
+            "volumeAmbiance": 0.85,
+            "transitionAmbiance": 1500,
+            "dialogues": [
+                {
+                    "personnage": "narrateur",
+                    "texte": "Tu décides de rejoindre directement ta salle de cours."
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Les couloirs sont déjà remplis d'étudiants."
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "En cherchant ta salle, tu remarques une fille qui semble également regarder les numéros sur les portes.",
+                    "fond": "rencontre_eva"
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Lui demander si elle cherche aussi une salle",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Tu cherches une salle toi aussi ?"
+                    },
+                    "next": "rencontreEvaCours"
+                },
+                {
+                    "texte": "Continuer à chercher seul",
+                    "message": {
+                        "personnage": "narrateur",
+                        "texte": "Tu continues de chercher ta salle sans lui parler."
+                    },
+                    "next": "coursSansEva"
+                }
+            ]
+        },
+        "rencontreEvaCours": {
+            "dialogues": [
+                {
+                    "personnage": "narrateur",
+                    "texte": "La fille se tourne vers toi.",
+                    "fond": "discussion_salle_eva"
+                },
+                {
+                    "personnage": "eva",
+                    "texte": "Oui. Je cherche la salle du prochain cours.",
+                    "son": "eva",
+                    "volumeSon": 0.30,
+                    "galerie": "chap1PremiereRencontreEva"
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Elle remarque l'emploi du temps que tu tiens encore en main."
+                },
+                {
+                    "personnage": "eva",
+                    "texte": "Attends... on cherche peut-être la même salle."
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Lui montrer ton emploi du temps",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Je cherche cette salle-là."
+                    },
+                    "effet": {
+                        "relationEva": 2,
+                        "confianceEva": 1,
+                        "rencontreEva": true
+                    },
+                    "next": "presentationEvaCours"
+                },
+                {
+                    "texte": "Lui demander son prénom",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Au fait, comment tu t'appelles ?"
+                    },
+                    "effet": {
+                        "relationEva": 2,
+                        "rencontreEva": true
+                    },
+                    "next": "presentationEvaCours"
+                }
+            ]
+        },
+        "presentationEvaCours": {
+            "dialogues": [
+                {
+                    "personnage": "eva",
+                    "texte": "Au fait, moi, c'est Eva. Et toi ?",
+                    "son": "eva",
+                    "volumeSon": 0.30
+                },
+                {
+                    "personnage": "joueur",
+                    "texte": "{{nomJoueur}}."
+                },
+                {
+                    "personnage": "eva",
+                    "texte": "Enchantée."
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Comparer vos emplois du temps",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "On devrait vérifier si on cherche la même salle."
+                    },
+                    "effet": {
+                        "confianceEva": 1
+                    },
+                    "next": "memeCoursEva"
+                }
+            ]
+        },
+        "memeCoursEva": {
+            "dialogues": [
+                {
+                    "personnage": "narrateur",
+                    "texte": "Vous comparez rapidement vos emplois du temps.",
+                    "fond": "emploie_du_temps_eva"
+                },
+                {
+                    "personnage": "eva",
+                    "texte": "Oui, c'est bien la même salle.",
+                    "son": "eva",
+                    "volumeSon": 0.30
+                },
+                {
+                    "personnage": "eva",
+                    "texte": "On peut la chercher ensemble si tu veux."
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Accepter",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Oui, autant éviter de se perdre chacun de notre côté."
+                    },
+                    "effet": {
+                        "relationEva": 3,
+                        "confianceEva": 2
+                    },
+                    "next": "chercherSalleEva"
+                },
+                {
+                    "texte": "Préférer continuer seul",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Merci, mais je vais continuer de mon côté."
+                    },
+                    "effet": {
+                        "relationEva": -1
+                    },
+                    "next": "coursSansEvaApresRencontre"
+                }
+            ]
+        },
+        "chercherSalleEva": {
+            "dialogues": [
+                {
+                    "personnage": "narrateur",
+                    "texte": "Tu avances avec Eva dans le couloir.",
+                    "fond": "direction_salle_de_cours"
+                },
+                {
+                    "personnage": "eva",
+                    "texte": "Tu viens d'arriver ici ?",
+                    "son": "eva",
+                    "volumeSon": 0.30
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "La question semble naturelle, comme si elle avait deviné que tu étais nouveau."
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Lui dire que c'est ton premier jour",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Oui. C'est mon premier jour ici."
+                    },
+                    "effet": {
+                        "relationEva": 2,
+                        "confianceEva": 1
+                    },
+                    "next": "evaAideNouveauCours"
+                },
+                {
+                    "texte": "Rester vague",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Je ne connais simplement pas encore très bien les bâtiments."
+                    },
+                    "effet": {
+                        "relationEva": 1
+                    },
+                    "next": "trouverSalleEva"
+                }
+            ]
+        },
+        "evaAideNouveauCours": {
+            "dialogues": [
+                {
+                    "personnage": "eva",
+                    "texte": "Je comprends mieux.",
+                    "son": "eva",
+                    "volumeSon": 0.30
+                },
+                {
+                    "personnage": "eva",
+                    "texte": "L'université est assez grande. Les premiers jours, tout le monde se perd au moins une fois."
+                },
+                {
+                    "personnage": "eva",
+                    "texte": "Si tu veux, je peux te montrer quelques raccourcis plus tard."
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Accepter son aide",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Je veux bien. Merci."
+                    },
+                    "effet": {
+                        "relationEva": 4,
+                        "confianceEva": 3
+                    },
+                    "next": "trouverSalleEva"
+                },
+                {
+                    "texte": "La remercier sans accepter",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Merci. Je vais déjà essayer de retenir le chemin jusqu'à la salle."
+                    },
+                    "effet": {
+                        "relationEva": 2
+                    },
+                    "next": "trouverSalleEva"
+                }
+            ]
+        },
+        "trouverSalleEva": {
+            "dialogues": [
+                {
+                    "personnage": "narrateur",
+                    "texte": "Après quelques minutes, vous trouvez finalement la bonne salle."
+                },
+                {
+                    "personnage": "eva",
+                    "texte": "On a trouvé.",
+                    "son": "eva",
+                    "volumeSon": 0.30,
+                    "fond": "devant_salle"
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Eva ouvre la porte de la salle.",
+                    "fond": "salle_cours"
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Entrer en cours avec Eva",
+                    "message": {
+                        "personnage": "narrateur",
+                        "texte": "Tu entres dans la salle avec Eva."
+                    },
+                    "next": "coursAvecEva"
+                }
+            ]
+        },
+        "coursAvecEva": {
+            "dialogues": [
+                {
+                    "personnage": "narrateur",
+                    "texte": "Plusieurs places sont encore libres."
+                },
+                {
+                    "personnage": "eva",
+                    "texte": "Tu veux t'asseoir ici ?",
+                    "son": "eva",
+                    "volumeSon": 0.30
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Eva désigne deux places côte à côte.",
+                    "fond": "place_cours_eva"
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "T'asseoir à côté d'Eva",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Oui, pourquoi pas."
+                    },
+                    "effet": {
+                        "relationEva": 3,
+                        "confianceEva": 2
+                    },
+                    "next": "finCoursAvecEva"
+                },
+                {
+                    "texte": "Choisir une autre place",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Je vais plutôt m'installer là-bas."
+                    },
+                    "effet": {
+                        "relationEva": -1
+                    },
+                    "next": "finCoursAvecEva"
+                }
+            ]
+        },
+        "finCoursAvecEva": {
+            "dialogues": [
+                {
+                    "personnage": "narrateur",
+                    "texte": "Le professeur entre dans la salle et le cours commence.",
+                    "fond": "entre_professeur"
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Cette première rencontre avec Eva reste dans un coin de ton esprit."
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Continuer",
+                    "message": {
+                        "personnage": "narrateur",
+                        "texte": "Après ce premier cours, le reste de la journée se poursuit sans événement particulier."
+                    },
+                    "next": "fin"
+                }
+            ]
+        },
+        "coursSansEvaApresRencontre": {
+            "dialogues": [
+                {
+                    "personnage": "narrateur",
+                    "texte": "Tu continues finalement seul et trouves ta salle quelques minutes plus tard."
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Le cours commence peu après.",
+                    "fond": "salle_cours_seul"
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Continuer",
+                    "message": {
+                        "personnage": "narrateur",
+                        "texte": "À la fin du cours, tu quittes la salle. Les heures suivantes se déroulent sans événement particulier."
+                    },
+                    "next": "fin"
+                }
+            ]
+        },
+        "coursSansEva": {
+            "dialogues": [
+                {
+                    "personnage": "narrateur",
+                    "texte": "Tu finis par trouver ta salle après quelques minutes."
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Tu entres alors que plusieurs étudiants sont déjà installés.",
+                    "fond": "salle_cours_seul"
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Cette première matinée se déroule sans événement particulier."
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Continuer",
+                    "message": {
+                        "personnage": "narrateur",
+                        "texte": "À la fin du cours, tu quittes la salle. Le reste de la journée se passe tranquillement, entre les cours."
+                    },
+                    "next": "finParcoursSolitaire"
+                }
+            ]
+        },
+        "finJourneeEvaNegative": {
+            "fond": "universite",
+            "ambiance": "rue_parisienne",
+            "volumeAmbiance": 0.65,
+            "transitionAmbiance": 1500,
+            "dialogues": [
+                {
+                    "personnage": "narrateur",
+                    "texte": "La journée touche progressivement à sa fin."
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Ta première rencontre avec Eva ne s'est pas vraiment bien passée."
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "La mauvaise impression que tu lui as laissée pourrait avoir des conséquences lors de vos prochaines rencontres."
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Mais cette première journée n'était que le début."
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Terminer le chapitre",
+                    "message": {
+                        "personnage": "narrateur",
+                        "texte": "Tu quittes l'université en repensant brièvement à cette rencontre."
+                    },
+                    "next": "finChapitre"
+                }
+            ]
+        },
+        "finParcoursSolitaire": {
+            "fond": "universite",
+            "ambiance": "rue_parisienne",
+            "volumeAmbiance": 0.85,
+            "transitionAmbiance": 1500,
+            "choix": [
+                {
+                    "texte": "Terminer le chapitre",
+                    "message": {
+                        "personnage": "narrateur",
+                        "texte": "Tu quittes l'université après cette première journée plutôt solitaire."
+                    },
+                    "next": "finChapitre"
+                }
+            ],
+            "dialogues": [
+                {
+                    "personnage": "narrateur",
+                    "texte": "La journée touche progressivement à sa fin."
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Pour cette première journée, tu es surtout resté de ton côté."
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Tu n'as pas encore vraiment fait connaissance avec les autres étudiants, mais ce n'est que le début."
+                }
+            ]
+        },
+        "fin": {
+            "fond": "universite",
+            "ambiance": "rue_parisienne",
+            "volumeAmbiance": 0.85,
+            "transitionAmbiance": 1500,
+            "dialogues": [
+                {
+                    "personnage": "narrateur",
+                    "texte": "La journée touche progressivement à sa fin."
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Cette première journée t'a permis de faire de nouvelles rencontres."
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Cette première journée n'était que le début."
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Terminer le chapitre",
+                    "message": {
+                        "personnage": "narrateur",
+                        "texte": "Tu quittes l'université après cette première journée riche en rencontres."
+                    },
+                    "next": "finChapitre"
+                }
+            ]
+        },
+        "finChapitre": {
+            "fond": "universite",
+            "ambiance": "rue_parisienne",
+            "volumeAmbiance": 0.85,
+            "transitionAmbiance": 1500,
+            "dialogues": [
+                {
+                    "personnage": "narrateur",
+                    "texte": "Chapitre 1 terminé."
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Continuer vers le chapitre 2",
+                    "message": {
+                        "personnage": "narrateur",
+                        "texte": "L'histoire continue..."
+                    },
+                    "next": "chapitre2"
+                }
+            ]
+        }
+    }
+}

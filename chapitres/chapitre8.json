@@ -1,0 +1,1714 @@
+{
+  "titre": "Chapitre 8 - Aucun signe",
+  "musique": "chapitre8",
+  "debut": "reveilLendemain",
+  "scenes": {
+    "reveilLendemain": {
+      "fond": "chambre_joueur",
+      "ambiance": "chambre_joueur_réveille",
+      "dialogues": [
+        {
+          "personnage": "narrateur",
+          "texte": "Le lendemain matin, la lumière traverse lentement les rideaux de la chambre de {{nomJoueur}}."
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Encore à moitié endormi, {{nomJoueur}} repense à la soirée de la veille chez Zoé.",
+          "condition": {
+            "variable": "soireeHorreurAcceptee",
+            "operateur": "===",
+            "valeur": true
+          }
+        },
+        {
+          "effet": {
+            "conditionComposeeChapitre8": true
+          }
+        },
+        {
+          "condition": {
+            "variable": "soireeHorreurAcceptee",
+            "operateur": "!==",
+            "valeur": true
+          },
+          "effet": {
+            "conditionComposeeChapitre8": false
+          }
+        },
+        {
+          "condition": {
+            "variable": "evaFroideApresChapitre6",
+            "operateur": "===",
+            "valeur": true
+          },
+          "effet": {
+            "conditionComposeeChapitre8": false
+          }
+        },
+        {
+          "condition": {
+            "variable": "evaReconciliationChapitre7",
+            "operateur": "===",
+            "valeur": true
+          },
+          "effet": {
+            "conditionComposeeChapitre8": false
+          }
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Il revoit quelques images du film, puis les derniers au revoir devant la maison.",
+          "condition": {
+            "variable": "conditionComposeeChapitre8",
+            "operateur": "===",
+            "valeur": true
+          }
+        },
+        {
+          "effet": {
+            "conditionComposeeChapitre8": false
+          }
+        },
+        {
+          "effet": {
+            "conditionComposeeChapitre8": true
+          }
+        },
+        {
+          "condition": {
+            "variable": "soireeHorreurAcceptee",
+            "operateur": "!==",
+            "valeur": true
+          },
+          "effet": {
+            "conditionComposeeChapitre8": false
+          }
+        },
+        {
+          "condition": {
+            "variable": "evaReconciliationChapitre7",
+            "operateur": "!==",
+            "valeur": true
+          },
+          "effet": {
+            "conditionComposeeChapitre8": false
+          }
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Eva avait accepté de reprendre le dialogue. Ce premier pas comptait, même si elle avait demandé de ne rien précipiter.",
+          "condition": {
+            "variable": "conditionComposeeChapitre8",
+            "operateur": "===",
+            "valeur": true
+          }
+        },
+        {
+          "effet": {
+            "conditionComposeeChapitre8": false
+          }
+        },
+        {
+          "effet": {
+            "conditionComposeeChapitre8": true
+          }
+        },
+        {
+          "condition": {
+            "variable": "soireeHorreurAcceptee",
+            "operateur": "!==",
+            "valeur": true
+          },
+          "effet": {
+            "conditionComposeeChapitre8": false
+          }
+        },
+        {
+          "condition": {
+            "variable": "evaFroideApresChapitre6",
+            "operateur": "!==",
+            "valeur": true
+          },
+          "effet": {
+            "conditionComposeeChapitre8": false
+          }
+        },
+        {
+          "condition": {
+            "variable": "evaReconciliationChapitre7",
+            "operateur": "===",
+            "valeur": true
+          },
+          "effet": {
+            "conditionComposeeChapitre8": false
+          }
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Eva avait gardé ses distances. Leur désaccord au déjeuner n’était toujours pas réglé, et la soirée n’avait pas suffi à les rapprocher.",
+          "condition": {
+            "variable": "conditionComposeeChapitre8",
+            "operateur": "===",
+            "valeur": true
+          }
+        },
+        {
+          "effet": {
+            "conditionComposeeChapitre8": false
+          }
+        },
+        {
+          "effet": {
+            "conditionComposeeChapitre8": true
+          }
+        },
+        {
+          "condition": {
+            "variable": "soireeHorreurAcceptee",
+            "operateur": "!==",
+            "valeur": true
+          },
+          "effet": {
+            "conditionComposeeChapitre8": false
+          }
+        },
+        {
+          "condition": {
+            "variable": "evaFroideApresChapitre6",
+            "operateur": "===",
+            "valeur": true
+          },
+          "effet": {
+            "conditionComposeeChapitre8": false
+          }
+        },
+        {
+          "condition": {
+            "variable": "baiserEvaAccepte",
+            "operateur": "!==",
+            "valeur": true
+          },
+          "effet": {
+            "conditionComposeeChapitre8": false
+          }
+        },
+        {
+          "condition": {
+            "variable": "baiserEvaHesitation",
+            "operateur": "===",
+            "valeur": true
+          },
+          "effet": {
+            "conditionComposeeChapitre8": false
+          }
+        },
+        {
+          "condition": {
+            "variable": "baiserEvaRefuse",
+            "operateur": "===",
+            "valeur": true
+          },
+          "effet": {
+            "conditionComposeeChapitre8": false
+          }
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Il se souvient du baiser sur son front, qu’Eva avait accepté, et de son dernier bonne nuit ».",
+          "condition": {
+            "variable": "conditionComposeeChapitre8",
+            "operateur": "===",
+            "valeur": true
+          }
+        },
+        {
+          "effet": {
+            "conditionComposeeChapitre8": false
+          }
+        },
+        {
+          "effet": {
+            "conditionComposeeChapitre8": true
+          }
+        },
+        {
+          "condition": {
+            "variable": "soireeHorreurAcceptee",
+            "operateur": "!==",
+            "valeur": true
+          },
+          "effet": {
+            "conditionComposeeChapitre8": false
+          }
+        },
+        {
+          "condition": {
+            "variable": "evaFroideApresChapitre6",
+            "operateur": "===",
+            "valeur": true
+          },
+          "effet": {
+            "conditionComposeeChapitre8": false
+          }
+        },
+        {
+          "condition": {
+            "variable": "baiserEvaHesitation",
+            "operateur": "!==",
+            "valeur": true
+          },
+          "effet": {
+            "conditionComposeeChapitre8": false
+          }
+        },
+        {
+          "condition": {
+            "variable": "baiserEvaRefuse",
+            "operateur": "===",
+            "valeur": true
+          },
+          "effet": {
+            "conditionComposeeChapitre8": false
+          }
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Eva avait hésité lorsqu’il lui avait proposé de l’embrasser sur le front. « Pas ce soir », avait-elle répondu. Il n’avait pas insisté.",
+          "condition": {
+            "variable": "conditionComposeeChapitre8",
+            "operateur": "===",
+            "valeur": true
+          }
+        },
+        {
+          "effet": {
+            "conditionComposeeChapitre8": false
+          }
+        },
+        {
+          "effet": {
+            "conditionComposeeChapitre8": true
+          }
+        },
+        {
+          "condition": {
+            "variable": "soireeHorreurAcceptee",
+            "operateur": "!==",
+            "valeur": true
+          },
+          "effet": {
+            "conditionComposeeChapitre8": false
+          }
+        },
+        {
+          "condition": {
+            "variable": "evaFroideApresChapitre6",
+            "operateur": "===",
+            "valeur": true
+          },
+          "effet": {
+            "conditionComposeeChapitre8": false
+          }
+        },
+        {
+          "condition": {
+            "variable": "baiserEvaRefuse",
+            "operateur": "!==",
+            "valeur": true
+          },
+          "effet": {
+            "conditionComposeeChapitre8": false
+          }
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Eva avait refusé le baiser sur le front. Il avait respecté son choix avant de lui souhaiter bonne nuit.",
+          "condition": {
+            "variable": "conditionComposeeChapitre8",
+            "operateur": "===",
+            "valeur": true
+          }
+        },
+        {
+          "effet": {
+            "conditionComposeeChapitre8": false
+          }
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Encore à moitié endormi, {{nomJoueur}} repense au dernier SMS d’Eva. Il avait décliné l’invitation et passé la soirée chez lui, sans la voir.",
+          "condition": {
+            "variable": "soireeHorreurAcceptee",
+            "operateur": "!==",
+            "valeur": true
+          }
+        },
+        {
+          "effet": {
+            "conditionComposeeChapitre8": true
+          }
+        },
+        {
+          "condition": {
+            "variable": "soireeHorreurAcceptee",
+            "operateur": "===",
+            "valeur": true
+          },
+          "effet": {
+            "conditionComposeeChapitre8": false
+          }
+        },
+        {
+          "condition": {
+            "variable": "evaFroideApresChapitre6",
+            "operateur": "!==",
+            "valeur": true
+          },
+          "effet": {
+            "conditionComposeeChapitre8": false
+          }
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Leur désaccord au déjeuner restait en suspens. Le message reçu dans la soirée n’avait rien changé à cette distance.",
+          "condition": {
+            "variable": "conditionComposeeChapitre8",
+            "operateur": "===",
+            "valeur": true
+          }
+        },
+        {
+          "effet": {
+            "conditionComposeeChapitre8": false
+          }
+        },
+        {
+          "effet": {
+            "conditionComposeeChapitre8": true
+          }
+        },
+        {
+          "condition": {
+            "variable": "soireeHorreurAcceptee",
+            "operateur": "!==",
+            "valeur": true
+          },
+          "effet": {
+            "conditionComposeeChapitre8": false
+          }
+        },
+        {
+          "condition": {
+            "variable": "demandeMessageRetourEva",
+            "operateur": "!==",
+            "valeur": true
+          },
+          "effet": {
+            "conditionComposeeChapitre8": false
+          }
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Un détail lui revient immédiatement : avant le départ d’Eva, il lui avait demandé de prévenir une fois rentrée. Elle avait accepté.",
+          "condition": {
+            "variable": "conditionComposeeChapitre8",
+            "operateur": "===",
+            "valeur": true
+          }
+        },
+        {
+          "effet": {
+            "conditionComposeeChapitre8": false
+          }
+        },
+        {
+          "effet": {
+            "conditionComposeeChapitre8": true
+          }
+        },
+        {
+          "condition": {
+            "variable": "soireeHorreurAcceptee",
+            "operateur": "!==",
+            "valeur": true
+          },
+          "effet": {
+            "conditionComposeeChapitre8": false
+          }
+        },
+        {
+          "condition": {
+            "variable": "demandeMessageRetourEva",
+            "operateur": "===",
+            "valeur": true
+          },
+          "effet": {
+            "conditionComposeeChapitre8": false
+          }
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Il n’a reçu aucune nouvelle d’Eva depuis la fin de la soirée.",
+          "condition": {
+            "variable": "conditionComposeeChapitre8",
+            "operateur": "===",
+            "valeur": true
+          }
+        },
+        {
+          "effet": {
+            "conditionComposeeChapitre8": false
+          }
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Eva lui avait écrit qu’elle allait bientôt rentrer. Elle avait spontanément promis de lui faire signe une fois chez elle.",
+          "condition": {
+            "variable": "soireeHorreurAcceptee",
+            "operateur": "!==",
+            "valeur": true
+          }
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Hier déjà, il avait vérifié son téléphone sans trouver de nouvelles d’elle.",
+          "condition": {
+            "variable": "evaMessageRetourNonRecu",
+            "operateur": "===",
+            "valeur": true
+          }
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "{{nomJoueur}} attrape son téléphone et ouvre la conversation.",
+          "fond": "joueur_ouvre_telephone"
+        },
+        {
+          "personnage": "systeme",
+          "texte": "Aucun nouveau message d’Eva.",
+          "son": "systeme",
+          "galerie": "chap8MessageAbsent",
+          "fond": "discussion_eva_message_absent",
+          "effet": {
+            "evaMessageRetourNonRecu": true
+          }
+        }
+      ],
+      "choix": [
+        {
+          "texte": "Lui envoyer un message",
+          "message": {
+            "personnage": "joueur",
+            "texte": "Salut Eva. Tu es bien rentrée hier soir ?",
+            "fond": "discussion_eva_message"
+          },
+          "effet": {
+            "messageEvaMatinEnvoye": true
+          },
+          "next": "attenteMessageEva"
+        },
+        {
+          "texte": "Vérifier une nouvelle fois la conversation",
+          "message": {
+            "personnage": "narrateur",
+            "texte": "{{nomJoueur}} fait défiler la conversation, mais aucun message n'a été reçu pendant la nuit.",
+            "fond": "discussion_eva_message_absent"
+          },
+          "next": "attenteMessageEva"
+        },
+        {
+          "texte": "Contacter immédiatement Zoé",
+          "message": {
+            "personnage": "joueur",
+            "texte": "Salut Zoé. Est-ce que tu as eu des nouvelles d’Eva depuis hier soir ?",
+            "fond": "discussion_zoe_message"
+          },
+          "effet": {
+            "zoeContacteePourEva": true,
+            "relationZoe": 1,
+            "confianceZoe": 1
+          },
+          "next": "reponseZoe"
+        }
+      ],
+      "effet": {
+        "messageEvaMatinEnvoye": false,
+        "zoeContacteePourEva": false,
+        "zoeVacontacterParentsEva": false,
+        "christopheInformePromesseEva": false
+      }
+    },
+    "attenteMessageEva": {
+      "dialogues": [
+        {
+          "personnage": "narrateur",
+          "texte": "Quelques minutes passent."
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Le message reste sans réponse.",
+          "condition": {
+            "variable": "messageEvaMatinEnvoye",
+            "operateur": "===",
+            "valeur": true
+          }
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "La conversation reste inchangée. Aucun nouveau message d’Eva n’apparaît.",
+          "condition": {
+            "variable": "messageEvaMatinEnvoye",
+            "operateur": "!==",
+            "valeur": true
+          }
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "L’inquiétude de {{nomJoueur}} commence à grandir.",
+          "galerie": "chap8PremieresInquietudes"
+        }
+      ],
+      "choix": [
+        {
+          "texte": "Demander à Zoé si elle a des nouvelles",
+          "message": {
+            "personnage": "joueur",
+            "texte": "Salut Zoé. Est-ce que tu as eu des nouvelles d’Eva depuis hier soir ?",
+            "fond": "discussion_zoe_message"
+          },
+          "effet": {
+            "zoeContacteePourEva": true,
+            "confianceZoe": 1
+          },
+          "next": "reponseZoe"
+        }
+      ]
+    },
+    "reponseZoe": {
+      "dialogues": [
+        {
+          "personnage": "zoe",
+          "son": "zoe",
+          "variantes": {
+            "negative": "Non. Pourquoi ?",
+            "neutre": "Non, pas depuis hier. Pourquoi ?",
+            "amicale": "Non… Elle ne t’a pas écrit ?",
+            "proche": "Non… Et maintenant que tu me le demandes, c’est vraiment étrange."
+          }
+        },
+        {
+          "effet": {
+            "conditionComposeeChapitre8": true
+          }
+        },
+        {
+          "condition": {
+            "variable": "soireeHorreurAcceptee",
+            "operateur": "!==",
+            "valeur": true
+          },
+          "effet": {
+            "conditionComposeeChapitre8": false
+          }
+        },
+        {
+          "condition": {
+            "variable": "demandeMessageRetourEva",
+            "operateur": "!==",
+            "valeur": true
+          },
+          "effet": {
+            "conditionComposeeChapitre8": false
+          }
+        },
+        {
+          "personnage": "joueur",
+          "texte": "Elle devait m’envoyer un message quand elle serait rentrée, mais je n’ai rien reçu.",
+          "condition": {
+            "variable": "conditionComposeeChapitre8",
+            "operateur": "===",
+            "valeur": true
+          }
+        },
+        {
+          "effet": {
+            "conditionComposeeChapitre8": false
+          }
+        },
+        {
+          "effet": {
+            "conditionComposeeChapitre8": true
+          }
+        },
+        {
+          "condition": {
+            "variable": "soireeHorreurAcceptee",
+            "operateur": "!==",
+            "valeur": true
+          },
+          "effet": {
+            "conditionComposeeChapitre8": false
+          }
+        },
+        {
+          "condition": {
+            "variable": "demandeMessageRetourEva",
+            "operateur": "===",
+            "valeur": true
+          },
+          "effet": {
+            "conditionComposeeChapitre8": false
+          }
+        },
+        {
+          "personnage": "joueur",
+          "texte": "Je n’ai pas de nouvelles depuis notre départ de chez toi. Je voulais savoir si elle t’avait écrit.",
+          "condition": {
+            "variable": "conditionComposeeChapitre8",
+            "operateur": "===",
+            "valeur": true
+          }
+        },
+        {
+          "effet": {
+            "conditionComposeeChapitre8": false
+          }
+        },
+        {
+          "personnage": "joueur",
+          "texte": "Je n’étais pas avec vous hier soir, mais Eva m’a écrit qu’elle allait bientôt rentrer. Elle m’a proposé de me prévenir une fois chez elle, puis plus rien.",
+          "condition": {
+            "variable": "soireeHorreurAcceptee",
+            "operateur": "!==",
+            "valeur": true
+          }
+        },
+        {
+          "personnage": "zoe",
+          "variantesConfiance": {
+            "negative": "Peut-être qu’elle a simplement oublié de donner des nouvelles.",
+            "faible": "Elle a peut-être oublié, ou son téléphone est déchargé.",
+            "moyenne": "Ce n’est pas vraiment son genre de laisser les autres sans nouvelles.",
+            "haute": "Ce silence ne lui ressemble pas. On va essayer de la joindre."
+          }
+        }
+      ],
+      "choix": [
+        {
+          "texte": "Demander à Zoé d'appeler Eva",
+          "message": {
+            "personnage": "joueur",
+            "texte": "Tu peux essayer de l’appeler ? Peut-être qu’elle te répondra."
+          },
+          "next": "zoeApelleEva",
+          "effet": {
+            "confianceZoe": 1
+          }
+        },
+        {
+          "texte": "Lui demander de contacter les parents d'Eva",
+          "condition": {
+            "variable": "infoEvaZoeAnciennesAmies",
+            "operateur": "===",
+            "valeur": true
+          },
+          "message": {
+            "personnage": "joueur",
+            "texte": "Vous vous connaissez depuis longtemps. Tu pourrais demander à ses parents s'ils ont des nouvelles ?"
+          },
+          "effet": {
+            "zoeVacontacterParentsEva": true,
+            "relationZoe": 1,
+            "confianceZoe": 2
+          },
+          "next": "zoePrendLesChosesEnMain"
+        }
+      ],
+      "effet": {
+        "zoeContacteePourEva": true
+      }
+    },
+    "zoeApelleEva": {
+      "dialogues": [
+        {
+          "personnage": "narrateur",
+          "texte": "Zoé essaie immédiatement d’appeler Eva."
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Quelques instants plus tard, elle répond à {{nomJoueur}}."
+        },
+        {
+          "personnage": "zoe",
+          "texte": "Elle ne répond pas.",
+          "son": "zoe"
+        },
+        {
+          "personnage": "zoe",
+          "variantes": {
+            "negative": "Je vais quand même essayer de joindre ses parents.",
+            "neutre": "Je vais essayer de joindre ses parents.",
+            "amicale": "Je vais appeler ses parents. Ils savent peut-être quelque chose.",
+            "proche": "Je m’en occupe. Je vais appeler ses parents et continuer d’essayer de joindre Eva."
+          },
+          "effet": {
+            "zoeVacontacterParentsEva": true
+          }
+        }
+      ],
+      "choix": [
+        {
+          "texte": "Laisser Zoé vérifier de son côté",
+          "message": {
+            "personnage": "joueur",
+            "texte": "D'accord. Préviens-moi dès que tu sais quelque chose."
+          },
+          "effet": {
+            "zoeContacteePourEva": true,
+            "confianceZoe": 2
+          },
+          "next": "verifierEmelyne"
+        }
+      ]
+    },
+    "zoePrendLesChosesEnMain": {
+      "dialogues": [
+        {
+          "personnage": "zoe",
+          "texte": "Oui. Je vais appeler chez elle.",
+          "son": "zoe",
+          "effet": {
+            "zoeVacontacterParentsEva": true
+          }
+        },
+        {
+          "personnage": "zoe",
+          "texte": "Je vais aussi essayer de joindre Eva."
+        },
+        {
+          "personnage": "zoe",
+          "variantes": {
+            "negative": "Je te préviendrai si j’apprends quelque chose.",
+            "neutre": "Je te tiens au courant.",
+            "amicale": "Ne reste pas seul à t’inquiéter. Je te tiens au courant dès que j’ai une réponse.",
+            "proche": "Je m’en occupe. Dès que je sais quelque chose, je te préviens."
+          }
+        }
+      ],
+      "choix": [
+        {
+          "texte": "Contacter Émelyne",
+          "message": {
+            "personnage": "narrateur",
+            "texte": "En attendant la réponse de Zoé, {{nomJoueur}} pense à Émelyne."
+          },
+          "next": "verifierEmelyne"
+        }
+      ]
+    },
+    "verifierEmelyne": {
+      "dialogues": [],
+      "choix": [],
+      "conditions": [
+        {
+          "si": {
+            "variable": "soireeHorreurAcceptee",
+            "operateur": "===",
+            "valeur": true
+          },
+          "next": "verifierPresenceEmelyneChapitre8"
+        },
+        {
+          "sinon": "demanderNouvellesEmelyne"
+        }
+      ]
+    },
+    "verifierPresenceEmelyneChapitre8": {
+      "dialogues": [],
+      "choix": [],
+      "conditions": [
+        {
+          "si": {
+            "variable": "emelynePresenteSoiree",
+            "operateur": "===",
+            "valeur": true
+          },
+          "next": "verifierRetourEmelyne"
+        },
+        {
+          "sinon": "demanderNouvellesEmelyne"
+        }
+      ]
+    },
+    "verifierRetourEmelyne": {
+      "dialogues": [
+        {
+          "personnage": "narrateur",
+          "texte": "{{nomJoueur}} ouvre la conversation avec Émelyne.",
+          "fond": "discussion_emelyne_message"
+        }
+      ],
+      "choix": [
+        {
+          "texte": "Lui demander si elle est bien rentrée",
+          "message": {
+            "personnage": "joueur",
+            "texte": "Salut Émelyne. Tu es bien rentrée hier soir ?"
+          },
+          "next": "reponseEmelyneMatin",
+          "effet": {
+            "relationEmelyne": 1,
+            "confianceEmelyne": 1
+          }
+        }
+      ]
+    },
+    "reponseEmelyneMatin": {
+      "dialogues": [
+        {
+          "personnage": "emelyne",
+          "son": "emelyne",
+          "variantes": {
+            "negative": "Oui. Pourquoi ?",
+            "neutre": "Oui, je suis bien rentrée. Pourquoi ?",
+            "amicale": "Oui, je suis bien rentrée. Tu t’inquiétais ?",
+            "proche": "Oui, je suis bien rentrée. C’est gentil de vérifier."
+          }
+        }
+      ],
+      "choix": [
+        {
+          "texte": "Lui parler d'Eva",
+          "message": {
+            "personnage": "joueur",
+            "texte": "Zoé et moi n’avons pas de nouvelles d’Eva depuis hier soir. Je commence à m’inquiéter."
+          },
+          "next": "reactionEmelyneEva",
+          "effet": {
+            "confianceEmelyne": 2
+          }
+        }
+      ]
+    },
+    "demanderNouvellesEmelyne": {
+      "fond": "discussion_emelyne_message",
+      "dialogues": [
+        {
+          "personnage": "narrateur",
+          "texte": "Émelyne n’était pas à la soirée. {{nomJoueur}} ouvre leur conversation pour savoir si Eva lui a écrit."
+        }
+      ],
+      "choix": [
+        {
+          "texte": "Lui demander si Eva l’a contactée",
+          "message": {
+            "personnage": "joueur",
+            "texte": "Salut Émelyne. Est-ce que tu as eu des nouvelles d’Eva depuis hier soir ?"
+          },
+          "effet": {
+            "relationEmelyne": 1,
+            "confianceEmelyne": 1
+          },
+          "next": "reponseEmelyneAbsente"
+        }
+      ]
+    },
+    "reponseEmelyneAbsente": {
+      "dialogues": [
+        {
+          "personnage": "emelyne",
+          "son": "emelyne",
+          "variantes": {
+            "negative": "Non. Pourquoi ?",
+            "neutre": "Non, je n’ai pas eu de nouvelles. Il se passe quelque chose ?",
+            "amicale": "Non… Pourquoi ? Tu n’arrives pas à la joindre ?",
+            "proche": "Non, elle ne m’a pas écrit. Qu’est-ce qui se passe ?"
+          }
+        }
+      ],
+      "choix": [
+        {
+          "texte": "Lui expliquer ton inquiétude",
+          "message": {
+            "personnage": "joueur",
+            "texte": "Zoé et moi n’avons pas de nouvelles d’elle depuis hier soir. Je commence à m’inquiéter."
+          },
+          "effet": {
+            "confianceEmelyne": 2
+          },
+          "next": "reactionEmelyneEva"
+        }
+      ]
+    },
+    "reactionEmelyneEva": {
+      "dialogues": [
+        {
+          "effet": {
+            "conditionComposeeChapitre8": true
+          }
+        },
+        {
+          "condition": {
+            "variable": "soireeHorreurAcceptee",
+            "operateur": "!==",
+            "valeur": true
+          },
+          "effet": {
+            "conditionComposeeChapitre8": false
+          }
+        },
+        {
+          "condition": {
+            "variable": "demandeMessageRetourEva",
+            "operateur": "!==",
+            "valeur": true
+          },
+          "effet": {
+            "conditionComposeeChapitre8": false
+          }
+        },
+        {
+          "personnage": "joueur",
+          "texte": "Elle avait promis de me prévenir une fois rentrée, mais je n’ai rien reçu.",
+          "condition": {
+            "variable": "conditionComposeeChapitre8",
+            "operateur": "===",
+            "valeur": true
+          }
+        },
+        {
+          "effet": {
+            "conditionComposeeChapitre8": false
+          }
+        },
+        {
+          "personnage": "joueur",
+          "texte": "Elle m’avait écrit qu’elle rentrait bientôt et qu’elle me ferait signe une fois chez elle. Je n’ai plus rien reçu depuis.",
+          "condition": {
+            "variable": "soireeHorreurAcceptee",
+            "operateur": "!==",
+            "valeur": true
+          }
+        },
+        {
+          "personnage": "emelyne",
+          "son": "emelyne",
+          "variantesConfiance": {
+            "negative": "Je ne sais pas quoi te dire.",
+            "faible": "Elle va peut-être te répondre. Je garde mon téléphone près de moi.",
+            "moyenne": "Je vais garder mon téléphone près de moi. Si tu as besoin d’aide, tu m’appelles immédiatement.",
+            "haute": "Préviens-moi dès que tu apprends quelque chose. Je vais essayer de la joindre aussi."
+          }
+        }
+      ],
+      "choix": [
+        {
+          "texte": "La remercier",
+          "message": {
+            "personnage": "joueur",
+            "texte": "Merci. Je te préviens dès que j’en sais plus."
+          },
+          "effet": {
+            "relationEmelyne": 1,
+            "confianceEmelyne": 1
+          },
+          "next": "appelChristophe"
+        }
+      ]
+    },
+    "appelChristophe": {
+      "dialogues": [
+        {
+          "personnage": "narrateur",
+          "texte": "Quelques instants après la conversation avec Émelyne, un message de Zoé arrive.",
+          "condition": {
+            "variable": "zoeVacontacterParentsEva",
+            "operateur": "===",
+            "valeur": true
+          },
+          "fond": "discussion_zoe_message"
+        },
+        {
+          "personnage": "zoe",
+          "texte": "J’ai eu son père. Je lui ai donné ton numéro, il va t’appeler.",
+          "condition": {
+            "variable": "zoeVacontacterParentsEva",
+            "operateur": "===",
+            "valeur": true
+          },
+          "son": "zoe"
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Le téléphone de {{nomJoueur}} se met à sonner.",
+          "fond": "appartement_joueur"
+        },
+        {
+          "personnage": "systeme",
+          "texte": "Appel entrant : numéro inconnu.",
+          "son": "systeme"
+        }
+      ],
+      "choix": [
+        {
+          "texte": "Décrocher",
+          "message": {
+            "personnage": "joueur",
+            "texte": "Allô ?",
+            "fond": "appel_christophe"
+          },
+          "next": "presentationChristophe"
+        }
+      ]
+    },
+    "presentationChristophe": {
+      "dialogues": [
+        {
+          "personnage": "christophe",
+          "texte": "Bonjour. Je suis Christophe, le père d’Eva.",
+          "son": "christophe"
+        },
+        {
+          "effet": {
+            "conditionComposeeChapitre8": true
+          }
+        },
+        {
+          "condition": {
+            "variable": "zoeVacontacterParentsEva",
+            "operateur": "!==",
+            "valeur": true
+          },
+          "effet": {
+            "conditionComposeeChapitre8": false
+          }
+        },
+        {
+          "condition": {
+            "variable": "soireeHorreurAcceptee",
+            "operateur": "!==",
+            "valeur": true
+          },
+          "effet": {
+            "conditionComposeeChapitre8": false
+          }
+        },
+        {
+          "personnage": "christophe",
+          "texte": "Zoé vient de m’appeler. Elle m’a dit que vous étiez ensemble hier soir.",
+          "condition": {
+            "variable": "conditionComposeeChapitre8",
+            "operateur": "===",
+            "valeur": true
+          }
+        },
+        {
+          "effet": {
+            "conditionComposeeChapitre8": false
+          }
+        },
+        {
+          "effet": {
+            "conditionComposeeChapitre8": true
+          }
+        },
+        {
+          "condition": {
+            "variable": "zoeVacontacterParentsEva",
+            "operateur": "!==",
+            "valeur": true
+          },
+          "effet": {
+            "conditionComposeeChapitre8": false
+          }
+        },
+        {
+          "condition": {
+            "variable": "soireeHorreurAcceptee",
+            "operateur": "===",
+            "valeur": true
+          },
+          "effet": {
+            "conditionComposeeChapitre8": false
+          }
+        },
+        {
+          "personnage": "christophe",
+          "texte": "Zoé vient de m’appeler. Elle m’a dit qu’Eva vous avait écrit hier soir.",
+          "condition": {
+            "variable": "conditionComposeeChapitre8",
+            "operateur": "===",
+            "valeur": true
+          }
+        },
+        {
+          "effet": {
+            "conditionComposeeChapitre8": false
+          }
+        },
+        {
+          "personnage": "christophe",
+          "texte": "Je cherche à joindre ses amis.",
+          "condition": {
+            "variable": "zoeVacontacterParentsEva",
+            "operateur": "!==",
+            "valeur": true
+          }
+        },
+        {
+          "personnage": "christophe",
+          "texte": "Je suis inquiet. Eva n’est pas rentrée et je n’ai aucune nouvelle d’elle."
+        },
+        {
+          "personnage": "christophe",
+          "texte": "Est-ce que vous savez où elle pourrait être ?"
+        }
+      ],
+      "choix": [
+        {
+          "texte": "Dire que tu ne sais pas",
+          "message": {
+            "personnage": "joueur",
+            "texte": "Non. Je ne sais pas où elle est."
+          },
+          "next": "expliquerDernierSoiree",
+          "effet": {
+            "confianceChristophe": 1
+          }
+        },
+        {
+          "texte": "Raconter directement la fin de la soirée",
+          "message": {
+            "personnage": "joueur",
+            "texte": "Je l’ai vue partir après la soirée chez Zoé, mais je n’ai plus eu de nouvelles depuis."
+          },
+          "next": "expliquerDernierSoiree",
+          "effet": {
+            "relationChristophe": 1,
+            "confianceChristophe": 2
+          },
+          "condition": {
+            "variable": "soireeHorreurAcceptee",
+            "operateur": "===",
+            "valeur": true
+          }
+        },
+        {
+          "texte": "Parler du dernier SMS d’Eva",
+          "condition": {
+            "variable": "soireeHorreurAcceptee",
+            "operateur": "!==",
+            "valeur": true
+          },
+          "message": {
+            "personnage": "joueur",
+            "texte": "Je n’étais pas à la soirée. Eva m’a écrit qu’elle allait bientôt rentrer, puis je n’ai plus eu de nouvelles."
+          },
+          "effet": {
+            "relationChristophe": 1,
+            "confianceChristophe": 2
+          },
+          "next": "expliquerDernierSoiree"
+        }
+      ]
+    },
+    "expliquerDernierSoiree": {
+      "dialogues": [],
+      "choix": [],
+      "conditions": [
+        {
+          "si": {
+            "variable": "soireeHorreurAcceptee",
+            "operateur": "===",
+            "valeur": true
+          },
+          "next": "raconterDepartEva"
+        },
+        {
+          "sinon": "raconterSmsEva"
+        }
+      ]
+    },
+    "raconterDepartEva": {
+      "dialogues": [
+        {
+          "personnage": "christophe",
+          "texte": "À quelle heure l’avez-vous vue pour la dernière fois ?",
+          "son": "christophe"
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "{{nomJoueur}} repense aux derniers instants devant la maison de Zoé."
+        },
+        {
+          "personnage": "joueur",
+          "texte": "C’était à la fin de la soirée, devant chez Zoé. Je vais essayer de retrouver l’heure exacte."
+        },
+        {
+          "effet": {
+            "conditionComposeeChapitre8": true
+          }
+        },
+        {
+          "condition": {
+            "variable": "evaFroideApresChapitre6",
+            "operateur": "===",
+            "valeur": true
+          },
+          "effet": {
+            "conditionComposeeChapitre8": false
+          }
+        },
+        {
+          "condition": {
+            "variable": "baiserEvaAccepte",
+            "operateur": "!==",
+            "valeur": true
+          },
+          "effet": {
+            "conditionComposeeChapitre8": false
+          }
+        },
+        {
+          "condition": {
+            "variable": "baiserEvaHesitation",
+            "operateur": "===",
+            "valeur": true
+          },
+          "effet": {
+            "conditionComposeeChapitre8": false
+          }
+        },
+        {
+          "condition": {
+            "variable": "baiserEvaRefuse",
+            "operateur": "===",
+            "valeur": true
+          },
+          "effet": {
+            "conditionComposeeChapitre8": false
+          }
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Il revoit son dernier sourire et le baiser sur son front, qu’elle avait accepté.",
+          "condition": {
+            "variable": "conditionComposeeChapitre8",
+            "operateur": "===",
+            "valeur": true
+          }
+        },
+        {
+          "effet": {
+            "conditionComposeeChapitre8": false
+          }
+        },
+        {
+          "effet": {
+            "conditionComposeeChapitre8": true
+          }
+        },
+        {
+          "condition": {
+            "variable": "evaFroideApresChapitre6",
+            "operateur": "===",
+            "valeur": true
+          },
+          "effet": {
+            "conditionComposeeChapitre8": false
+          }
+        },
+        {
+          "condition": {
+            "variable": "baiserEvaHesitation",
+            "operateur": "!==",
+            "valeur": true
+          },
+          "effet": {
+            "conditionComposeeChapitre8": false
+          }
+        },
+        {
+          "condition": {
+            "variable": "baiserEvaRefuse",
+            "operateur": "===",
+            "valeur": true
+          },
+          "effet": {
+            "conditionComposeeChapitre8": false
+          }
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Il se souvient de son hésitation. Il l’avait écoutée et n’avait pas insisté.",
+          "condition": {
+            "variable": "conditionComposeeChapitre8",
+            "operateur": "===",
+            "valeur": true
+          }
+        },
+        {
+          "effet": {
+            "conditionComposeeChapitre8": false
+          }
+        },
+        {
+          "effet": {
+            "conditionComposeeChapitre8": true
+          }
+        },
+        {
+          "condition": {
+            "variable": "evaFroideApresChapitre6",
+            "operateur": "===",
+            "valeur": true
+          },
+          "effet": {
+            "conditionComposeeChapitre8": false
+          }
+        },
+        {
+          "condition": {
+            "variable": "baiserEvaRefuse",
+            "operateur": "!==",
+            "valeur": true
+          },
+          "effet": {
+            "conditionComposeeChapitre8": false
+          }
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Il se souvient de son refus et de la distance qu’il avait respectée.",
+          "condition": {
+            "variable": "conditionComposeeChapitre8",
+            "operateur": "===",
+            "valeur": true
+          }
+        },
+        {
+          "effet": {
+            "conditionComposeeChapitre8": false
+          }
+        }
+      ],
+      "choix": [
+        {
+          "texte": "Parler du message qu’Eva devait envoyer",
+          "condition": {
+            "variable": "demandeMessageRetourEva",
+            "operateur": "===",
+            "valeur": true
+          },
+          "message": {
+            "personnage": "joueur",
+            "texte": "Avant qu’elle parte, je lui ai demandé de m’envoyer un message quand elle serait rentrée. Elle m’a promis de le faire, mais je n’ai jamais rien reçu."
+          },
+          "effet": {
+            "christopheInformePromesseEva": true,
+            "confianceChristophe": 2
+          },
+          "next": "paniqueChristophe"
+        },
+        {
+          "texte": "Préciser ce que tu sais de son départ",
+          "condition": {
+            "variable": "demandeMessageRetourEva",
+            "operateur": "!==",
+            "valeur": true
+          },
+          "message": {
+            "personnage": "joueur",
+            "texte": "Je l’ai vue partir, mais je ne l’ai pas accompagnée. Je ne sais pas ce qui s’est passé ensuite."
+          },
+          "effet": {
+            "christopheInformePromesseEva": false,
+            "confianceChristophe": 2
+          },
+          "next": "paniqueChristophe"
+        }
+      ]
+    },
+    "raconterSmsEva": {
+      "fond": "appel_christophe",
+      "dialogues": [
+        {
+          "personnage": "christophe",
+          "texte": "Quand avez-vous eu des nouvelles pour la dernière fois ?",
+          "son": "christophe"
+        },
+        {
+          "personnage": "joueur",
+          "texte": "Hier soir, par SMS. J’avais décliné l’invitation de Zoé. Je n’ai pas vu Eva."
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "{{nomJoueur}} rouvre le dernier message pour en retrouver les mots exacts."
+        },
+        {
+          "personnage": "christophe",
+          "texte": "Qu’est-ce qu’elle vous a écrit ?"
+        }
+      ],
+      "choix": [
+        {
+          "texte": "Lui lire le dernier message d’Eva",
+          "message": {
+            "personnage": "joueur",
+            "texte": "« On termine la soirée. Je rentre bientôt. Je te ferai signe quand je serai chez moi. » C’est elle qui m’a proposé de me prévenir. Je n’ai jamais reçu la suite."
+          },
+          "effet": {
+            "christopheInformePromesseEva": true,
+            "confianceChristophe": 2
+          },
+          "next": "paniqueChristophe"
+        }
+      ]
+    },
+    "paniqueChristophe": {
+      "musique": "atmosfere_lourd",
+      "dialogues": [
+        {
+          "personnage": "narrateur",
+          "texte": "Un silence lourd s’installe au téléphone."
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "La respiration de Christophe devient plus rapide."
+        },
+        {
+          "personnage": "christophe",
+          "texte": "Vous êtes certain qu’elle vous avait promis de vous écrire ?",
+          "son": "christophe",
+          "condition": {
+            "variable": "christopheInformePromesseEva",
+            "operateur": "===",
+            "valeur": true
+          }
+        },
+        {
+          "personnage": "joueur",
+          "texte": "Oui.",
+          "condition": {
+            "variable": "christopheInformePromesseEva",
+            "operateur": "===",
+            "valeur": true
+          }
+        },
+        {
+          "personnage": "christophe",
+          "texte": "Eva tient toujours ce genre de promesse.",
+          "condition": {
+            "variable": "christopheInformePromesseEva",
+            "operateur": "===",
+            "valeur": true
+          }
+        },
+        {
+          "personnage": "christophe",
+          "texte": "Vous n’avez donc eu aucune nouvelle depuis son départ ?",
+          "son": "christophe",
+          "condition": {
+            "variable": "christopheInformePromesseEva",
+            "operateur": "!==",
+            "valeur": true
+          }
+        },
+        {
+          "personnage": "joueur",
+          "texte": "Non, aucune.",
+          "condition": {
+            "variable": "christopheInformePromesseEva",
+            "operateur": "!==",
+            "valeur": true
+          }
+        },
+        {
+          "personnage": "christophe",
+          "texte": "Pourquoi ne m’avez-vous pas prévenu plus tôt ?"
+        },
+        {
+          "personnage": "christophe",
+          "texte": "Vous saviez qu’elle devait vous écrire. Vous auriez dû faire davantage attention à elle.",
+          "condition": {
+            "variable": "christopheInformePromesseEva",
+            "operateur": "===",
+            "valeur": true
+          }
+        },
+        {
+          "personnage": "christophe",
+          "texte": "Vous l’avez vue partir et vous ne savez pas ce qui s’est passé ensuite… Vous auriez dû faire davantage attention à elle.",
+          "condition": {
+            "variable": "christopheInformePromesseEva",
+            "operateur": "!==",
+            "valeur": true
+          }
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Sa voix tremble entre la peur et la colère.",
+          "galerie": "chap8AppelChristophe"
+        }
+      ],
+      "choix": [
+        {
+          "texte": "Expliquer que tu pensais qu'elle avait simplement oublié",
+          "message": {
+            "personnage": "joueur",
+            "texte": "Je pensais qu’elle s’était endormie ou qu’elle avait oublié de donner des nouvelles. Je ne savais pas qu’elle n’était pas rentrée."
+          },
+          "effet": {
+            "culpabiliteDisparitionEva": 2,
+            "confianceChristophe": 1
+          },
+          "next": "christopheApresExplication"
+        },
+        {
+          "texte": "Présenter tes excuses",
+          "message": {
+            "personnage": "joueur",
+            "texte": "Je suis désolé. J’aurais dû réagir plus tôt."
+          },
+          "effet": {
+            "culpabiliteDisparitionEva": 4,
+            "relationChristophe": 1,
+            "confianceChristophe": 2
+          },
+          "next": "christopheApresExcuses"
+        },
+        {
+          "texte": "Refuser d'être tenu responsable",
+          "message": {
+            "personnage": "joueur",
+            "texte": "Je ne pouvais pas savoir qu’elle avait disparu. Je n’étais pas responsable de son trajet."
+          },
+          "effet": {
+            "culpabiliteDisparitionEva": 0,
+            "relationChristophe": -2,
+            "confianceChristophe": -2
+          },
+          "next": "christopheApresLimite"
+        }
+      ]
+    },
+    "christopheApresExplication": {
+      "dialogues": [
+        {
+          "personnage": "christophe",
+          "texte": "Je… Je comprends. Mais elle aurait dû être là ce matin."
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Il s’interrompt pour reprendre son souffle."
+        }
+      ],
+      "choix": [],
+      "next": "decisionPolice"
+    },
+    "christopheApresExcuses": {
+      "dialogues": [
+        {
+          "personnage": "christophe",
+          "texte": "Ce que je veux, c’est savoir où elle est."
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "{{nomJoueur}} voudrait trouver une réponse. Aucune ne lui vient."
+        }
+      ],
+      "choix": [],
+      "next": "decisionPolice"
+    },
+    "christopheApresLimite": {
+      "dialogues": [
+        {
+          "personnage": "christophe",
+          "texte": "Ma fille n’est pas rentrée. Vous comprenez pourquoi je suis inquiet ?"
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "La tension reste palpable. Christophe reprend avant que {{nomJoueur}} puisse répondre."
+        }
+      ],
+      "choix": [],
+      "next": "decisionPolice"
+    },
+    "decisionPolice": {
+      "dialogues": [
+        {
+          "personnage": "christophe",
+          "texte": "Je vais appeler la police immédiatement.",
+          "son": "christophe"
+        },
+        {
+          "personnage": "christophe",
+          "texte": "Gardez votre téléphone près de vous. Ils voudront probablement vous parler."
+        },
+        {
+          "personnage": "christophe",
+          "texte": "Essayez de vous souvenir du moindre détail."
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "L'appel prend fin."
+        },
+        {
+          "personnage": "systeme",
+          "texte": "Christophe a décidé de signaler la disparition d’Eva à la police."
+        }
+      ],
+      "choix": [
+        {
+          "texte": "Relire les derniers messages d’Eva",
+          "message": {
+            "personnage": "narrateur",
+            "texte": "{{nomJoueur}} ouvre une nouvelle fois la conversation avec Eva, cherchant un détail qui aurait pu lui échapper."
+          },
+          "next": "finchapitre8"
+        }
+      ]
+    },
+    "finchapitre8": {
+      "musique": "chapitre8",
+      "dialogues": [
+        {
+          "personnage": "narrateur",
+          "texte": "Le dernier message d’Eva reste affiché sur l’écran.",
+          "fond": "discussion_eva_message_absent"
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Quelques mots ordinaires, devenus soudain inquiétants."
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Il relit sa promesse : « Je te ferai signe quand je serai chez moi. »",
+          "condition": {
+            "variable": "soireeHorreurAcceptee",
+            "operateur": "!==",
+            "valeur": true
+          }
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Cette fois, ce n’est plus seulement un message manquant. Eva n’est pas rentrée chez elle."
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Chapitre 8 terminé."
+        }
+      ],
+      "choix": [
+        {
+          "texte": "Continuer vers le chapitre 9",
+          "message": {
+            "personnage": "narrateur",
+            "texte": "La recherche d'Eva est sur le point de commencer."
+          },
+          "next": "chapitre9"
+        }
+      ]
+    }
+  }
+}

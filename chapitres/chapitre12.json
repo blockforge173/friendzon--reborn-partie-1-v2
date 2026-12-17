@@ -1,0 +1,2109 @@
+{
+  "titre": "Chapitre 12 - Les visages d'Eva",
+  "musique": "chapitre12",
+  "debut": "messageZoe",
+  "scenes": {
+    "messageZoe": {
+      "dialogues": [
+        {
+          "personnage": "narrateur",
+          "texte": "Le lendemain matin, {{nomJoueur}} repense encore au rêve et à son appel nocturne."
+        },
+        {
+          "personnage": "systeme",
+          "texte": "Nouveau message de Zoé.",
+          "son": "systeme"
+        },
+        {
+          "personnage": "zoe",
+          "texte": "Ton appel de cette nuit m'inquiète.",
+          "son": "zoe",
+          "fond": "discussion_message_zoe"
+        },
+        {
+          "personnage": "zoe",
+          "texte": "Je voudrais qu'on se voie aujourd'hui. Émelyne et Bryan seront là aussi."
+        },
+        {
+          "personnage": "zoe",
+          "texte": "Pour cette nuit, ce que tu m'as dit du rêve reste entre nous.",
+          "condition": {
+            "variable": "joueurAvoueReveZoe",
+            "operateur": "===",
+            "valeur": true
+          }
+        },
+        {
+          "personnage": "zoe",
+          "texte": "Tu m'as finalement parlé du rêve pendant notre appel. Je n'en ai rien dit aux autres.",
+          "condition": {
+            "joueurAvoueReveZoe": {
+              "different": true
+            },
+            "zoeConnaitContenuReve": true
+          }
+        },
+        {
+          "personnage": "zoe",
+          "texte": "Je n'ai pas répété notre conversation de cette nuit. Tu leur diras ce que tu voudras.",
+          "condition": {
+            "joueurAvoueReveZoe": {
+              "different": true
+            },
+            "zoeConnaitContenuReve": {
+              "different": true
+            }
+          }
+        },
+        {
+          "personnage": "zoe",
+          "texte": "On se retrouve en fin d'après-midi au parc, près de l'ancien kiosque."
+        }
+      ],
+      "choix": [
+        {
+          "texte": "Accepter",
+          "effet": {
+            "joueurAccepteReunion": true,
+            "relationZoe": 1,
+            "confianceZoe": 1
+          },
+          "next": "preparerReunion"
+        },
+        {
+          "texte": "Demander pourquoi Bryan vient",
+          "next": "pourquoiBryan"
+        },
+        {
+          "texte": "Hésiter",
+          "next": "zoeRassure"
+        }
+      ],
+      "conditions": [
+        {
+          "si": {
+            "variable": "joueurAccepteReunion",
+            "operateur": "===",
+            "valeur": true
+          },
+          "next": "preparerReunion"
+        }
+      ]
+    },
+    "pourquoiBryan": {
+      "dialogues": [
+        {
+          "personnage": "zoe",
+          "texte": "Parce qu'il connaissait Eva lui aussi.",
+          "son": "zoe"
+        },
+        {
+          "personnage": "zoe",
+          "texte": "Je veux qu'on parle d'elle comme d'une personne, pas seulement comme d'une disparue."
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "La présence de Bryan ravive ses doutes. {{nomJoueur}} ne sait pas ce que Zoé en a compris.",
+          "condition": {
+            "variable": "bryanSuspectAuxYeuxJoueur",
+            "operateur": "===",
+            "valeur": true
+          }
+        },
+        {
+          "personnage": "zoe",
+          "texte": "Je ne vous demande pas d'être d'accord sur tout. Aujourd'hui, je veux seulement qu'on reste ensemble."
+        }
+      ],
+      "choix": [
+        {
+          "texte": "Accepter de venir",
+          "effet": {
+            "joueurAccepteReunion": true,
+            "relationZoe": 1,
+            "confianceZoe": 1
+          },
+          "next": "preparerReunion"
+        }
+      ],
+      "conditions": [
+        {
+          "si": {
+            "variable": "joueurAccepteReunion",
+            "operateur": "===",
+            "valeur": true
+          },
+          "next": "preparerReunion"
+        }
+      ]
+    },
+    "zoeRassure": {
+      "dialogues": [
+        {
+          "personnage": "zoe",
+          "son": "zoe",
+          "variantesConfiance": {
+            "negative": "Tu fais comme tu veux.",
+            "faible": "Tu n'auras pas besoin de tout raconter.",
+            "moyenne": "Tu pourras simplement écouter.",
+            "haute": "Je veux surtout vérifier que tu ne restes pas seul avec tout ça."
+          }
+        },
+        {
+          "personnage": "zoe",
+          "texte": "Tu n'auras pas besoin de raconter ton rêve.",
+          "condition": {
+            "joueurAvoueReveZoe": true
+          }
+        },
+        {
+          "personnage": "zoe",
+          "texte": "Tu n'auras pas besoin de raconter ton rêve.",
+          "condition": {
+            "joueurAvoueReveZoe": {
+              "different": true
+            },
+            "zoeConnaitContenuReve": true
+          }
+        },
+        {
+          "personnage": "zoe",
+          "texte": "On se retrouve en fin d'après-midi au parc, près de l'ancien kiosque."
+        }
+      ],
+      "choix": [
+        {
+          "texte": "Accepter",
+          "effet": {
+            "confianceZoe": 1,
+            "relationZoe": 1,
+            "joueurAccepteReunion": true
+          },
+          "next": "preparerReunion"
+        }
+      ],
+      "conditions": [
+        {
+          "si": {
+            "variable": "joueurAccepteReunion",
+            "operateur": "===",
+            "valeur": true
+          },
+          "next": "preparerReunion"
+        }
+      ]
+    },
+    "rendezVous": {
+      "ambiance": "parc",
+      "dialogues": [
+        {
+          "personnage": "narrateur",
+          "texte": "En fin d'après-midi, {{nomJoueur}} arrive au parc."
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Zoé est assise sur un banc. Émelyne tient un gobelet chaud. Bryan reste légèrement à l'écart.",
+          "galerie": "chap12GroupeParc",
+          "fond": "parc_reunion"
+        },
+        {
+          "personnage": "zoe",
+          "texte": "Merci d'être venu.",
+          "son": "zoe"
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Il se rappelle qu'Eva avait accepté de reprendre le dialogue à la soirée. Ce premier pas n'avait pas effacé leur désaccord.",
+          "condition": {
+            "soireeHorreurAcceptee": true,
+            "evaReconciliationChapitre7": true
+          }
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Leur désaccord au déjeuner n'avait pas été réglé. L'absence d'Eva ne lui donne pas le droit de réinventer leur dernière conversation.",
+          "condition": {
+            "evaFroideApresChapitre6": true,
+            "evaReconciliationChapitre7": {
+              "different": true
+            }
+          }
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Avec Eva, il avait eu l'impression de compter. Cette proximité ne signifiait pas qu'il connaissait toute son histoire.",
+          "condition": {
+            "evaFroideApresChapitre6": {
+              "different": true
+            },
+            "relationEva": {
+              "min": 30
+            },
+            "confianceEva": {
+              "min": 30
+            }
+          }
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Émelyne lui adresse un signe discret. Ce qu'elle lui a confié sur son propre passé reste entre eux.",
+          "condition": {
+            "variable": "emelyneAParleDeSonPasse",
+            "operateur": "===",
+            "valeur": true
+          }
+        }
+      ],
+      "choix": [
+        {
+          "texte": "S'asseoir avec eux",
+          "next": "debutReunion"
+        }
+      ]
+    },
+    "debutReunion": {
+      "dialogues": [
+        {
+          "personnage": "zoe",
+          "texte": "Depuis la disparition d'Eva, on ne fait que répondre à des questions ou attendre.",
+          "son": "zoe"
+        },
+        {
+          "personnage": "zoe",
+          "texte": "Je voulais qu'on parle d'elle autrement."
+        },
+        {
+          "personnage": "emelyne",
+          "texte": "Pas seulement comme d'une disparue.",
+          "son": "emelyne"
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Le groupe accepte de raconter l'Eva que chacun connaissait."
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Zoé n'évoque pas le contenu de leur appel. C'est à {{nomJoueur}} de décider s'il veut parler du rêve aux autres."
+        }
+      ],
+      "choix": [
+        {
+          "texte": "Parler avec Zoé",
+          "condition": {
+            "variable": "conversationZoeChapitre12",
+            "operateur": "!==",
+            "valeur": true
+          },
+          "next": "evaSelonZoe"
+        },
+        {
+          "texte": "Parler avec Émelyne",
+          "condition": {
+            "variable": "conversationEmelyneChapitre12",
+            "operateur": "!==",
+            "valeur": true
+          },
+          "next": "evaSelonEmelyne"
+        },
+        {
+          "texte": "Parler avec Bryan",
+          "condition": {
+            "variable": "conversationBryanChapitre12",
+            "operateur": "!==",
+            "valeur": true
+          },
+          "next": "aborderBryan"
+        },
+        {
+          "texte": "Raconter au groupe le rêve et les vérifications faites avec Zoé",
+          "condition": {
+            "variable": "revePartageGroupeChapitre12",
+            "operateur": "!==",
+            "valeur": true
+          },
+          "effet": {
+            "revePartageGroupeChapitre12": true
+          },
+          "next": "partageReveGroupe"
+        },
+        {
+          "texte": "Réunir les trois portraits",
+          "condition": {
+            "conversationZoeChapitre12": true,
+            "conversationEmelyneChapitre12": true,
+            "conversationBryanChapitre12": true
+          },
+          "next": "portraitEva"
+        }
+      ]
+    },
+    "evaSelonZoe": {
+      "dialogues": [
+        {
+          "personnage": "joueur",
+          "texte": "Comment était Eva quand vous étiez plus jeunes ?",
+          "galerie": "chap12SouvenirsEva"
+        },
+        {
+          "personnage": "zoe",
+          "texte": "Beaucoup moins calme que vous l'imaginez.",
+          "son": "zoe"
+        },
+        {
+          "personnage": "zoe",
+          "texte": "Elle avait souvent les idées les plus stupides, puis elle faisait semblant d'être la raisonnable du groupe."
+        },
+        {
+          "personnage": "zoe",
+          "texte": "Avec moi, elle riait fort, parlait trop vite et n'avait pas besoin de surveiller chaque mot."
+        },
+        {
+          "personnage": "zoe",
+          "texte": "Mais même avec moi, elle gardait ses peurs pour elle."
+        },
+        {
+          "personnage": "zoe",
+          "variantesConfiance": {
+            "negative": "Je peux raconter ça. Le reste, certaines choses lui appartiennent encore.",
+            "faible": "Il y a des choses que je ne raconterai pas à sa place.",
+            "moyenne": "Je suis contente de pouvoir parler aussi de cette Eva-là.",
+            "haute": "Quand j'y repense avec vous, je retrouve presque sa voix."
+          }
+        },
+        {
+          "personnage": "systeme",
+          "texte": "Un souvenir de Zoé complète le portrait d'Eva.",
+          "son": "systeme"
+        }
+      ],
+      "choix": [
+        {
+          "texte": "Demander quels étaient ses rêves",
+          "message": {
+            "personnage": "joueur",
+            "texte": "Quels étaient les rêves d'Eva ?"
+          },
+          "next": "revesEva",
+          "effet": {
+            "relationZoe": 2,
+            "conversationZoeChapitre12": true,
+            "sujetZoeChapitre12": "reves"
+          }
+        },
+        {
+          "texte": "Demander pourquoi elle cachait ses peurs",
+          "message": {
+            "personnage": "joueur",
+            "texte": "Pourquoi elle cachait toujours ses peurs ?"
+          },
+          "next": "peursEvaZoe",
+          "effet": {
+            "confianceZoe": 1,
+            "conversationZoeChapitre12": true,
+            "relationZoe": 1,
+            "sujetZoeChapitre12": "peurs"
+          }
+        }
+      ],
+      "conditions": [
+        {
+          "si": {
+            "conversationZoeChapitre12": true,
+            "sujetZoeChapitre12": "reves"
+          },
+          "next": "revesEva"
+        },
+        {
+          "si": {
+            "conversationZoeChapitre12": true,
+            "sujetZoeChapitre12": "peurs"
+          },
+          "next": "peursEvaZoe"
+        }
+      ]
+    },
+    "revesEva": {
+      "dialogues": [
+        {
+          "personnage": "zoe",
+          "texte": "Elle voulait voyager.",
+          "son": "zoe"
+        },
+        {
+          "personnage": "zoe",
+          "texte": "Elle disait qu'elle voulait découvrir un endroit où personne ne connaissait son histoire."
+        },
+        {
+          "personnage": "zoe",
+          "texte": "Elle voulait choisir elle-même la première chose que les gens apprendraient sur elle."
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Cette envie de choisir ce qu'on saurait d'elle lui rappelle une confidence précise du rêve : être d'abord Eva, avant son histoire.",
+          "condition": {
+            "variable": "brancheReveEva",
+            "operateur": "===",
+            "valeur": "suivre"
+          }
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Il repense à l'Eva évasive du rêve, qui voulait être une personne avant de devenir une explication. Le souvenir de Zoé donne à cette formule un sens concret.",
+          "condition": {
+            "variable": "brancheReveEva",
+            "operateur": "===",
+            "valeur": "refuser"
+          }
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Au déjeuner, Eva lui avait déjà parlé du besoin de choisir sa propre vie. Elle ne lui avait pas pour autant raconté ce projet de voyage.",
+          "condition": {
+            "variable": "evaAParleDeSonAvenir",
+            "operateur": "===",
+            "valeur": true
+          }
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Il garde le rapprochement pour lui. Aucun mot sur le rêve n'est prononcé devant le groupe.",
+          "condition": {
+            "variable": "revePartageGroupeChapitre12",
+            "operateur": "!==",
+            "valeur": true
+          }
+        },
+        {
+          "personnage": "joueur",
+          "texte": "Ça me rappelle ce que je vous ai raconté du rêve. Mais le voyage, c'est toi qui viens de nous l'apprendre.",
+          "condition": {
+            "variable": "revePartageGroupeChapitre12",
+            "operateur": "===",
+            "valeur": true
+          }
+        },
+        {
+          "personnage": "systeme",
+          "texte": "Zoé a parlé des envies de voyage d'Eva.",
+          "son": "systeme",
+          "effet": {
+            "sujetZoeChapitre12": "reves"
+          }
+        }
+      ],
+      "choix": [
+        {
+          "texte": "Continuer les discussions",
+          "next": "choixConversations"
+        }
+      ]
+    },
+    "peursEvaZoe": {
+      "dialogues": [
+        {
+          "personnage": "zoe",
+          "texte": "Elle détestait qu'on la plaigne.",
+          "son": "zoe"
+        },
+        {
+          "personnage": "zoe",
+          "texte": "Elle pensait aussi que parler de ses problèmes pouvait les transmettre aux autres."
+        },
+        {
+          "personnage": "joueur",
+          "texte": "Elle croyait protéger les gens en gardant tout pour elle."
+        },
+        {
+          "personnage": "zoe",
+          "texte": "Exactement."
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Zoé lui avait déjà parlé de cette manière de cacher ses problèmes pendant leur appel. Ce qu'elle raconte maintenant devant le groupe vient de ses propres souvenirs."
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "L'Eva du rêve avait donné une raison précise à sa peur de perdre encore des proches. Le récit de Zoé lui fait écho, sans en confirmer chaque mot.",
+          "condition": {
+            "variable": "brancheReveEva",
+            "operateur": "===",
+            "valeur": "suivre"
+          }
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Dans le rêve, Eva avait seulement parlé de peurs qui deviendraient celles des autres. L'explication vient ici de Zoé.",
+          "condition": {
+            "variable": "brancheReveEva",
+            "operateur": "===",
+            "valeur": "refuser"
+          }
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Il se souvient du déjeuner où Eva lui avait parlé de sa peur d'être idéalisée, puis de décevoir. Ce souvenir réel ne se confond pas avec la voix de la nuit.",
+          "condition": {
+            "variable": "evaAParleDeSesPeurs",
+            "operateur": "===",
+            "valeur": true
+          }
+        },
+        {
+          "personnage": "systeme",
+          "texte": "Zoé a expliqué pourquoi Eva refusait la pitié.",
+          "son": "systeme",
+          "effet": {
+            "sujetZoeChapitre12": "peurs"
+          }
+        }
+      ],
+      "choix": [
+        {
+          "texte": "Continuer les discussions",
+          "next": "choixConversations"
+        }
+      ]
+    },
+    "evaSelonEmelyne": {
+      "dialogues": [
+        {
+          "personnage": "joueur",
+          "texte": "Et toi, comment tu voyais Eva ?",
+          "galerie": "chap12SouvenirsEva"
+        },
+        {
+          "personnage": "emelyne",
+          "son": "emelyne",
+          "variantesConfiance": {
+            "negative": "Je vais te dire ce que j'ai vu. Je ne prétends pas savoir le reste.",
+            "faible": "Je n'avais pas accès à tout ce qu'elle pensait.",
+            "moyenne": "Je me souviens surtout de sa façon d'observer les autres.",
+            "haute": "Il y a de petites choses que je n'avais jamais pensé à raconter. Pourtant, c'était aussi elle."
+          }
+        },
+        {
+          "personnage": "emelyne",
+          "texte": "Comme quelqu'un qui choisissait précisément ce qu'elle montrait.",
+          "son": "emelyne"
+        },
+        {
+          "personnage": "emelyne",
+          "texte": "Elle posait beaucoup de questions aux autres pour éviter qu'on lui en pose."
+        },
+        {
+          "personnage": "emelyne",
+          "texte": "Elle pouvait sembler ouverte, puis se refermer dès qu'une discussion devenait trop personnelle."
+        },
+        {
+          "personnage": "emelyne",
+          "texte": "Mais lorsqu'elle décidait de protéger quelqu'un, toute sa prudence disparaissait."
+        },
+        {
+          "personnage": "systeme",
+          "texte": "Émelyne a décrit la réserve et l'attention d'Eva.",
+          "son": "systeme"
+        }
+      ],
+      "choix": [
+        {
+          "texte": "Demander un exemple",
+          "message": {
+            "personnage": "joueur",
+            "texte": "Tu as un exemple ?"
+          },
+          "next": "exempleEmelyne",
+          "effet": {
+            "confianceEmelyne": 1,
+            "conversationEmelyneChapitre12": true,
+            "relationEmelyne": 1,
+            "exempleEmelyneChapitre12": true
+          }
+        },
+        {
+          "texte": "Continuer les discussions",
+          "next": "choixConversations",
+          "effet": {
+            "conversationEmelyneChapitre12": true,
+            "relationEmelyne": 1,
+            "exempleEmelyneChapitre12": false
+          }
+        }
+      ],
+      "conditions": [
+        {
+          "si": {
+            "conversationEmelyneChapitre12": true,
+            "exempleEmelyneChapitre12": true
+          },
+          "next": "exempleEmelyne"
+        },
+        {
+          "si": {
+            "conversationEmelyneChapitre12": true,
+            "exempleEmelyneChapitre12": false
+          },
+          "next": "choixConversations"
+        }
+      ]
+    },
+    "exempleEmelyne": {
+      "dialogues": [
+        {
+          "personnage": "emelyne",
+          "texte": "Une élève déjeunait toujours seule.",
+          "son": "emelyne"
+        },
+        {
+          "personnage": "emelyne",
+          "texte": "Eva ne l'a pas interrogée devant tout le monde. Elle s'est simplement assise près d'elle pendant plusieurs jours."
+        },
+        {
+          "personnage": "emelyne",
+          "texte": "Puis elle a trouvé une excuse pour l'intégrer au groupe."
+        },
+        {
+          "personnage": "emelyne",
+          "texte": "Eva protégeait souvent les gens sans leur dire qu'elle les protégeait.",
+          "effet": {
+            "exempleEmelyneChapitre12": true
+          }
+        },
+        {
+          "personnage": "emelyne",
+          "texte": "Elle avait prétendu manquer d'une personne pour un travail à plusieurs. C'était faux : elle nous avait déjà tous répartis. On a recommencé les groupes."
+        },
+        {
+          "personnage": "zoe",
+          "texte": "Elle aurait appelé ça un petit changement d'organisation.",
+          "son": "zoe"
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "La protection prend ici la forme d'une place à une table. Ce détail appartient au souvenir d'Émelyne."
+        }
+      ],
+      "choix": [
+        {
+          "texte": "Continuer les discussions",
+          "next": "choixConversations"
+        }
+      ]
+    },
+    "evaSelonBryan": {
+      "dialogues": [
+        {
+          "personnage": "bryan",
+          "texte": "D'accord. Une trêve. Je ne te demande pas de faire comme si on ne s'était rien dit.",
+          "condition": {
+            "variable": "attitudeBryanChapitre12",
+            "operateur": "===",
+            "valeur": "treve"
+          },
+          "son": "bryan"
+        },
+        {
+          "personnage": "bryan",
+          "texte": "Au moins, c'est clair. Je vais parler d'elle, pas essayer de te convaincre de m'apprécier.",
+          "condition": {
+            "variable": "attitudeBryanChapitre12",
+            "operateur": "===",
+            "valeur": "reserve"
+          },
+          "son": "bryan"
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Bryan finit par détourner les yeux. La tension demeure, mais il accepte de répondre.",
+          "condition": {
+            "variable": "attitudeBryanChapitre12",
+            "operateur": "===",
+            "valeur": "silence"
+          }
+        },
+        {
+          "personnage": "joueur",
+          "texte": "Bryan, quelle Eva tu connaissais ?",
+          "galerie": "chap12SouvenirsEva"
+        },
+        {
+          "personnage": "bryan",
+          "relationAvec": "bryan",
+          "son": "bryan",
+          "variantes": {
+            "negative": "Une Eva qui ne me disait presque rien.",
+            "neutre": "Une Eva plus dure qu'elle en avait l'air.",
+            "amicale": "Une Eva très protectrice.",
+            "proche": "Une Eva qui faisait semblant de n'avoir besoin de personne."
+          }
+        },
+        {
+          "personnage": "bryan",
+          "texte": "Elle parlait rarement de son passé avec moi."
+        },
+        {
+          "personnage": "bryan",
+          "texte": "Mais elle savait toujours quand quelqu'un avait besoin d'aide."
+        },
+        {
+          "personnage": "systeme",
+          "texte": "Bryan a décrit l'Eva protectrice qu'il connaissait.",
+          "son": "systeme"
+        }
+      ],
+      "choix": [
+        {
+          "texte": "Demander comment elle protégeait les autres",
+          "message": {
+            "personnage": "joueur",
+            "texte": "Comment elle protégeait les autres ?"
+          },
+          "next": "bryanProtectrice",
+          "effet": {
+            "relationBryan": 2,
+            "conversationBryanChapitre12": true,
+            "sujetBryanChapitre12": "protection"
+          }
+        },
+        {
+          "texte": "Demander pourquoi elle restait réservée",
+          "message": {
+            "personnage": "joueur",
+            "texte": "Pour toi, pourquoi elle restait aussi réservée ?"
+          },
+          "next": "bryanReservee",
+          "effet": {
+            "confianceBryan": 1,
+            "conversationBryanChapitre12": true,
+            "relationBryan": 1,
+            "sujetBryanChapitre12": "reserve"
+          }
+        }
+      ],
+      "conditions": [
+        {
+          "si": {
+            "conversationBryanChapitre12": true,
+            "sujetBryanChapitre12": "protection"
+          },
+          "next": "bryanProtectrice"
+        },
+        {
+          "si": {
+            "conversationBryanChapitre12": true,
+            "sujetBryanChapitre12": "reserve"
+          },
+          "next": "bryanReservee"
+        }
+      ]
+    },
+    "bryanProtectrice": {
+      "dialogues": [
+        {
+          "personnage": "bryan",
+          "texte": "Elle intervenait avant qu'on lui demande.",
+          "son": "bryan"
+        },
+        {
+          "personnage": "bryan",
+          "texte": "Elle détournait l'attention, prenait parfois la faute sur elle et ne racontait jamais ce qu'elle avait fait."
+        },
+        {
+          "personnage": "zoe",
+          "texte": "Elle ne m'avait jamais parlé de ça.",
+          "son": "zoe"
+        },
+        {
+          "personnage": "bryan",
+          "texte": "Elle ne voulait pas qu'on la remercie.",
+          "effet": {
+            "sujetBryanChapitre12": "protection"
+          }
+        }
+      ],
+      "choix": [
+        {
+          "texte": "Continuer les discussions",
+          "next": "choixConversations"
+        }
+      ]
+    },
+    "bryanReservee": {
+      "dialogues": [
+        {
+          "personnage": "bryan",
+          "texte": "Elle savait que je pouvais être brutal dans ma façon de parler.",
+          "son": "bryan"
+        },
+        {
+          "personnage": "bryan",
+          "texte": "Alors elle me disait seulement ce qu'elle voulait que je sache."
+        },
+        {
+          "personnage": "bryan",
+          "texte": "Mais quand elle me demandait de protéger quelqu'un, je savais que c'était sérieux."
+        },
+        {
+          "personnage": "joueur",
+          "texte": "Elle t'a déjà demandé de la protéger elle-même ?"
+        },
+        {
+          "personnage": "bryan",
+          "texte": "Jamais."
+        },
+        {
+          "personnage": "bryan",
+          "texte": "Mais elle m'a déjà demandé de protéger quelqu'un d'important pour elle.",
+          "effet": {
+            "sujetBryanChapitre12": "reserve"
+          }
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Il ne donne pas de nom. {{nomJoueur}} ne remplit pas ce silence à sa place."
+        }
+      ],
+      "choix": [
+        {
+          "texte": "Continuer les discussions",
+          "next": "choixConversations"
+        }
+      ]
+    },
+    "choixConversations": {
+      "dialogues": [
+        {
+          "personnage": "narrateur",
+          "texte": "Chaque récit révèle une facette différente d'Eva."
+        }
+      ],
+      "choix": [
+        {
+          "texte": "Parler avec Zoé",
+          "condition": {
+            "variable": "conversationZoeChapitre12",
+            "operateur": "!==",
+            "valeur": true
+          },
+          "next": "evaSelonZoe"
+        },
+        {
+          "texte": "Parler avec Émelyne",
+          "condition": {
+            "variable": "conversationEmelyneChapitre12",
+            "operateur": "!==",
+            "valeur": true
+          },
+          "next": "evaSelonEmelyne"
+        },
+        {
+          "texte": "Parler avec Bryan",
+          "condition": {
+            "variable": "conversationBryanChapitre12",
+            "operateur": "!==",
+            "valeur": true
+          },
+          "next": "aborderBryan"
+        },
+        {
+          "texte": "Raconter au groupe le rêve et les vérifications faites avec Zoé",
+          "condition": {
+            "variable": "revePartageGroupeChapitre12",
+            "operateur": "!==",
+            "valeur": true
+          },
+          "effet": {
+            "revePartageGroupeChapitre12": true
+          },
+          "next": "partageReveGroupe"
+        },
+        {
+          "texte": "Réunir les trois portraits",
+          "condition": {
+            "conversationZoeChapitre12": true,
+            "conversationEmelyneChapitre12": true,
+            "conversationBryanChapitre12": true
+          },
+          "next": "portraitEva"
+        }
+      ]
+    },
+    "portraitEva": {
+      "dialogues": [
+        {
+          "personnage": "joueur",
+          "texte": "J'ai l'impression qu'on parle tous d'une personne différente.",
+          "galerie": "chap12AutreVisageEva"
+        },
+        {
+          "personnage": "zoe",
+          "texte": "Parce qu'elle ne se comportait pas pareil avec tout le monde.",
+          "son": "zoe"
+        },
+        {
+          "personnage": "emelyne",
+          "texte": "Ce n'était pas forcément un mensonge. Nous montrons tous des parties différentes de nous-mêmes.",
+          "son": "emelyne"
+        },
+        {
+          "personnage": "bryan",
+          "texte": "Avec Zoé, elle pouvait être légère.",
+          "son": "bryan"
+        },
+        {
+          "personnage": "zoe",
+          "texte": "Avec Bryan, elle était protectrice."
+        },
+        {
+          "personnage": "emelyne",
+          "texte": "Avec toi, elle cherchait peut-être encore jusqu'où elle pouvait se dévoiler.",
+          "condition": {
+            "evaFroideApresChapitre6": {
+              "different": true
+            }
+          }
+        },
+        {
+          "personnage": "emelyne",
+          "texte": "Je ne sais pas tout de ce qui s'est passé entre vous. Je ne vais pas décider de ce qu'elle pensait.",
+          "condition": {
+            "variable": "evaFroideApresChapitre6",
+            "operateur": "===",
+            "valeur": true
+          }
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Eva avait accepté de reprendre le dialogue à la soirée. Il se raccroche à ce geste sans le transformer en réconciliation parfaite.",
+          "condition": {
+            "soireeHorreurAcceptee": true,
+            "evaReconciliationChapitre7": true
+          }
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Il aurait voulu réparer leur désaccord au déjeuner. Imaginer ce qu'Eva aurait pu lui dire ne remplace pas une conversation qu'ils n'ont pas eue.",
+          "condition": {
+            "evaFroideApresChapitre6": true,
+            "evaReconciliationChapitre7": {
+              "different": true
+            }
+          }
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Il avait été proche d'Eva sans tout connaître d'elle. Ces souvenirs n'annulent pas ce qu'ils avaient partagé.",
+          "condition": {
+            "evaFroideApresChapitre6": {
+              "different": true
+            },
+            "relationEva": {
+              "min": 30
+            },
+            "confianceEva": {
+              "min": 30
+            }
+          }
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Le récit de Zoé sur ses envies de voyage ajoute une envie d'avenir à ce portrait.",
+          "condition": {
+            "variable": "sujetZoeChapitre12",
+            "operateur": "===",
+            "valeur": "reves"
+          }
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Le récit de Zoé lui rappelle combien Eva tenait à ne pas être regardée avec pitié.",
+          "condition": {
+            "variable": "sujetZoeChapitre12",
+            "operateur": "===",
+            "valeur": "peurs"
+          }
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Il garde aussi l'image racontée par Émelyne : Eva qui s'assoit près d'une élève seule.",
+          "condition": {
+            "variable": "exempleEmelyneChapitre12",
+            "operateur": "===",
+            "valeur": true
+          }
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Bryan lui a raconté des gestes concrets, des fautes prises sur soi, des remerciements évités.",
+          "condition": {
+            "variable": "sujetBryanChapitre12",
+            "operateur": "===",
+            "valeur": "protection"
+          }
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Bryan lui a parlé d'une demande de protection, sans dire pour qui. Cette limite demeure.",
+          "condition": {
+            "variable": "sujetBryanChapitre12",
+            "operateur": "===",
+            "valeur": "reserve"
+          }
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "{{nomJoueur}} se demande si l'Eva du rêve était composée de toutes ces facettes. Les confidences précises de la nuit ne sont pas toutes devenues des faits.",
+          "condition": {
+            "variable": "brancheReveEva",
+            "operateur": "===",
+            "valeur": "suivre"
+          }
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Les réponses évasives du rêve prennent une autre couleur au contact de leurs récits. Elles n'en deviennent pas plus précises que lorsqu'il les a entendues.",
+          "condition": {
+            "variable": "brancheReveEva",
+            "operateur": "===",
+            "valeur": "refuser"
+          }
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Le groupe connaît maintenant l'existence du rêve. Personne ne l'ajoute aux souvenirs vécus avec Eva.",
+          "condition": {
+            "variable": "revePartageGroupeChapitre12",
+            "operateur": "===",
+            "valeur": true
+          }
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Le rêve reste hors de la conversation. Il peut écouter leurs souvenirs sans expliquer les images qui lui reviennent.",
+          "condition": {
+            "variable": "revePartageGroupeChapitre12",
+            "operateur": "!==",
+            "valeur": true
+          }
+        }
+      ],
+      "choix": [
+        {
+          "texte": "Dire que tu aurais voulu mieux la connaître",
+          "message": {
+            "personnage": "joueur",
+            "texte": "J'aurais tellement voulu mieux la connaître."
+          },
+          "effet": {
+            "culpabiliteChapitre12": 2,
+            "regardEvaChapitre12": "regret"
+          },
+          "next": "souvenirDrole"
+        },
+        {
+          "texte": "Dire que tu la connaîtras quand elle reviendra",
+          "message": {
+            "personnage": "joueur",
+            "texte": "Je la connaîtrai quand elle reviendra."
+          },
+          "effet": {
+            "espoirRetourEva": 2,
+            "regardEvaChapitre12": "espoir"
+          },
+          "next": "souvenirDrole"
+        },
+        {
+          "texte": "Reconnaître qu'elle avait le droit de garder une part d'elle-même",
+          "message": {
+            "personnage": "joueur",
+            "texte": "Je voulais mieux la connaître. Ça ne veut pas dire qu'elle me devait toute son histoire."
+          },
+          "effet": {
+            "regardEvaChapitre12": "respect",
+            "empathie": 1
+          },
+          "next": "souvenirDrole"
+        }
+      ],
+      "conditions": [
+        {
+          "si": {
+            "variable": "regardEvaChapitre12",
+            "operateur": "===",
+            "valeur": "regret"
+          },
+          "next": "souvenirDrole"
+        },
+        {
+          "si": {
+            "variable": "regardEvaChapitre12",
+            "operateur": "===",
+            "valeur": "espoir"
+          },
+          "next": "souvenirDrole"
+        },
+        {
+          "si": {
+            "variable": "regardEvaChapitre12",
+            "operateur": "===",
+            "valeur": "respect"
+          },
+          "next": "souvenirDrole"
+        }
+      ]
+    },
+    "souvenirDrole": {
+      "dialogues": [
+        {
+          "personnage": "zoe",
+          "texte": "Tu n'es pas le seul. Moi aussi, je découvre des choses aujourd'hui.",
+          "condition": {
+            "variable": "regardEvaChapitre12",
+            "operateur": "===",
+            "valeur": "regret"
+          },
+          "son": "zoe"
+        },
+        {
+          "personnage": "zoe",
+          "texte": "J'espère aussi. Et je voudrais qu'elle puisse nous raconter elle-même la suite.",
+          "condition": {
+            "variable": "regardEvaChapitre12",
+            "operateur": "===",
+            "valeur": "espoir"
+          },
+          "son": "zoe"
+        },
+        {
+          "personnage": "emelyne",
+          "texte": "Oui. On peut tenir à quelqu'un sans avoir accès à tout.",
+          "condition": {
+            "variable": "regardEvaChapitre12",
+            "operateur": "===",
+            "valeur": "respect"
+          },
+          "son": "emelyne"
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Zoé croise son regard. Il repense à son message de soutien ; elle n'en dit rien devant les autres.",
+          "condition": {
+            "variable": "soutienZoeChapitre12",
+            "operateur": "===",
+            "valeur": true
+          }
+        },
+        {
+          "personnage": "zoe",
+          "texte": "Vous savez ce qu'elle aurait détesté ?",
+          "son": "zoe"
+        },
+        {
+          "personnage": "bryan",
+          "texte": "Qu'on parle d'elle comme si elle était parfaite.",
+          "son": "bryan"
+        },
+        {
+          "personnage": "zoe",
+          "texte": "Elle était terriblement mauvaise perdante."
+        },
+        {
+          "personnage": "bryan",
+          "texte": "Et elle trichait aux jeux de société."
+        },
+        {
+          "personnage": "emelyne",
+          "texte": "Eva trichait ?",
+          "son": "emelyne"
+        },
+        {
+          "personnage": "zoe",
+          "texte": "Puis elle accusait les règles."
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Pour la première fois depuis plusieurs jours, le groupe rit réellement."
+        },
+        {
+          "personnage": "bryan",
+          "texte": "Quand elle gagnait, par contre, les règles étaient très bien.",
+          "son": "bryan"
+        },
+        {
+          "personnage": "zoe",
+          "texte": "Évidemment. C'était nous qui ne savions pas perdre.",
+          "son": "zoe"
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "{{nomJoueur}} repense à ses deux stylos et au regard amusé d'Eva pendant le déjeuner. Il retrouve cette attention aux petits détails.",
+          "condition": {
+            "variable": "infoEvaHumourObservation",
+            "operateur": "===",
+            "valeur": true
+          }
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Bryan sourit dans sa direction, brièvement. La trêve tient, sans effacer leur dispute.",
+          "condition": {
+            "variable": "attitudeBryanChapitre12",
+            "operateur": "===",
+            "valeur": "treve"
+          }
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Même après avoir ri, {{nomJoueur}} ne cherche pas le regard de Bryan. Un souvenir partagé n'a pas suffi à rétablir la confiance.",
+          "condition": {
+            "variable": "attitudeBryanChapitre12",
+            "operateur": "===",
+            "valeur": "reserve"
+          }
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Le soir tombe sur le parc."
+        }
+      ],
+      "choix": [
+        {
+          "texte": "Profiter de cet instant",
+          "next": "appelChristophe"
+        }
+      ]
+    },
+    "appelChristophe": {
+      "musique": "chapitre12_tension",
+      "dialogues": [
+        {
+          "personnage": "narrateur",
+          "texte": "Le rire s'interrompt."
+        },
+        {
+          "personnage": "systeme",
+          "texte": "Le téléphone de {{nomJoueur}} sonne.",
+          "son": "systeme"
+        },
+        {
+          "personnage": "systeme",
+          "texte": "Appel entrant : Christophe"
+        },
+        {
+          "personnage": "zoe",
+          "texte": "C'est Christophe. Décroche, on est tous là.",
+          "son": "zoe"
+        }
+      ],
+      "choix": [
+        {
+          "texte": "Décrocher et activer le haut-parleur",
+          "next": "annonceChristophe"
+        }
+      ]
+    },
+    "annonceChristophe": {
+      "dialogues": [
+        {
+          "personnage": "christophe",
+          "texte": "Bonjour, {{nomJoueur}}. Zoé est avec toi ?",
+          "son": "christophe",
+          "fond": "appel_christophe_groupe"
+        },
+        {
+          "personnage": "joueur",
+          "texte": "Oui. Bryan et Émelyne sont là aussi."
+        },
+        {
+          "personnage": "christophe",
+          "texte": "Très bien."
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Sa voix est calme. Trop calme."
+        },
+        {
+          "personnage": "christophe",
+          "texte": "J'aimerais que vous veniez tous à la maison demain."
+        },
+        {
+          "personnage": "christophe",
+          "texte": "J'ai quelque chose d'important à vous annoncer concernant Eva."
+        },
+        {
+          "personnage": "christophe",
+          "texte": "Demain, à quatorze heures. S'il vous plaît, soyez tous présents."
+        }
+      ],
+      "choix": [
+        {
+          "texte": "Demander si l'enquête a avancé",
+          "message": {
+            "personnage": "joueur",
+            "texte": "L'enquête a avancé ?"
+          },
+          "next": "reponseChristophe"
+        },
+        {
+          "texte": "Demander si Eva a été retrouvée",
+          "message": {
+            "personnage": "joueur",
+            "texte": "Ils ont retrouvé Eva ?"
+          },
+          "next": "reponseChristophe"
+        },
+        {
+          "texte": "Accepter sans poser de question",
+          "message": {
+            "personnage": "joueur",
+            "texte": "D'accord. Nous viendrons demain à quatorze heures."
+          },
+          "next": "finAppel"
+        }
+      ]
+    },
+    "reponseChristophe": {
+      "dialogues": [
+        {
+          "personnage": "narrateur",
+          "texte": "Un long silence répond à la question."
+        },
+        {
+          "personnage": "christophe",
+          "texte": "Je préfère vous l'expliquer en personne.",
+          "son": "christophe"
+        }
+      ],
+      "choix": [
+        {
+          "texte": "Accepter",
+          "next": "finAppel"
+        }
+      ]
+    },
+    "finAppel": {
+      "dialogues": [
+        {
+          "personnage": "christophe",
+          "texte": "Merci.",
+          "son": "christophe",
+          "effet": {
+            "rendezVousChristopheChapitre12": true
+          }
+        },
+        {
+          "personnage": "systeme",
+          "texte": "Appel terminé."
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Personne ne parle pendant plusieurs secondes.",
+          "fond": "parc_reunion"
+        },
+        {
+          "personnage": "bryan",
+          "texte": "Ils l'ont retrouvée... pas vrai ?",
+          "son": "bryan"
+        },
+        {
+          "personnage": "emelyne",
+          "texte": "Il n'a pas dit ça.",
+          "son": "emelyne"
+        },
+        {
+          "personnage": "zoe",
+          "texte": "Mais il n'a pas dit le contraire non plus.",
+          "son": "zoe"
+        }
+      ],
+      "choix": [
+        {
+          "texte": "Dire que c'est forcément une avancée",
+          "effet": {
+            "joueurEspereAvanceeEnquete": true,
+            "joueurRestePrudent": false
+          },
+          "next": "hypotheses",
+          "message": {
+            "personnage": "joueur",
+            "texte": "S'il veut tous nous voir, c'est forcément que quelque chose a avancé."
+          }
+        },
+        {
+          "texte": "Refuser de conclure trop vite",
+          "effet": {
+            "joueurRestePrudent": true,
+            "joueurEspereAvanceeEnquete": false
+          },
+          "next": "hypotheses",
+          "message": {
+            "personnage": "joueur",
+            "texte": "Il ne nous a rien confirmé. Attendons de l'entendre demain."
+          }
+        }
+      ]
+    },
+    "hypotheses": {
+      "dialogues": [
+        {
+          "personnage": "zoe",
+          "texte": "J'ai envie de te croire.",
+          "condition": {
+            "variable": "joueurEspereAvanceeEnquete",
+            "operateur": "===",
+            "valeur": true
+          },
+          "son": "zoe"
+        },
+        {
+          "personnage": "emelyne",
+          "texte": "Oui. On peut espérer sans décider à l'avance de ce qu'il va dire.",
+          "condition": {
+            "variable": "joueurRestePrudent",
+            "operateur": "===",
+            "valeur": true
+          },
+          "son": "emelyne"
+        },
+        {
+          "personnage": "zoe",
+          "texte": "Peut-être que les caméras ont montré quelque chose.",
+          "son": "zoe"
+        },
+        {
+          "personnage": "bryan",
+          "texte": "Ou qu'un témoin a parlé.",
+          "son": "bryan"
+        },
+        {
+          "personnage": "emelyne",
+          "texte": "Ce pourrait aussi être quelque chose qui ne concerne pas directement l'enquête.",
+          "son": "emelyne"
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "L'espoir et la peur prennent exactement la même place."
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Il se souvient des images récupérées par les enquêteurs, évoquées au commissariat. Il ne les a jamais vues et ne sait pas si l'appel de Christophe les concerne."
+        },
+        {
+          "personnage": "bryan",
+          "texte": "Demain, on écoutera ensemble.",
+          "condition": {
+            "variable": "attitudeBryanChapitre12",
+            "operateur": "===",
+            "valeur": "treve"
+          },
+          "son": "bryan"
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Bryan sera là lui aussi. Leur méfiance n'a pas disparu avec cet appel.",
+          "condition": {
+            "variable": "attitudeBryanChapitre12",
+            "operateur": "===",
+            "valeur": "reserve"
+          }
+        },
+        {
+          "personnage": "zoe",
+          "texte": "Chez lui, demain à quatorze heures. On se tient au courant.",
+          "son": "zoe"
+        }
+      ],
+      "choix": [
+        {
+          "texte": "Attendre le lendemain",
+          "next": "finChapitre12"
+        }
+      ]
+    },
+    "finChapitre12": {
+      "dialogues": [
+        {
+          "personnage": "narrateur",
+          "texte": "Quelques minutes plus tôt, ils parlaient des souvenirs d'Eva."
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "À présent, chacun imagine ce que Christophe pourrait annoncer."
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Une avancée. Une découverte. Ou une vérité qu'aucun d'eux n'est prêt à entendre."
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Il voudrait que l'espoir ait raison. Il sait pourtant que ce n'est pas encore une nouvelle d'Eva.",
+          "condition": {
+            "variable": "joueurEspereAvanceeEnquete",
+            "operateur": "===",
+            "valeur": true
+          }
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Il essaie de s'en tenir à ce qui a été dit : une invitation, une heure, et une explication à venir.",
+          "condition": {
+            "variable": "joueurRestePrudent",
+            "operateur": "===",
+            "valeur": true
+          }
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Chapitre 12 terminé."
+        }
+      ],
+      "choix": [
+        {
+          "texte": "Continuer vers le chapitre 13",
+          "next": "chapitre13"
+        }
+      ]
+    },
+    "preparerReunion": {
+      "dialogues": [
+        {
+          "personnage": "narrateur",
+          "texte": "La journée s'étire avant le rendez-vous. {{nomJoueur}} reprend son téléphone."
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Les accusations du cauchemar lui reviennent dès qu'il ferme les yeux.",
+          "condition": {
+            "variable": "culpabiliteReve",
+            "operateur": ">=",
+            "valeur": 3
+          }
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Ce qu'il a dit au commissariat lui pèse encore : il cherche le moment où il aurait pu agir autrement.",
+          "condition": {
+            "variable": "culpabiliteDeposition",
+            "operateur": ">=",
+            "valeur": 3
+          }
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Il n'arrive pas tout à fait à écarter les reproches et les regrets nés depuis la disparition.",
+          "condition": {
+            "culpabiliteReve": {
+              "max": 2
+            },
+            "culpabiliteDeposition": {
+              "max": 2
+            },
+            "culpabiliteDisparitionEva": {
+              "min": 1
+            }
+          }
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Il essaie de ne pas confondre ce qu'il regrette avec ce qu'il pouvait savoir.",
+          "condition": {
+            "culpabiliteReve": {
+              "max": 2
+            },
+            "culpabiliteDeposition": {
+              "max": 2
+            },
+            "culpabiliteDisparitionEva": {
+              "max": 0
+            }
+          }
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Zoé l'a déjà entendu parler de sa culpabilité cette nuit. Il n'a pas à tout lui expliquer de nouveau.",
+          "condition": {
+            "variable": "joueurAvoueCulpabiliteZoe",
+            "operateur": "===",
+            "valeur": true
+          }
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Ses notes sont là, écrites avant l'appel. Il peut les consulter sans les montrer à personne.",
+          "condition": {
+            "variable": "reveEvaNote",
+            "operateur": "===",
+            "valeur": true
+          }
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Il n'a rien noté avant d'appeler Zoé. Les mots du rêve et ceux de leur conversation sont plus difficiles à séparer de mémoire.",
+          "condition": {
+            "variable": "reveEvaNote",
+            "operateur": "!==",
+            "valeur": true
+          }
+        }
+      ],
+      "choix": [
+        {
+          "texte": "Relire seul tes notes du rêve",
+          "condition": {
+            "reveEvaNote": true,
+            "notesReluesChapitre12": {
+              "different": true
+            }
+          },
+          "effet": {
+            "notesReluesChapitre12": true
+          },
+          "next": "notesChapitre12"
+        },
+        {
+          "texte": "Dire en privé à Zoé que tu as besoin de soutien aujourd'hui",
+          "condition": {
+            "variable": "soutienZoeChapitre12",
+            "operateur": "!==",
+            "valeur": true
+          },
+          "message": {
+            "personnage": "joueur",
+            "texte": "Je me repasse tout dans la tête. Aujourd'hui, j'aurais besoin de ne pas rester seul avec ça."
+          },
+          "effet": {
+            "soutienZoeChapitre12": true,
+            "confianceZoe": 1
+          },
+          "next": "soutienZoeAvantReunion"
+        },
+        {
+          "texte": "Rejoindre le parc en fin d'après-midi",
+          "next": "rendezVous"
+        }
+      ]
+    },
+    "notesChapitre12": {
+      "dialogues": [
+        {
+          "personnage": "narrateur",
+          "texte": "Il relit la page écrite avant l'appel, en gardant son écran pour lui."
+        },
+        {
+          "personnage": "systeme",
+          "texte": "Rêve — Eva disait avoir été adoptée après être devenue orpheline. Elle parlait de voix, d'une odeur et d'une chanson. Elle disait que sa sœur avait aussi été adoptée, sans lien biologique entre elles.",
+          "condition": {
+            "variable": "brancheReveEva",
+            "operateur": "===",
+            "valeur": "suivre"
+          }
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Il retrouve la phrase sur la personne qu'Eva aurait voulu avoir auprès d'elle quand elle avait tout perdu. Dans le rêve, elle nommait sa famille, sa sœur et ses amis parmi ceux qu'elle voulait protéger.",
+          "condition": {
+            "variable": "brancheReveEva",
+            "operateur": "===",
+            "valeur": "suivre"
+          }
+        },
+        {
+          "personnage": "systeme",
+          "texte": "Rêve — une famille avant Christophe et sa femme, puis le silence. Une chanson, une porte, peut-être une main. Une fille plus jeune, des chemins différents vers la même maison. Des réponses évasives, sans confirmation de l'adoption ni du lien biologique.",
+          "condition": {
+            "variable": "brancheReveEva",
+            "operateur": "===",
+            "valeur": "refuser"
+          }
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Les points d'interrogation restent sur la page. Il ne les remplace pas par les réponses obtenues ensuite.",
+          "condition": {
+            "variable": "brancheReveEva",
+            "operateur": "===",
+            "valeur": "refuser"
+          }
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Il reprend séparément les faits confirmés par Zoé pendant l'appel : Eva était orpheline et a été adoptée petite ; sa sœur, plus jeune, a elle aussi été adoptée par Christophe et sa femme. Elles n'ont pas de lien biologique."
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Zoé a aussi décrit la réserve d'Eva sur son passé et sa façon de cacher ses problèmes pour protéger les autres. Elle n'a pas confirmé les souvenirs précis de sa famille biologique."
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Pour la phrase sur sa sœur, Zoé a reconnu une idée très proche de paroles réellement prononcées par Eva.",
+          "condition": {
+            "brancheReveEva": "suivre",
+            "zoeConnaitContenuReve": true
+          }
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Il avait laissé croire que la phrase sur sa sœur venait peut-être d'un souvenir oublié. Zoé n'en a pas confirmé les mots.",
+          "condition": {
+            "brancheReveEva": "suivre",
+            "zoeConnaitContenuReve": {
+              "different": true
+            }
+          }
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Aucune phrase précise sur sa sœur n'a été reconnue par Zoé : elle a répondu aux questions que le rêve laissait ouvertes.",
+          "condition": {
+            "variable": "brancheReveEva",
+            "operateur": "===",
+            "valeur": "refuser"
+          }
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Il ferme ses notes. Rien dans ces pages ne lui indique où se trouve Eva."
+        }
+      ],
+      "choix": [
+        {
+          "texte": "Garder les notes pour toi",
+          "next": "preparerReunion"
+        }
+      ]
+    },
+    "soutienZoeAvantReunion": {
+      "dialogues": [
+        {
+          "personnage": "zoe",
+          "son": "zoe",
+          "variantesConfiance": {
+            "negative": "Je ne sais pas quoi te répondre. Mais tu peux venir, comme prévu.",
+            "faible": "Viens au parc. On n'est pas obligés de parler de tout.",
+            "moyenne": "Je comprends. Tu peux rester avec nous même si tu n'as pas envie de parler.",
+            "haute": "D'accord. Et tu peux me dire quand ça devient trop lourd, même sans trouver les bons mots."
+          }
+        },
+        {
+          "personnage": "zoe",
+          "texte": "On peut parler d'Eva sans te demander de refaire chaque minute de cette soirée."
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "La réponse ne fait pas disparaître ses regrets. Elle lui donne au moins une façon de ne pas les porter seul."
+        }
+      ],
+      "choix": [
+        {
+          "texte": "La remercier et préparer ton départ",
+          "message": {
+            "personnage": "joueur",
+            "texte": "Merci. Je viendrai."
+          },
+          "next": "preparerReunion"
+        }
+      ]
+    },
+    "partageReveGroupe": {
+      "dialogues": [
+        {
+          "personnage": "joueur",
+          "texte": "J'ai fait un rêve avec Eva cette nuit. J'ai appelé Zoé ensuite pour lui poser des questions. Je voudrais vous en parler, mais ça reste un rêve."
+        },
+        {
+          "personnage": "zoe",
+          "texte": "Tu ne m'avais pas dit que tes questions venaient de là.",
+          "son": "zoe",
+          "condition": {
+            "joueurAvoueReveZoe": {
+              "different": true
+            },
+            "zoeConnaitContenuReve": {
+              "different": true
+            }
+          }
+        },
+        {
+          "personnage": "zoe",
+          "texte": "Je savais que tu avais rêvé d'elle. Tu n'avais pas voulu me dire d'où venait ce détail.",
+          "son": "zoe",
+          "condition": {
+            "joueurAvoueReveZoe": true,
+            "zoeConnaitContenuReve": {
+              "different": true
+            }
+          }
+        },
+        {
+          "personnage": "zoe",
+          "texte": "Tu m'en as déjà parlé au sujet de sa sœur. Je t'écoute.",
+          "son": "zoe",
+          "condition": {
+            "variable": "zoeConnaitContenuReve",
+            "operateur": "===",
+            "valeur": true
+          }
+        },
+        {
+          "personnage": "joueur",
+          "texte": "Je l'ai suivie. Elle disait qu'elle avait été adoptée après avoir perdu ses parents, et que sa sœur avait été adoptée elle aussi. Elle ne voulait pas qu'on la résume à son passé.",
+          "condition": {
+            "variable": "brancheReveEva",
+            "operateur": "===",
+            "valeur": "suivre"
+          }
+        },
+        {
+          "personnage": "joueur",
+          "texte": "Elle parlait de quelques souvenirs, de voix, d'une odeur, d'une chanson. Et elle disait vouloir protéger sa famille, sa sœur et ses amis.",
+          "condition": {
+            "variable": "brancheReveEva",
+            "operateur": "===",
+            "valeur": "suivre"
+          }
+        },
+        {
+          "personnage": "joueur",
+          "texte": "J'ai refusé de la suivre. Elle évoquait une famille avant la sienne, une fille plus jeune dans la même maison, des chemins différents. Elle ne répondait clairement ni sur l'adoption ni sur leur lien.",
+          "condition": {
+            "variable": "brancheReveEva",
+            "operateur": "===",
+            "valeur": "refuser"
+          }
+        },
+        {
+          "personnage": "joueur",
+          "texte": "Elle parlait d'un regard qui change, de peurs qui pourraient devenir celles des autres. Je ne savais pas quoi en comprendre.",
+          "condition": {
+            "variable": "brancheReveEva",
+            "operateur": "===",
+            "valeur": "refuser"
+          }
+        },
+        {
+          "personnage": "joueur",
+          "texte": "L'adoption, le fait qu'elle était orpheline et l'histoire de sa sœur, Zoé me les a confirmés au téléphone. Les détails du rêve, c'est autre chose."
+        },
+        {
+          "personnage": "zoe",
+          "texte": "Oui. Je t'ai parlé de faits concernant sa famille et de ce que je connaissais d'elle. Je ne connais pas ses souvenirs précis de sa famille biologique."
+        },
+        {
+          "personnage": "zoe",
+          "texte": "La phrase que tu as rapportée sur sa sœur ressemblait à quelque chose qu'Eva m'avait dit. Ça ne confirme pas tout le reste du rêve.",
+          "condition": {
+            "brancheReveEva": "suivre",
+            "zoeConnaitContenuReve": true
+          }
+        },
+        {
+          "personnage": "zoe",
+          "texte": "Et les réponses sur sa famille sont venues pendant notre appel. Tu ne les avais pas reçues clairement dans le rêve.",
+          "condition": {
+            "variable": "brancheReveEva",
+            "operateur": "===",
+            "valeur": "refuser"
+          }
+        },
+        {
+          "personnage": "bryan",
+          "son": "bryan",
+          "variantesConfiance": {
+            "negative": "Je veux bien t'écouter, mais je ne vais pas chercher une explication à sa disparition dans ton rêve.",
+            "faible": "Je ne sais pas quoi en penser. On ne sait toujours pas ce qui lui est arrivé.",
+            "moyenne": "Ça a dû te secouer. Mais on doit garder nos souvenirs à part.",
+            "haute": "Merci de nous dire d'où ça vient. Si on mélange ce qu'on a vu et ce qu'on a rêvé, on n'aidera personne."
+          }
+        },
+        {
+          "personnage": "emelyne",
+          "texte": "On peut entendre ce que ça t'a fait sans le prendre pour une preuve.",
+          "son": "emelyne"
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Personne n'en tire de réponse sur la disparition. Le groupe revient à l'Eva que chacun a réellement connue."
+        }
+      ],
+      "choix": [
+        {
+          "texte": "Écouter leurs souvenirs",
+          "next": "choixConversations"
+        }
+      ]
+    },
+    "aborderBryan": {
+      "dialogues": [],
+      "choix": [],
+      "conditions": [
+        {
+          "si": {
+            "variable": "attitudeBryanChapitre12",
+            "operateur": "===",
+            "valeur": "treve"
+          },
+          "next": "evaSelonBryan"
+        },
+        {
+          "si": {
+            "variable": "attitudeBryanChapitre12",
+            "operateur": "===",
+            "valeur": "reserve"
+          },
+          "next": "evaSelonBryan"
+        },
+        {
+          "si": {
+            "variable": "attitudeBryanChapitre12",
+            "operateur": "===",
+            "valeur": "silence"
+          },
+          "next": "evaSelonBryan"
+        },
+        {
+          "si": {
+            "variable": "origineTemoignageBryanChapitre9",
+            "operateur": "===",
+            "valeur": "dispute"
+          },
+          "next": "tensionBryanParc"
+        },
+        {
+          "si": {
+            "variable": "bryanSuspectAuxYeuxJoueur",
+            "operateur": "===",
+            "valeur": true
+          },
+          "next": "tensionBryanParc"
+        },
+        {
+          "si": {
+            "variable": "confianceBryan",
+            "operateur": "<",
+            "valeur": 0
+          },
+          "next": "tensionBryanParc"
+        },
+        {
+          "si": {
+            "variable": "relationBryan",
+            "operateur": "<",
+            "valeur": 0
+          },
+          "next": "tensionBryanParc"
+        },
+        {
+          "si": {
+            "origineTemoignageBryanChapitre9": {
+              "different": "calme"
+            },
+            "tensionBryanChapitre5": true
+          },
+          "next": "tensionBryanParc"
+        },
+        {
+          "sinon": "evaSelonBryan"
+        }
+      ]
+    },
+    "tensionBryanParc": {
+      "dialogues": [
+        {
+          "personnage": "narrateur",
+          "texte": "Bryan se redresse quand {{nomJoueur}} se tourne vers lui."
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Les accusations de leur dernière dispute restent présentes entre eux.",
+          "condition": {
+            "variable": "origineTemoignageBryanChapitre9",
+            "operateur": "===",
+            "valeur": "dispute"
+          }
+        },
+        {
+          "personnage": "narrateur",
+          "texte": "Ses doutes sur Bryan n'ont pas disparu. Ils ne sont pourtant pas des preuves.",
+          "condition": {
+            "variable": "bryanSuspectAuxYeuxJoueur",
+            "operateur": "===",
+            "valeur": true
+          }
+        },
+        {
+          "personnage": "bryan",
+          "texte": "On va encore se prendre la tête ?",
+          "son": "bryan"
+        },
+        {
+          "personnage": "zoe",
+          "texte": "On est là pour parler d'Eva. Laissez-vous au moins le temps d'écouter.",
+          "son": "zoe"
+        }
+      ],
+      "choix": [
+        {
+          "texte": "Proposer une trêve pour écouter ses souvenirs",
+          "message": {
+            "personnage": "joueur",
+            "texte": "On n'a pas réglé tout le reste. Mais aujourd'hui, je voudrais t'écouter parler d'elle."
+          },
+          "effet": {
+            "attitudeBryanChapitre12": "treve",
+            "relationBryan": 1,
+            "confianceBryan": 1
+          },
+          "next": "evaSelonBryan"
+        },
+        {
+          "texte": "Dire que tu restes méfiant, mais que tu écouteras",
+          "message": {
+            "personnage": "joueur",
+            "texte": "J'ai encore du mal à te faire confiance. Ça ne m'empêche pas d'écouter ce que tu as à dire sur Eva."
+          },
+          "effet": {
+            "attitudeBryanChapitre12": "reserve",
+            "confianceBryan": -1
+          },
+          "next": "evaSelonBryan"
+        },
+        {
+          "texte": "Écouter sans répondre à la provocation",
+          "message": {
+            "personnage": "narrateur",
+            "texte": "{{nomJoueur}} retient sa réponse et lui laisse la parole."
+          },
+          "effet": {
+            "attitudeBryanChapitre12": "silence"
+          },
+          "next": "evaSelonBryan"
+        }
+      ],
+      "conditions": [
+        {
+          "si": {
+            "variable": "attitudeBryanChapitre12",
+            "operateur": "===",
+            "valeur": "treve"
+          },
+          "next": "evaSelonBryan"
+        },
+        {
+          "si": {
+            "variable": "attitudeBryanChapitre12",
+            "operateur": "===",
+            "valeur": "reserve"
+          },
+          "next": "evaSelonBryan"
+        },
+        {
+          "si": {
+            "variable": "attitudeBryanChapitre12",
+            "operateur": "===",
+            "valeur": "silence"
+          },
+          "next": "evaSelonBryan"
+        }
+      ]
+    }
+  }
+}

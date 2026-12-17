@@ -1,0 +1,2115 @@
+{
+    "titre":"Chapitre 11 - Ce que les  rêves savent",
+    "musique":"chapitre11_reve",
+    "volumeMusique":0.50,
+    "debut":"nuitApresDeposition",
+    "scenes":{
+        "nuitApresDeposition":{
+            "ambiance":"appartement_joueur_nuit",
+            "volumeAmbiance":0.85,
+            "dialogues":[
+                {
+                    "personnage":"narrateur",
+                    "texte":"La nuit suivant ta déposition, tu reste longtemps éveillé.",
+                    "fond":"chambre_joueur_reveiller"
+                },
+                {
+                    "personnage":"narrateur",
+                    "texte":"Les questions du lieutenant Morel tournent encore dans ton esprit."
+                },
+                {
+                    "personnage":"lieutenant Morel",
+                    "texte":"Pourquoi ne l'avez-vous pas raccompagnée ?",
+                    "son":"lieutenant morel",
+                    "volumeSon":0.30,
+                    "condition":{
+                        "variable":"soireeHorreurAcceptee",
+                        "operateur":"===",
+                        "valeur":true
+                    }
+                },
+                {
+                    "personnage":"lieutenant Morel",
+                    "texte":"À quel moment l'absence de nouvelles vous  a-t-elle inquiété ?",
+                    "son":"lieutenant morel",
+                    "volumeSon":0.30,
+                    "condition":{
+                        "variable":"soireeHorreurAcceptee",
+                        "operateur":"!==",
+                        "valeur":true
+                    }
+                },
+                {
+                    "personnage":"narrateur",
+                    "texte":"Tu réentend la promesse faite de vive voix par Eva : elle le préviendrait une fois rentrée. Ce souvenir ne se trouve pas dans tes SMS.",
+                    "condition":{
+                        "variable":"naturePromesseEvaDeposition",
+                        "operateur":"===",
+                        "valeur":"orale"
+                    }
+                },
+                {
+                    "personnage":"narrateur",
+                    "texte":"Eva : « On termine la  soirée. Je rentre bientôt. Je te ferais signe quand je serai chez moi. »",
+                    "condition":{
+                        "variable":"naturePromesseEvaDeposition",
+                        "operateur":"===",
+                        "valeur":"sms"
+                    }
+                },
+                {
+                    "personnage":"narrateur",
+                    "texte":"Il n'y avait pas de  premesse de message au retour. Tu ne veut pas en inventer pour donner un sens au silence.",
+                    "condition":{
+                        "variable":"naturePromesseEvaDeposition",
+                        "operateur":"===",
+                        "valeur":"aucune"
+                    }
+                },
+                {
+                    "personnage":"narrateur",
+                    "texte":"Tu as confié tes regrets au lieutenant Morel. Maintenant, chaque silence te donne l'impression d'avoir réagi trop tard.",
+                    "condition":{
+                        "variable":"culpabiliteDepostion",
+                        "operateur":">=",
+                        "valeur":3
+                    }
+                },
+                {
+                    "personnage":"narrateur",
+                    "texte":"Les reproches et les regrets de la veille pèsent encore, même après ta déposition.",
+                    "condition":{
+                        "culpabitiliteDeposition":{
+                            "max":2
+                        },
+                        "culpabiliteDispatitionEva":{
+                            "min":1
+                        }
+                    }
+                },
+                {
+                    "personnage":"narrateur",
+                    "texte":"Tu t'efforce de garder la limite que tu a posée au commissariat : ne pas avoir prévu l'inconcevable ne te rend pas responsable.",
+                    "condition":{
+                        "culpabitiliteDeposition":{
+                            "max":2
+                        },
+                        "culpabiliteDispatitionEva":{
+                            "max":0
+                        }
+                    }
+                },
+                {
+                    "personnage":"narrateur",
+                    "texte":"La distance d'Eva à la soirée te revient. Leur désaccord n'étit pas réglé, il ne prouvait pas qu'elle courant un danger.",
+                    "condition":{
+                        "soireeHorreurAcceptee":true,
+                        "evaReconcilliationchapitre7":false,
+                        "evaFroideApresChapitre6":true
+                    }
+                },
+                {
+                    "personnage":"narrateur",
+                    "texte":"A la soirée, Eva avait accepté de reprendre le dialogue. Pas d'effacer d'un coup ce qui les avait blessés.",
+                    "condition":{
+                        "soireeHorreurAcceptee":true,
+                        "evaReconcilliationchapitre7":true
+                    }
+                },
+                {
+                    "personnage":"narrateur",
+                    "texte":"Le SMS n'avait pas  effacé leur désaccord. Absent de la soirée, tu ne pouvais pas savoir comment Eva s'y était comportée.",
+                    "condition":{
+                        "soireeHorreurAcceptee":false,
+                        "evaFroideApresChapitre6":true
+                    }
+                },
+                {
+                    "personnage":"narrateur",
+                    "texte":"TU  a signalé tes incertitudes au lieutenant Les répéter ce dans ta tête ne transformera pas tes impressions en souvenirs précis.",
+                    "condition":{
+                        "variable":"temoignageJoueurIncertain",
+                        "operateur":"===",
+                        "valeur":true
+                    }
+                },
+                {
+                    "personnage":"narrateur",
+                    "texte":"Tu avais dit n'avoir rien remarqué d'alarmant sur le moment. Tu ne veux pas réécrire ce temoignage sous le poids de l'attente.",
+                    "condition":{
+                        "soireeHorreurAcceptee":true,
+                        "temoignageEvaSemblaitNormale":true
+                    }
+                },
+                {
+                    "personnage":"narrateur",
+                    "texte":"Les derniers échanges disponibles  ont été montrés à  la police. Ils n'ont apporté aucun nouveau message d'Eva.",
+                    "condition":{
+                        "variable":"dernieressageEvaCinfirmePolice",
+                        "operateur":"===",
+                        "valeur":true
+                    }
+                },
+                {
+                    "personnage":"narrateur",
+                    "texte":"Tu as transmis ce que Bryan ta raconté. C'est aux enquêteurs de le vérifier, pas à tes pensées de compléter les blanc.",
+                    "condition":{
+                        "variable":"temoignageBryanTransmis",
+                        "operateur":"===",
+                        "valeur":true
+                    }
+                },
+                {
+                    "personnage":"narrateur",
+                    "texte":"La direction de la grande avenue reste une indication rapportée par Bryan, pas un trajet qu'il aurait lui-même vu Eva suivre.",
+                    "condition":{
+                        "variable":"directionBranTransmisePolice",
+                        "operateur":"===",
+                        "valeur":true
+                    }
+                },
+                {
+                    "personnage":"narrateur",
+                    "texte":"Au commissariat, tu a entendu que les images de vidosureillance de la grande avenue avaient été récupérées. Tu ne les a pas vues. Personne ne ta confirmé qu'Eva y apparaissait."
+                }
+            ],
+            "choix":[
+                {
+                    "texte":"S'endormir",
+                    "message":{
+                        "personnage":"narrateur",
+                        "texte":"A force de lutter conte le  sommeil, tu finit par fermer les yeux."
+                    },
+                    "next":"reveEcole"
+                }
+            ],
+            "effet": {
+            "brancheReveEva": "",
+            "joueurAccepteReve": false,
+            "joueurResisteReve": false,
+            "revePromesseRegardEva": false,
+            "joueurReconnaitMeconnaitreEva": false,
+            "joueurTenteRetenirEvaReve": false,
+            "reveEvaNote": false,
+            "joueurCacheReveZoe": false,
+            "joueurAvoueReveZoe": false,
+            "zoeConnaitContenuReve": false,
+            "joueurDissimuleOrigineInformation": false,
+            "joueurAvoueCulpabiliteZoe": false
+        }
+    },
+    "reveEcole":{
+        "musique":"chapitre11_reve_calme",
+        "volumeMusique":0.50,
+        "fond":"couloir_reve",
+        "ambiance":"couloir",
+        "volumeAmbiance":0.85,
+        "dialogues":[
+            {
+                "personnage":"narrateur",
+                "texte":"Une lumière douce traverse les fenêtre de l'université.",
+                "galerie":"chap11CouloirReve"
+            },
+            {
+                "personnage":"narrateur",
+                "texte":"Zoé rit avec Bryan. Emelyne lit près d'une fenêtre."
+            },
+            {
+                "personnage":"eva",
+                "texte":"Tu dors encore ?",
+                "son":"eva",
+                "volumeSon":0.30,
+                "galerie":"chap11EvaReve"
+            },
+            {
+                "personnage":"joueur",
+                "texte":"Eva ?"
+            },
+            {
+                "personnage":"eva",
+                "texte":"Bah oui. Pourquoi tu me regarde comme ça ?"
+            }
+        ],
+        "choix":[
+            {
+                "texte":"Lui demander où elle était",
+                "message":{
+                    "personnage":"joueur",
+                    "texte":"Où étais-tu ? On te cherche partout."
+                },
+                "next":"evaCommeSiToutEtaitNormal"
+            },
+            {
+                "texte":"Vérifier si elle est réelle",
+                "message":{
+                    "personnage":"narrateur",
+                    "texte":"Tu tans la main vers Eva, puis t'arrête. Sa présence paraît trop simple pour petre vraie."
+                },
+                "next":"evaCommeSiToutEtaitNormal"
+            }
+        ]
+    },
+    "evaCommeSiToutEtaitNormal":{
+        "dialogues":[
+            {
+                "personnage":"joueur",
+                "texte":"Tu as  disparu."
+            },
+            {
+                "personnage":"eva",
+                "texte":"Je suis juste devant toi.",
+                "son":"eva",
+                "volumeSon":0.30
+            },
+            {
+                "personnage":"narrateur",
+                "texte":"Même dance têve tu sait qu'Eva n'est jamais rentrée."
+            },
+            {
+                "personnage":"eva",
+                "texte":"Viens. J'ai quelque chose à te montrer.",
+                "galerie":"chap11SuisMoi"
+            }
+        ],
+        "choix":[
+            {
+                "texte":"Suivre Eva",
+                "message":{
+                    "personnage":"narrateur",
+                    "texte":"Tu décides de suivre Eva."
+                },
+                "effet":{
+                    "brancheReveEva":"suivre",
+                    "joueurAccepteReve":true,
+                    "joueurResisteReve":false
+                },
+                "next":"brancheSuivreEva"
+            },
+            {
+                "texte":"Refuser de la suivre",
+                "message":{
+                    "personnage":"narrateur",
+                    "texte":"Tu décides de na pas suivre Eva."
+                },
+                "effet":{
+                    "brancheReveEva":"refuser",
+                    "joueurAccepteReve":false,
+                    "joueurResisteReve":true
+                },
+                "next":"brancheRefuserEva"
+            }
+        ]
+    },
+    "brancheSuivreEva":{
+        "dialogues":[
+            {
+                "personnage":"narrateur",
+                "texte":"Eva avance dans le couloir. A chaque porte franchie, le décor change."
+            },
+            {
+                "personnage":"narrateur",
+                "texte":"La cafétéria devient le parc, puis une rue que son esprit rattache au  départ d'Eva. Rien ne permet de si elle a réellement suivi ce chemin."
+            },
+            {
+                "personnage":"eva",
+                "texte":"Tu voulais comprendre qui je suis, non ?",
+                "son":"eva",
+                "volumeSon":0.30,
+                "fond":"rue_soire_disparition"
+            },
+            {
+                "personnage":"joueur",
+                "texte":"Je veux surtout comprendre où tu es."
+            },
+            {
+                "personnage":"eva",
+                "texte":"Ce n'est pas encore la  bonne question."
+            }
+        ],
+        "choix":[
+            {
+                "texte":"L'interroger sur sa famille",
+                "message":{
+                    "personnage":"joueur",
+                    "texte":"Christophe et sa  feme sont vraiment tes parents ?"
+                },
+                "next":"questionParentsClaire"
+            }
+        ]
+    },
+    "questionParentsClaire":{
+        "dialogues":[
+            {
+                "personnage":"eva",
+                "texte":"Oui. Mais ils ne sont pas  mes parents biologiques.",
+                "son":"eva",
+                "volumeSon":0.30
+            },
+            {
+                "personnage":"joueur",
+                "texte":"Tu as été adoptée ?"
+            },
+            {
+                "personnage":"eva",
+                "texte":"Après être debenue orpheline."
+            },
+            {
+                "personnage":"eva",
+                "texte":"J'étais encore petite quand ils m'ont accueillie."
+            },
+            {
+                "personnage":"eva",
+                "texte":"Pour moi, ce sont simplement mes parents"
+            },
+            {
+                "personnage":"systeme",
+                "texte":"Nouvelle information Eva.",
+                "son":"systeme",
+                "volumeSon":0.30
+            }
+        ],
+        "choix":[
+            {
+                "texte":"Lui demander si elle se souvient de sa famille biologique",
+                "message":{
+                    "personnage":"joueur",
+                    "texte":"Eva, tu as des souvenir de ta famille biologique ?"
+                },
+                "next":"souvenirsFamilleClaire"
+            }
+        ]
+    },
+    "souvenirsFamilleClaire":{
+        "dialogues":[
+            {
+                "personnage":"eva",
+                "texte":"J'ai quelques souvenirs.",
+                "son":"eva",
+                "volumeSon":0.30
+            },
+            {
+                "personnage":"eva",
+                "texte":"Des voix, une odeur, une chanson... mais rien de parfaitement net."
+            },
+            {
+                "personnage":"eva",
+                "texte":"pendant longtemps, jai eu peur d'oublier les personnes que j'avais perdues."
+            },
+            {
+                "personnage":"eva",
+                "texte":"Puis j'ai compris qu'aimer ma nouvelle famille ne supprimait pas l'ancienne."
+            },
+            {
+                "personnage":"systeme",
+                "texte":"Nouvelle information Eva.",
+                "son":"systeme",
+                "volumeSon":0.30
+            }
+        ],
+        "choix":[
+            {
+                "texte":"Lui demander si elle a une soeur",
+                "message":{
+                    "personnage":"joueur",
+                    "texte":"Tu as une soeur ?"
+                },
+                "next":"questionSoeurClaire"
+            }
+        ]
+    },
+    "questionSoeurClaire":{
+        "dialogues":[
+            {
+                "personnage":"eva",
+                "texte":"Oui. Elle aussi a été adoptée par Christophe et sa femme.",
+                "son":"eva",
+                "volumeSon":0.30
+            },
+            {
+                "personnage":"joueur",
+                "texte":"Vous n'avez aucun lien de sang."
+            },
+            {
+                "personnage":"eva",
+                "texte":"Non, aucun lien biologique."
+            },
+            {
+                "personnage":"eva",
+                "texte":"Je n'ai jamais eu besoin de partager son sang pour la considérer comme ma soeur."
+            },
+            {
+                "personnage":"eva",
+                "texte":"Je voulais être pour elle la personne que j'aurais aimé avoir quand j'ai tout perdu."
+            },
+            {
+                "personnage":"systeme",
+                "texte":"Nouvelle information Eva.",
+                "son":"systeme",
+                "volumeSon":0.30
+            }
+        ],
+        "choix":[
+            {
+                "texte":"Demander pourquoi elle n'en parle jamais.",
+                "message":{
+                    "personnage":"joueur",
+                    "texte":"Pourquoi tu ne m'as jamais parler de tout ça ?"
+                },
+                "next":"questionSecretsClaire"
+            }
+        ]
+    },
+    "questionSecretsClaire":{
+        "dialogues":[
+            {
+                "personnage":"eva",
+                "texte":"Parce que je ne voulais pas être seulement la fille orpheline ou adoptée.",
+                "son":"eva",
+                "volumeSon":0.30
+            },
+            {
+                "personnage":"eva",
+                "texte":"Les gens changent parfois de regard quand ils connaissent certaines blessures."
+            },
+            {
+                "personnage":"eva",
+                "texte":"Je voulais que tu me voies d'abord comme Eva."
+            },
+            {
+                "personnage":"eva",
+                "texte":"Pas comme une histoire triste qu'il faudrait réparer."
+            },
+            {
+                "personnage":"systeme",
+                "texte":"Nouvelle information Eva.",
+                "son":"systeme",
+                "volumeSon":0.30
+            }
+        ],
+        "choix":[
+            {
+                "texte":"Dire que ton regard n'aurait pas changé",
+                "message":{
+                    "personnage":"joueur",
+                    "texte":"Mon regard n'aurait pas changé. Tu serais restée Eva."
+                },
+                "effet":{
+                    "revePromesseRegardEva":true,
+                    "culpabiliteReve":1
+                },
+                "next":"questionProtectionClaire"
+            },
+            {
+                "texte":"Reconnaître que tu ne la connaissais pas vraiment",
+                "message":{
+                    "personnage":"joueur",
+                    "texte":"Je croyais te connaître. Il y a beaucoup de chose que je ne savais pas."
+                },
+                "effet":{
+                    "joueurReconnaitMeconnaitreEva":true,
+                    "culpabiliteReve":2
+                },
+                "next":"questionProtectionClaire"
+            }
+        ]
+    },
+    "questionProtectionClaire":{
+        "dialogues":[
+            {
+                "personnage":"joueur",
+                "texte":"Qu'est-ce que tu cherchais toujours à te protéger ?"
+            },
+            {
+                "personnage":"eva",
+                "texte":"Ma famille. Ma soeur. Mes amis.",
+                "son":"eva",
+                "volumeSon":0.30
+            },
+            {
+                "personnage":"eva",
+                "texte":"Quand on a déjà perdu des  personnes, on peut croire que parler de ses problème attire le malheur sur les autres."
+            },
+            {
+                "personnage":"eva",
+                "texte":"Alors je gardais certaines choses pour moi."
+            },
+            {
+                "personnage":"joueur",
+                "texte":"Même quand tu avais peur ?"
+            },
+            {
+                "personnage":"eva",
+                "texte":"Surtout quand j'avais peur."
+            }
+        ],
+        "choix":[
+            {
+                "texte":"Lui demander ce qui lui est arrivé",
+                "message":{
+                    "personnage":"joueur",
+                    "texte":"Alors dis-moi ce qui t'est arrivé après  la  soirée."
+                },
+                "next":"questionDisparitionClaire"
+            }
+        ]
+    },
+    "questionDisparitionClaire":{
+        "dialogues":[
+            {
+                "personnage":"eva",
+                "texte":"Tu n'es pas venu ici pour cette réponse.",
+                "son":"eva",
+                "volumeSon":0.30
+            },
+            {
+                "personnage":"joueur",
+                "texte":"Tou le monde te cherche."
+            },
+            {
+                "personnage":"eva",
+                "texte":"Tu cherches une réponse que ton esprit ne possède pas."
+            },
+            {
+                "personnage":"eva",
+                "texte":"Mais il possède déjà des choses que tu n'avais jamais  pris le temps d'écouter."
+            }
+        ],
+        "choix":[
+            {
+                "texte":"Demander si elle va revenir",
+                "message":{
+                    "personnage":"joueur",
+                    "texte":"Est-ce que tu va revenir ?"
+                },
+                "next":"finReveQuestionRetour"
+            }
+        ]
+    },
+    "brancheRefuserEva":{
+        "musique":"chapitre11_reve_inquietant",
+        "volumeMusique":0.50,
+        "ambiance":"couloir",
+        "volumeAmbiance":0.85,
+        "fond":"couloir_reve",
+        "dialogues":[
+            {
+                "personnage":"eva",
+                "texte":"Tu as toujours besoin d'être certain avant d'avancer ?",
+                "son":"eva",
+                "volumeSon":0.30
+            },
+            {
+                "personnage":"joueur",
+                "texte":"Je sais que tu as disparu. Tout ça n'est pas réel."
+            },
+            {
+                "personnage":"eva",
+                "texte":"Alors pourquoi me poses-tu des questions ?"
+            },
+            {
+                "personnage":"narrateur",
+                "texte":"Le couloir se vide les visages autour d'eux deviennent flous.",
+                "galerie":"chap11BrancheInquietant",
+                "fond":"couloir_reve_inquietent"
+            },
+            {
+                "personnage":"eva",
+                "texte":"Tu peux rester ici. Mais les réponses ne seront pas plus simples."
+            }
+        ],
+        "choix":[
+            {
+                "texte":"L'interroger sur sa famille",
+                "message":{
+                    "personnage":"joueur",
+                    "texte":"Christophe et sa  feme sont vraiment tes parents ?"
+                },
+                "next":"questionParentsFloue"
+            }
+        ]
+    },
+    "questionParentsFloue":{
+        "dialogues":[
+            {
+                "personnage":"eva",
+                "texte":"Ils sont seux qui m'on élevée.",
+                "son":"eva",
+                "volumeSon":0.30
+            },
+            {
+                "personnage":"joueur",
+                "texte":"Ils t'ont adoptée ?"
+            },
+            {
+                "personnage":"eva",
+                "texte":"Tu cherches le nom qu'on donne à une famille. Moi, je me souviens d'une maison où l'on m'attendait."
+            },
+            {
+                "personnage":"joueur",
+                "texte":"Tu étais orpheline ?"
+            },
+            {
+                "personnage":"eva",
+                "texte":"Il y a eu une famille avant eux. Puis il y a eu le silence."
+            }
+        ],
+        "choix":[
+            {
+                "texte":"Insister sur ses souvenir de famille",
+                "message":{
+                    "personnage":"joueur",
+                    "texte":"Tu te souviens de tes parents biologiques ?"
+                },
+                "next":"souvenirsFamilleFloue"
+            }
+        ]
+    },
+    "souvenirsFamilleFloue":{
+        "dialogues":[
+            {
+                "personnage":"eva",
+                "texte":"D'une chanson.",
+                "son":"eva",
+                "volumeSon":0.30
+            },
+            {
+                "personnage":"eva",
+                "texte":"D'ine porte qui se referme."
+            },
+            {
+                "personnage":"eva",
+                "texte":"Peut-être d'une main."
+            },
+            {
+                "personnage":"eva",
+                "texte":"Les souvenirs changent quand on les regarde trop longtemps."
+            }
+        ],
+        "choix":[
+            {
+                "texte":"Lui demander si elle a une soeur",
+                "message":{
+                    "personnage":"joueur",
+                    "texte":"Tu as une soeur ?"
+                },
+                "next":"questionSoeurFloue"
+            }
+        ]
+    },
+    "questionSoeurFloue":{
+        "dialogues":[
+            {
+                "personnage":"eva",
+                "texte":"Une fille plus jene vit avec eux.",
+                "son":"eva",
+                "volumeSon":0.30
+            },
+            {
+                "personnage":"joueur",
+                "texte":"Tu la considères comme ta soeur ?"
+            },
+            {
+                "personnage":"eva",
+                "texte":"Elle m'appelle comme une soeur."
+            },
+            {
+                "personnage":"joueur",
+                "texte":"Vous avez été adoptées toutes les deux ?"
+            },
+            {
+                "personnage":"eva",
+                "texte":"Nous sommes arrivées par des chemins différents dans la même maison."
+            },
+            {
+                "personnage":"joueur",
+                "texte":"Et vous avez un lien biologique ?"
+            },
+            {
+                "personnage":"eva",
+                "texte":"Tu ne trouveras pas notre lien en comparent nos visages."
+            }
+        ],
+        "choix":[
+            {
+                "texte":"Demander pourquoi elle cachait tout cela",
+                "message":{
+                    "personnage":"joueur",
+                    "texte":"Pourquoi tu ne m'as jamais parler de ton passé ?"
+                },
+                "next":"questionSecretsFloue"
+            }
+        ]
+    },
+    "questionSecretsFloue":{
+        "dialogues":[
+            {
+                "personnage":"eva",
+                "texte":"Peut-être que tu ne l'as jamais demandé.",
+                "son":"eva",
+                "volumeSon":0.30
+            },
+            {
+                "personnage":"joueur",
+                "texte":"J'aurais écouté."
+            },
+            {
+                "personnage":"eva",
+                "texte":"écouter n'empêche pas toujours le regard de changer."
+            },
+            {
+                "personnage":"eva",
+                "texte":"Je préférais être une personne avant de devenir une explication."
+            }
+        ],
+        "choix":[
+            {
+                "texte":"Dire qu'elle aurait pu te faire confiance",
+                "message":{
+                    "personnage":"joueur",
+                    "texte":"Tu aurais pu me faire confiance."
+                },
+                "effet":{
+                    "culpabiliteReve":2
+                },
+                "next":"QuestionProtectionFloue"
+            },
+            {
+                "texte":"Reconnaître que tu ne sais pas comment tu aurais réagi",
+                "message":{
+                    "personnage":"joueur",
+                    "texte":"Tu as raison. Je ne sais pas comment j'aurais réagi."
+                },
+                "effet":{
+                    "joueurReconnaitMeconnaitreEva":true,
+                    "culpabiliteReve":1
+                },
+                "next":"QuestionProtectionFloue"
+            }
+        ]
+    },
+    "questionProtectionFloue":{
+        "dialogues":[
+            {
+                "personnage":"joueur",
+                "texte":"Qui voulais-tu protéger ? Ta famille ? Ta soeur ? Tes amis ?"
+            },
+            {
+                "personnage":"eva",
+                "texte":"Ceux qui seraient encore là après moi.",
+                "son":"eva",
+                "volumeSon":0.30
+            },
+            {
+                "personnage":"narrateur",
+                "texte":"Le couloir étouffe le dernier mot. Eva ne précise pas ce qu'elle voulait dire."
+            },
+            {
+                "personnage":"joueur",
+                "texte":"Tu avais peur ? De quoi ?"
+            },
+            {
+                "personnage":"eva",
+                "texte":"Je gardais certaines peurs parce qu'elles auraient pu devenir celles des autres."
+            },
+            {
+                "personnage":"narrateur",
+                "texte":"Eva détourne les yeux. Aucun nom, aucune explication ne vient complèter sa réponse."
+            }
+        ],
+        "choix":[
+            {
+                "texte":"Lui demander ce qui lui est arrivé",
+                "message":{
+                    "personnage":"joueur",
+                    "texte":"Qu'est-ce qui t'est arrivé après la soirée ?"
+                },
+                "next":"questionDisparitionFloue"
+            }
+        ]
+    },
+    "questionDisparitionFloue":{
+        "dialogues":[
+            {
+                "personnage":"eva",
+                "texte":"Tu connais le début.",
+                "son":"eva",
+                "volumeSon":0.30
+            },
+            {
+                "personnage":"joueur",
+                "texte":"Je veux connaître la suite."
+            },
+            {
+                "personnage":"eva",
+                "texte":"Ton esprit ne peut pas enventer une vérité qu'il n'a jamais reçue."
+            },
+            {
+                "personnage":"eva",
+                "texte":"Il peut seulement transformer les morceaux que tu as oubliés."
+            }
+        ],
+        "choix":[
+            {
+                "texte":"Demander si elle va revenir",
+                "message":{
+                    "personnage":"joueur",
+                    "texte":"Est-ce que tu vas revenir ?"
+                },
+                "next":"finReveQuestionRetour"
+            }
+        ]
+    },
+    "finReveQuestionRetour":{
+        "dialogues":[
+            {
+                "personnage":"narrateur",
+                "texte":"Pour la première fois, Eva ne répond pas."
+            },
+            {
+                "personnage":"joueur",
+                "texte":"Eva, répond-moi."
+            },
+            {
+                "personnage":"eva",
+                "texte":"Réveille-toi",
+                "son":"eva",
+                "volumeSon":0.30
+            }
+        ],
+        "choix":[
+            {
+                "texte":"Tenter de la retenir",
+                "message":{
+                    "personnage":"narrateur",
+                    "texte":"Tu tante de retenir Eva, en vain."
+                },
+                "effet":{
+                    "joueurTenteRetenirEvaReve":true,
+                    "culpabiliteReve":2
+                },
+                "next":"reveCulpabillite"
+            },
+            {
+                "texte":"Fermer les yeux",
+                "message":{
+                    "personnage":"narrateur",
+                    "texte":"Tu ferme les yeux."
+                },
+                "next":"reveCulpabillite"
+            }
+        ]
+    },
+    "reveCulpabillite":{
+        "musique":"chapitre11_cauchemar",
+        "volumeMusique":0.50,
+        "dialogues":[
+            {
+                "personnage":"narrateur",
+                "texte":"Le couloir disparaît.",
+                "condition":{
+                    "variable":"brancheReveEva",
+                    "operateur":"===",
+                    "valeur":"refuser"
+                }
+            },
+            {
+                "personnage":"narrateur",
+                "texte":"La rue dérobe sous leur pas.",
+                "condition":{
+                    "variable":"brancheReveEva",
+                    "operateur":"===",
+                    "valeur":"suivre"
+                }
+            },
+            {
+                "personnage":"narrateur",
+                "texte":"Tu te retrouve devant la maison de Zoé, la nuit de la disparition.",
+                "fond":"devant_maison_zoe_reve",
+                "condition":{
+                    "variable":"soireeHorreurAcceptee",
+                    "operateur":"===",
+                    "valeur":true
+                }
+            },
+            {
+                "personnage":"narrateur",
+                "texte":"Tu te retrouve devant la maison de Zoé. Pourtant, tu n'étais pas à cette soirée : le rêve te fabrique une place dans un départ auquel tu n'a pas assisté.",
+                "fond":"devant_maison_zoe_reve",
+                "condition":{
+                    "variable":"soireeHorreurAcceptee",
+                    "operateur":"!==",
+                    "valeur":true
+                }
+            },
+            {
+                "personnage":"narrateur",
+                "texte":"Au-delà de la maison, la rue n'est plus un souvenir fiable. Ton esprit remplit l'obscurité avex ce qu'il redoute."
+            },
+            {
+                "personnage":"narrateur",
+                "texte":"Eva marche seule au bout de la rue.",
+                "fond":"retour_eva_soire_disparition"
+            },
+            {
+                "personnage":"joueur",
+                "texte":"Eva ! Attends !"
+            },
+            {
+                "personnage":"narrateur",
+                "texte":"Tu essaie de courir, mais la distance ne diminue jamais."
+            },
+            {
+                "personnage":"eva",
+                "texte":"Pourquoi tu ne m'as pas raccompagnée ?",
+                "son":"eva",
+                "volumeSon":0.30,
+                "condition":{
+                    "variable":"soireeHorreurAcceptee",
+                    "operateur":"===",
+                    "valeur":true
+                }
+            },
+            {
+                "personnage":"eva",
+                "texte":"Pouquoi tu n'as pas cherché des nouvelles plus tôt ?",
+                "son":"eva",
+                "volumeSon":0.30,
+                "condition":{
+                    "variable":"soireeHorreurAcceptee",
+                    "operateur":"!==",
+                    "valeur":true
+                }
+            },
+            {
+                "personnage":"joueur",
+                "texte":"Je ne savais pas."
+            },
+            {
+                "personnage":"narrateur",
+                "texte":"Tu retrouve les regrets que tu as confiés au lieutenant. Le cauchemar les transforme en une accusation prononcée par Eva.",
+                "condition":{
+                    "variable":"culpabiliteDepostion",
+                    "operateur":">=",
+                    "valeur":3
+                }
+            },
+            {
+                "personnage":"narrateur",
+                "texte":"Les reproches de la veille se  glissent dans  la voix d'Eva, même si tu as essayé de les tenir à distance au commissariat.",
+                "condition":{
+                    "culpabitiliteDeposition":{
+                        "max":2
+                    },
+                    "culpabiliteDispatitionEva":{
+                        "min":1
+                    }
+                }
+            },
+            {
+                "personnage":"narrateur",
+                "texte":"Tu avais refusé de te condamner sans savoir. Dans le rêve, cette limite devient difficile à tenir.",
+                "condition":{
+                    "culpabitiliteDeposition":{
+                        "max":2
+                    },
+                    "culpabiliteDispatitionEva":{
+                        "max":0
+                    }
+                }
+            },
+            {
+                "personnage":"narrateur",
+                "texte":"Tu cherche le visage d'Eva quand elle avait accepté de te reparler. Le rêve n'en garde qu'une silouette qui s'éloigne.",
+                "condition":{
+                    "soireeHorreurAcceptee":true,
+                    "evaReconcilliationchapitre7":true
+                }
+            },
+            {
+                "personnage":"narrateur",
+                "texte":"Le froid entre toi et Eva semble devenir toute la longueur de la rue. Tu confond un instant vos désaccord avec ce que tu n'as pas empêcher.",
+                "condition":{
+                    "soireeHorreurAcceptee":true,
+                    "evaFroideApresChapitre6":true,
+                    "evaReconcilliationchapitre7":false
+                }
+            },
+            {
+                "personnage":"narrateur",
+                "texte":"Leur désaccord revient avec les mots du SMS. Il n'y avait pas eu de réconciliation à la soirée : tu n'y étais pas.",
+                "condition":{
+                    "soireeHorreurAcceptee":false,
+                    "evaFroideApresChapitre6":true
+                }
+            },
+            {
+                "personnage":"narrateur",
+                "texte":"La promesse orale d'Eva résonne sans que tu puisse retrouver le son exact de sa voix. Le rêve la répète comme une phrase qu'il faudrait enfin achever.",
+                "condition":{
+                    "variable":"naturePromesseEvaDeposition",
+                    "operateur":"===",
+                    "valeur":"orale"
+                }
+            },
+            {
+                "personnage":"systeme",
+                "texte":"« Je te ferai signe quand je serai chez moi. » Les mots du SMS flottent devant toi, mais aucun nouveau message n'arrive.",
+                "condition":{
+                    "variable":"naturePromesseEvaDeposition",
+                    "operateur":"===",
+                    "valeur":"sms"
+                }
+            },
+            {
+                "personnage":"narrateur",
+                "texte":"Tu cherche une promesse à laquelle te raccrocher, puis te souvient que qu'ils n'avaient convenu d'aucun message au retour d'Eva.",
+                "condition":{
+                    "variable":"naturePromesseEvaDeposition",
+                    "operateur":"===",
+                    "valeur":"aucune"
+                }
+            },
+            {
+                "personnage":"eva",
+                "texte":"Pourquoi tu n'as pas compris que j'avais peur ?"
+            },
+            {
+                "personnage":"joueur",
+                "texte":"Tu ne m'as rien dit."
+            },
+            {
+                "personnage":"eva",
+                "texte":"Tu aurais dû savoir.",
+                "condition":{
+                    "variable":"culpabiliteReve",
+                    "operateur":">=",
+                    "valeur":3
+                }
+            },
+            {
+                "personnage":"narrateur",
+                "texte":"Plus tu cherche à retenir Eva, plus la voix devient accusatrice. Elle ne t'apporte pourtant aucun fait nouveau.",
+                "condition":{
+                    "variable":"culpabiliteReve",
+                    "operateur":">=",
+                    "valeur":3
+                }
+            },
+            {
+                "personnage":"eva",
+                "texte":"Tu voudrais avoir su.",
+                "condition":{
+                    "variable":"culpabiliteReve",
+                    "operateur":"<=",
+                    "valeur":2
+                }
+            },
+            {
+                "personnage":"joueur",
+                "texte":"Vouloir savoir ne veut pas dire que je pouvais deviner.",
+                "condition":{
+                    "variable":"culpabiliteReve",
+                    "operateur":"<=",
+                    "valeur":2
+                }
+            },
+            {
+                "personnage":"narrateur",
+                "texte":"Les fenêtres deviennent des rectangles noirs, comme des écrans éteints. Tu panse aux caméras de la grande avenue, mais aucune image ne se forme : tu n'a jamais vu leurs enregistrements."
+            },
+            {
+                "personnage":"narrateur",
+                "texte":"Tu n'entend plus une réponse d'Eva. Tu entend ses propres questions, reprises par le cauchemar."
+            }
+        ],
+        "choix":[
+            {
+                "texte":"Crier son nom",
+                "message":{
+                    "personnage":"joueur",
+                    "texte":"EVA !"
+                },
+                "next":"reveilSursaut"
+            }
+        ]
+    },
+    "reveilSursaut":{
+        "musique":"chapitre11_reveil",
+        "volumeMusique":0.50,
+        "fond":"chambre_joueur_reveille_sursaut",
+        "dialogues":[
+            {
+                "personnage":"narrateur",
+                "texte":"Tu te réveille en sursaut."
+            },
+            {
+                "personnage":"narrateur",
+                "texte":"T'a chanbre est plongée dans le noir."
+            },
+            {
+                "personnage":"narrateur",
+                "texte":"Ton coeur bat trop vite."
+            },
+            {
+                "personnage":"systeme",
+                "texte":"Aucun nouveau message."
+            },
+            {
+                "personnage":"joueur",
+                "texte":"Pourquoi est-ce que j'ai rêvé de choses que je ne connaissais pas ?",
+                "condition":{
+                    "variable":"brancheReveEva",
+                    "operateur":"===",
+                    "valeur":"suivre"
+                }
+            },
+            {
+                "personnage":"joueur",
+                "texte":"Pourquoi est-ce que ce rêve me laisse autant de questions sur sa famille ?",
+                "condition":{
+                    "variable":"brancheReveEva",
+                    "operateur":"===",
+                    "valeur":"refuser"
+                }
+            },
+            {
+                "personnage":"narrateur",
+                "texte":"Tu regarde autour de toi jusqu'à reconnaître ta chambre. La voix du cauchemar n'était ni un témoignage ni une réponse sur la disparition d'Eva."
+            }
+        ],
+        "choix":[
+            {
+                "texte":"Appeler Zoé",
+                "message":{
+                    "personnage":"narrateur",
+                    "texte":"Tu prand ton téléphone et décide d'appeler Zoé.",
+                    "fond":"joueur_prend_telephone"
+                },
+                "next":"appelZoeNuit"
+            },
+            {
+                "texte":"Noter les éléments du rêve avant d'appeler",
+                "message":{
+                    "personnage":"narrateur",
+                    "texte":"Tu ouvre tes notes avant que les mots du rêve ne se mélangent à tes souvenirs."
+                },
+                "effet":{
+                    "reveEvaNote":true
+                },
+                "next":"notesAvantAppel"
+            }
+        ]
+    },
+    "notesAvantAppel":{
+        "dialogues":[
+            {
+                "personnage":"narrateur",
+                "texte":"Tu écris « Rêve — avant l'appel » en tête de page."
+            },
+            {
+                "personnage":"systeme",
+                "texte":"Dans le rêve, Eva dit avoir été adoptée après être devenue orpheline, alors qu'elle était petite. Christophe et sa femme sont ses parents, sans être ses parents biologiques.",
+                "condition":{
+                    "variable":"brancheReveEva",
+                    "operateur":"===",
+                    "valeur":"suivre"
+                }
+            },
+            {
+                "personnage":"systeme",
+                "texte":"Souvenir racontés dans le rêve : des voix, une odeur, une chanson, rien de parfaitement net. Peur d'oublier les personnes perdues , aimer sa nouvelle famille n'efface pas l'ancienne.",
+                "condition":{
+                    "variable":"brancheReveEva",
+                    "operateur":"===",
+                    "valeur":"suivre"
+                }
+            },
+            {
+                "personnage":"systeme",
+                "texte":"Sa soeur aurait été adoptée par Christiphe et sa femme, sans lien biologique avec Eva. « Je voulais être pour elle la personne que j'aurais aimé avoir quand j'ai tout perdu. »",
+                "condition":{
+                    "variable":"brancheReveEva",
+                    "operateur":"===",
+                    "valeur":"suivre"
+                }
+            },
+            {
+                "personnage":"systeme",
+                "texte":"Elle ne voulait pas être réduite à son adoption ni à une histoire triste. Elle voulait protéger sa famille, sa soeur et ses amis, en gardant ses problèmes et sa peur pour elle.",
+                "condition":{
+                    "variable":"brancheReveEva",
+                    "operateur":"===",
+                    "valeur":"suivre"
+                }
+            },
+            {
+                "personnage":"systeme",
+                "texte":"Christophe et sa femme l'ont élevée. adoption ? Orpheline ? Eva a parlé d'une famille avant eux, puis du silence, sans répondre clairement.",
+                "condition":{
+                    "variable":"brancheReveEva",
+                    "operateur":"===",
+                    "valeur":"refuser"
+                }
+            },
+            {
+                "personnage":"systeme",
+                "texte":"Souvenirs flous : une chanson, une porte que se fere, peut-être une main. Impossible de savoir ce que ces images désignent.",
+                "condition":{
+                    "variable":"brancheReveEva",
+                    "operateur":"===",
+                    "valeur":"refuser"
+                }
+            },
+            {
+                "personnage":"systeme",
+                "texte":"Une gille plus jeune dans la même maison, appelée comme une soeur. Adoption des deux ? Lien biologique ? Des chemins différents, aucun oui ni non.",
+                "condition":{
+                    "variable":"brancheReveEva",
+                    "operateur":"===",
+                    "valeur":"refuser"
+                }
+            },
+            {
+                "personnage":"systeme",
+                "texte":"Secrets : le regard qui change, une personne avant une explication. Protection : sa famille, sa soeur, ses amis ? Peur : des peurs qui pourraient devenir celles des autress. Pas de précisions.",
+                "condition":{
+                    "variable":"brancheReveEva",
+                    "operateur":"===",
+                    "valeur":"refuser"
+                }
+            },
+            {
+                "personnage":"narrateur",
+                "texte":"Tu ne note aucun lieu où chercher Eva. La rue et les écrans appartenaient au cauchemar , ils ne t(on rien appris sur les images de vidéosurveillance."
+            }
+        ],
+        "choix":[
+            {
+                "texte":"Appeler Zoé pour vérifier",
+                "message":{
+                    "personnage":"narrateur",
+                    "texte":"Tu garde tes notes ouvertes et appelle Zoé.",
+                    "fond":"joueur_prend_telephone"
+                },
+                "next":"appelZoeNuit"
+            }
+        ]
+    },
+    "appelZoeNuit":{
+        "dialogues":[
+            {
+                "personnage":"systeme",
+                "texte":"Appel en cours Zoé",
+                "fond":"appel_zoe"
+            },
+            {
+                "personnage":"zoe",
+                "texte":"Allô ? {{nomJoueur}} ? Il est tard.... Qu'est-ce qui se passe ?",
+                "son":"zoe",
+                "volumeSon":0.30
+            },
+            {
+                "personnage":"joueur",
+                "texte":"Désolé. J'avais besoin de te poser quelques questions sur Eva."
+            }
+        ],
+        "choix":[
+            {
+                "texte":"Rester vague sur le rêve",
+                "message":{
+                    "personnage":"narrateur",
+                    "texte":"Tu garde pour toi l'existance du rêve et te concentre sur tes questions."
+                },
+                "effet":{
+                    "joueurCacheReveZoe":true,
+                    "confianceZoe":-1,
+                    "joueurAvoueReveZoe":false
+                },
+                "next":"questionZoeAdoption"
+            },
+            {
+                "texte":"Dire que tu as fait un rêve étrange",
+                "message":{
+                    "personnage":"joueur",
+                    "texte":"J'ai fait un rêve étrange, avec Eva. ça m'a réveillé."
+                },
+                "effet":{
+                    "joueurAvoueReveZoe":true,
+                    "confianceZoe":1,
+                    "joueurCacheReveZoe":false
+                },
+                "next":"reactionZoeReve"
+            }
+        ]
+    },
+    "reactionZoeReve":{
+        "dialogues":[
+            {
+                "personnage":"zoe",
+                "texte":"Un rêve ?",
+                "son":"zoe",
+                "volumeSon":0.30
+            },
+            {
+                "personnage":"joueur",
+                "texte":"Elle me parlait de sa famille et de ce qu'elle gardait pour elle. Ses réponses était très précises, mais je sais que ça reste une rêve.",
+                "condition":{
+                    "variable":"brancheReveEva",
+                    "operateur":"===",
+                    "valeur":"suivre"
+                }
+            },
+            {
+                "personnage":"joueur",
+                "texte":"Je lui posais des questions sur sa famille et ses secrets. Elle répondait à côté. Je ne sais pas ce que je dois en panser.",
+                "condition":{
+                    "variable":"brancheReveEva",
+                    "operateur":"===",
+                    "valeur":"refuser"
+                }
+            },
+            {
+                "personnage":"joueur",
+                "texte":"Je préfère ne pas tout raconter pour l'instant."
+            },
+            {
+                "personnage":"zoe",
+                "variantesConfiance":{
+                    "negative":"D'accord. Pose tes questions.",
+                    "faible":"Très bien... mais tu me fais un peu peur.",
+                    "moyenne":"Je comprends. Demande-moi ce que tu veux vérifier.",
+                    "haute":"Je ne vais pas te forcer à en parler. Dis-moi seulement ce dont tu as besoin."
+                }
+            }
+        ],
+        "choix":[
+            {
+                "texte":"Vérifier ce que Zoé sait de la famille d'Eva.",
+                "message":{
+                    "personnage":"joueur",
+                    "texte":"J'aimerais savoir se que tu sais sur la famille d'Eva."
+                },
+                "next":"questionZoeAdoption"
+            }
+        ]
+    },
+    "questionZoeAdoption":{
+        "dialogues":[
+            {
+                "personnage":"joueur",
+                "texte":"Eva a toujours vécu avec Christophe et sa femme."
+            },
+            {
+                "personnage":"zoe",
+                "texte":"Non.",
+                "son":"zoe",
+                "volumeSon":0.30
+            },
+            {
+                "personnage":"zoe",
+                "texte":"Il l'ont adoptée quand elle était petite."
+            },
+            {
+                "personnage":"joueur",
+                "texte":"Parce qu'elle était orpheline ?",
+                "condition":{
+                    "variable":"brancheReveEva",
+                    "operateur":"===",
+                    "valeur":"suivre"
+                }
+            },
+            {
+                "personnage":"joueur",
+                "texte":"Est-ce qu'elle avait perdue ses parents biologiques ?",
+                "condition":{
+                    "variable":"brancheReveEva",
+                    "operateur":"===",
+                    "valeur":"refuser"
+                }
+            },
+            {
+                "personnage":"zoe",
+                "texte":"Oui. Mais Eva n'aimait pas qu'on la définisse par ça."
+            }
+        ],
+        "choix":[
+            {
+                "texte":"Demander ce qu'Eva gardait comme souvenirs",
+                "message":{
+                    "personnage":"joueur",
+                    "texte":"Elle se souvenait de sa famille biologique ?"
+                },
+                "next":"questionZoeSouvenirs"
+            }
+        ]
+    },
+    "questionZoeSouvenirs":{
+        "dialogues":[
+            {
+                "personnage":"zoe",
+                "texte":"Je ne sais pas ce qu'elle en gardait exactement. Je ne veux pas mettre des souvenirs à sa place.",
+                "son":"zoe",
+                "volumeSon":0.30
+            },
+            {
+                "personnage":"narrateur",
+                "texte":"Les voix, l'odeur et la chanson restent des éléments entendus dans le rêve. Zoé ne vient pas de les confirmer.",
+                "condition":{
+                    "variable":"brancheReveEva",
+                    "operateur":"===",
+                    "valeur":"suivre"
+                }
+            },
+            {
+                "personnage":"narrateur",
+                "texte":"La chanson, la porte et la main restent des images du rêve. Zoé ne leur donne aucune explication.",
+                "condition":{
+                    "variable":"brancheReveEva",
+                    "operateur":"===",
+                    "valeur":"refuser"
+                }
+            }
+        ],
+        "choix":[
+            {
+                "texte":"Demander pourquoi Zoé n'en avait jamais parlé",
+                "message":{
+                    "personnage":"joueur",
+                    "texte":"Pourquoi tu ne m'en as jamais parlé ?"
+                },
+                "next":"questionZoeSecret"
+            }
+        ]
+    },
+    "questionZoeSecret":{
+        "dialogues":[
+            {
+                "personnage":"zoe",
+                "texte":"Parce que ce n'était pas mon histoire à raconter.",
+                "son":"zoe",
+                "volumeSon":0.30
+            },
+            {
+                "personnage":"zoe",
+                "texte":"Eva décidait elle-même à qui elle parlait de son passé."
+            },
+            {
+                "personnage":"zoe",
+                "texte":"Elle voulait qu'on la connaisse avant de connaître ce qui lui était arrivé."
+            },
+            {
+                "personnage":"narrateur",
+                "texte":"L'idée ressemble à ce qu'Eva a expliqué dans le rêve : être connue comme une personne avant d'être réduite à son passé.",
+                "condition":{
+                    "variable":"brancheReveEva",
+                    "operateur":"===",
+                    "valeur":"suivre"
+                }
+            },
+            {
+                "personnage":"narrateur",
+                "texte":"Le rêve parlait d'un regard qui changeait. Zoé donne maintenant un ses plus précis à cette formule, sans confirmer tout ce que  le rêve suggérait.",
+                "condition":{
+                    "variable":"brancheReveEva",
+                    "operateur":"===",
+                    "valeur":"refuser"
+                }
+            }
+        ],
+        "choix":[
+            {
+                "texte":"Demander si Eva a une petite soeur",
+                "message":{
+                    "personnage":"joueur",
+                    "texte":"Eva a une soeur ?"
+                },
+                "next":"questionZoeSoeur"
+            }
+        ]
+    },
+    "questionZoeSoeur":{
+        "dialogues":[
+            {
+                "personnage":"zoe",
+                "texte":"Oui. Elle est plus jeune qu'Eva.",
+                "son":"zoe",
+                "volumeSon":0.30
+            },
+            {
+                "personnage":"zoe",
+                "texte":"Christophe et sa femme l'ont adoptée elle aussi."
+            },
+            {
+                "personnage":"zoe",
+                "texte":"Elle n'ont aucun lien biologique, mais Eva l'a toujours considérée comme sa vraie soeur."
+            },
+            {
+                "personnage":"joueur",
+                "texte":"Elle disait vouloir être pour elle la personne qu'elle aurait aimé avoir quand elle avait tout perdu ?",
+                "condition":{
+                    "variable":"brancheReveEva",
+                    "operateur":"===",
+                    "valeur":"suivre"
+                }
+            },
+            {
+                "personnage":"zoe",
+                "texte":"Comment tu sais ça ?",
+                "condition":{
+                    "variable":"brancheReveEva",
+                    "operateur":"===",
+                    "valeur":"suivre"
+                }
+            },
+            {
+                "personnage":"joueur",
+                "texte":"Alors, c'est bien sa soeur. Je n'avais qu'une idée floue de cette fille plus jeune, dans la même maison.",
+                "condition":{
+                    "variable":"brancheReveEva",
+                    "operateur":"===",
+                    "valeur":"refuser"
+                }
+            },
+            {
+                "personnage":"zoe",
+                "texte":"Tu avais entendu parler d'elle ?",
+                "condition":{
+                    "variable":"brancheReveEva",
+                    "operateur":"===",
+                    "valeur":"refuser"
+                }
+            }
+        ],
+        "choix":[
+            {
+                "texte":"Avouer que cette phrase venait du rêve",
+                "message":{
+                    "personnage":"joueur",
+                    "texte":"Eva me l'a dit dans mon rêve."
+                },
+                "effet":{
+                    "zoeConnaitContenuReve":true,
+                    "confianceZoe":2,
+                    "joueurDissimuleOrigineInformation":false
+                },
+                "next":"reactionPhraseReve",
+                "condition":{
+                    "variable":"brancheReveEva",
+                    "operateur":"===",
+                    "valeur":"suivre"
+                }
+            },
+            {
+                "texte":"Dire que tu l'as peut-être entendue auparavant",
+                "message":{
+                    "personnage":"joueur",
+                    "texte":"J'ai peut-être entendu Eva en parler sans m'en souvenir."
+                },
+                "effet":{
+                    "joueurDissimuleOrigineInformation":true,
+                    "confianceZoe":-1,
+                    "zoeConnaitContenuReve":false
+                },
+                "next":"reactionPhraseReve",
+                "condition":{
+                    "variable":"brancheReveEva",
+                    "operateur":"===",
+                    "valeur":"suivre"
+                }
+            },
+            {
+                "texte":"Expliquer ce que le rêve disait",
+                "message":{
+                    "personnage":"joueur",
+                    "texte":"Dans mon rêven, Eva a parlé d'une fillle plus jeune et de chemins différents vers la même maison. Elle n'a confirmé ni l'adoption ni le lien biologique. C'est toi qui viens de me les expliquer."
+                },
+                "effet":{
+                    "zoeConnaitContenuReve":true,
+                    "joueurDissimuleOrigineInformation":false,
+                    "confianceZoe":2
+                },
+                "next":"reactionPhraseReve",
+                "condition":{
+                    "variable":"brancheReveEva",
+                    "operateur":"===",
+                    "valeur":"refuser"
+                }
+            },
+            {
+                "texte":"Rester vague sur l'origine de cette impression",
+                "message":{
+                    "personnage":"joueur",
+                    "texte":"J'ai peut-être entendu parler d'elle auparavant. Je n'en gardais qu'une impression."
+                },
+                "effet":{
+                    "joueurDissimuleOrigineInformation":true,
+                    "zoeConnaitContenuReve":false,
+                    "confianceZoe":-1
+                },
+                "next":"reactionZoeReve",
+                "condition":{
+                    "variable":"brancheReveEva",
+                    "operateur":"===",
+                    "valeur":"refuser"
+                }
+            }
+        ]
+    },
+             "reactionPhraseReve":{
+             "dialogues":[
+             {
+                "personnage":"zoe",
+                "texte":"Eva m'a déjà dit quelque chose de très proche. Il y a longtemps.",
+                "son":"zoe",
+                "volumeSon":0.30,
+                "condition":{
+                    "brancheReveEva":"suivre",
+                    "zoeConnaitContenuReve":true
+                }
+             },
+             {
+                "personnage":"zoe",
+                "texte":"D'accord. Mais ce que je viens de te dire sur sa soeur ne figurait pas clairement dans ton rêve. Garde cette différence en tête.",
+                "son":"zoe",
+                "volumeSon":0.30,
+                "condition":{
+                    "brancheReveEva":"refuser",
+                    "zoeConnaitContenuReve":true
+                }
+             },
+             {
+                "personnage":"zoe",
+                "texte":"Tu l'as peut-être entendue en parler sans t'en souvenir.",
+                "son":"zoe",
+                "volumeSon":0.30,
+                "condition":{
+                    "variable":"joueurDissimuleOrigineInformation",
+                    "operateur":"===",
+                    "valeur":true
+                }
+            },
+            {
+                "personnage":"zoe",
+                "texte":"Notre mémoir conserve parfois des détails qu'on ne remarque pas sur le moment."
+            },
+            {
+                "personnage":"joueur",
+                "texte":"Donc mon rêve n'a pas tout inventé.",
+                "condition":{
+                    "brancheReveEva":"suivre",
+                    "joueurAvoueReveZoe":true
+                }
+            },
+            {
+                "personnage":"joueur",
+                "texte":"Donc mon rêve n'a pas tout inventé.",
+                "condition":{
+                    "brancheReveEva":"suivre",
+                    "joueurAvoueReveZoe":false,
+                    "zoeConnaitContenuReve":true
+                }
+            },
+            {
+                "personnage":"joueur",
+                "texte":"Le rêve m'a laissé des questions. Les réponses sur sa famille, c'est toi qui viens de me les donner.",
+                "condition":{
+                    "brancheReveEva":"refuser",
+                    "joueurAvoueReveZoe":true
+                }
+            },
+            {
+                "personnage":"joueur",
+                "texte":"Le rêve m'a laissé des questions. Les réponses sur sa famille, c'est toi qui viens de me les donner.",
+                "condition":{
+                    "brancheReveEva":"refuser",
+                    "joueurAvoueReveZoe":false,
+                    "zoeConnaitContenuReve":true
+                }
+            },
+            {
+                "personnage":"joueur",
+                "texte":"Je n'en avais qu'une idée confuse. Merci de m'avoir expliqué.",
+                "condition":{
+                    "brancheReveEva":"refuser",
+                    "joueurAvoueReveZoe":false,
+                    "zoeConnaitContenuReve":true
+                }
+            },
+            {
+                "personnage":"zoe",
+                "texte":"ça ne veut pas dire qu'un rêve sait où elle est.",
+                "condition":{
+                    "joueurAvoueReveZoe":true
+                }
+            },
+            {
+                "personnage":"zoe",
+                "texte":"ça ne veut pas dire qu'un rêve sait où elle est.",
+                "condition":{
+                    "joueurAvoueReveZoe":false,
+                    "zoeConnaitContenuReve":true
+                }
+            },
+            {
+                "personnage":"zoe",
+                "texte":"ça ne  nous dit rien sur sa disparition.",
+                "condition":{
+                    "joueurAvoueReveZoe":false,
+                    "zoeConnaitContenuReve":true
+                }
+            },
+            {
+                "personnage":"zoe",
+                "texte":"Seulement que tu avais peut-être  compris certaines choses sur elle sans en avoir conscience."
+            },
+            {
+                "personnage":"zoe",
+                "texte":"Et ce qu'on imagine ne doit pas se mélanger à ce que tu as réellement dit à la police."
+            }
+        ],
+        "choix":[
+            {
+                "texte":"Demander si Eva cachait souvent sa peur",
+                "message":{
+                    "personnage":"joueur",
+                    "texte":"Eva cachait souvent quand elle avait peur ?"
+                },
+                "effet":{
+                    "confianceZoe":1
+                },
+                "next":"confirmationZoeProtection"
+            },
+            {
+                "texte":"écouter Zoé sans relancer",
+                "message":{
+                    "personnage":"narrateur",
+                    "texte":"Tu reste silencieux. Zoé poursuit, comme si elle cherchait elle aussi à comprendre Eva."
+                },
+                "next":"confirmationZoeProtection"
+            }
+        ]
+    },
+    "confirmationZoeProtection":{
+        "dialogues":[
+            {
+                "personnage":"zoe",
+                "texte":"Elle cachait souvent sa peur.",
+                "son":"zoe",
+                "volumeSon":0.30
+            },
+            {
+                "personnage":"zoe",
+                "texte":"Elle pensait protéger les autres en gardant ses problème pour elle."
+            },
+            {
+                "personnage":"zoe",
+                "texte":"Parfois, elle souriait justement quand elle allait le moins bien."
+            },
+            {
+                "personnage":"joueur",
+                "texte":"Et si avait peur pendant la soirée sans que personne ne le remarque ?",
+                "condition":{
+                    "variable":"soireeHorreurAcceptee",
+                    "operateur":"===",
+                    "valeur":true
+                }
+            },
+            {
+                "personnage":"joueur",
+                "texte":"Et si elle avait peur quand elle m'a envoyé son SMS ? Je n'étais pas là pour le voir.",
+                "condition":{
+                    "variable":"soireeHorreurAcceptee",
+                    "operateur":"!==",
+                    "valeur":true
+                }
+            },
+            {
+                "personnage":"zoe",
+                "texte":"On ne peut pas refaire chaque  minute en cherchant ce qu'on aurait dû comprendre."
+            },
+            {
+                "personnage":"zoe",
+                "texte":"Je te parle de sa façon d'être. Je ne  sais pas ce qu'elle ressentait à cet instant-là, ni ce qui s'est passé ensuite."
+            }
+        ],
+        "choix":[
+            {
+                "texte":"Reconnaître ta culpabilité",
+                "message":{
+                    "personnage":"joueur",
+                    "texte":"Je me sens  coupable de ce qui est arrivé."
+                },
+                "effet":{
+                    "joueurAvoueCulpabiliteZoe":true,
+                    "confianceZoe":1,
+                    "relationZoe":1
+                },
+                "next":"reponseZoeCulpabilite"
+            },
+            {
+                "texte":"Garder pour toi ce que tu ressens",
+                "message":{
+                    "personnage":"narrateur",
+                    "texte":"Tu ne cherche pas encore à mettre tes propres sentiments en mots."
+                },
+                "next":"finAppelZoe"
+            }
+        ]
+    },
+    "reponseZoeCulpabilite":{
+        "dialogues":[
+            {
+                "personnage":"zoe",
+                "son":"zoe",
+                "volumeSon":0.30,
+                "variantesConfiance":{
+                    "negative":"Tu ne pouvais pas savoir.",
+                    "faible":"Aucun de nous n'a compris ce qui allait arriver.",
+                    "moyenne":"Si tu es responsable parce que tu ne l'as pas raccompagnée, alors je le  suis parce que la soirée était chez moi.",
+                    "haute":"On peut tous trouver une raison de se condamner. Mais ça ne fera pas revenir Eva."
+                },
+                "condition":{
+                    "variable":"soireeHorreurAcceptee",
+                    "operateur":"===",
+                    "valeur":true
+                }
+            },
+            {
+                "personnage":"zoe",
+                "son":"zoe",
+                "volumeSon":0.30,
+                "variantesConfiance":{
+                    "negative":"Tu ne pouvais pas savoir.",
+                    "faible":"Aucun de nous n'a compris ce qui allait arriver.",
+                    "moyenne":"Tu n'étais pas à la soirée.",
+                    "haute":"On peut tous trouver une raison de se condamner. Mais ça ne fera pas revenir Eva."
+                },
+                "condition":{
+                    "variable":"soireeHorreurAcceptee",
+                    "operateur":"!==",
+                    "valeur":true
+                }
+            },
+            {
+                "personnage":"zoe",
+                "texte":"Ce qu'on peut faire, c'est rester disponibles si la police ou sa famille ont besoin de nous."
+            }
+        ],
+        "choix":[
+            {
+                "texte":"La remercier",
+                "message":{
+                    "personnage":"joueur",
+                    "texte":"Merci, Zoé."
+                },
+                "effet":{
+                    "relationZoe":1
+                },
+                "next":"finAppelZoe"
+            }
+        ]
+    },
+    "finAppelZoe":{
+        "dialogues":[
+            {
+                "personnage":"zoe",
+                "texte":"Essaie de dormir un peu.",
+                "son":"zoe",
+                "volumeSon":0.30
+            },
+            {
+                "personnage":"zoe",
+                "texte":"Et si tu refais ce rêve... ne reste pas seul avec.",
+                "condition":{
+                    "variable":"joueurAvoueReveZoe",
+                    "operateur":"===",
+                    "valeur":true
+                }
+            },
+            {
+                "personnage":"zoe",
+                "texte":"Et si tu refais ce rêve... ne reste pas seul avec.",
+                "condition":{
+                    "joueurAvoueReveZoe":false,
+                    "zoeConnaitContenuReve":true
+                }
+            },
+            {
+                "personnage":"zoe",
+                "texte":"Et si c'est question t'empêchent encore de dormir, ne reste pas seul avec.",
+                "condition":{
+                    "joueurAvoueReveZoe":false,
+                    "zoeConnaitContenuReve":false
+                }
+            },
+            {
+                "personnage":"systeme",
+                "texte":"Appel terminé",
+                "son":"systeme",
+                "volumeSon":0.30
+            }
+        ],
+        "choix":[
+            {
+                "texte":"Relire les notes du rêve",
+                "message":{
+                    "personnage":"narrateur",
+                    "texte":"Tu relit tes notes écrites avant l'appel."
+                },
+                "condition":{
+                    "variable":"reveEvaNote",
+                    "operateur":"===",
+                    "valeur":true
+                },
+                "next":"notesApresAppel"
+            },
+            {
+                "texte":"Rester seul dans le silence",
+                "message":{
+                    "personnage":"narrateur",
+                    "texte":"Tu éteint ton téléphone et reste un moment dans le  silence."
+                },
+                "next":"conclusionChapitre11"
+            }
+        ]
+    },
+    "notesApresAppel":{
+        "dialogues":[
+            {
+                "personnage":"narrateur",
+                "texte":"Tu conserve la première paga telle que tu l'a écrite avant de parler à Zoé."
+            },
+            {
+                "personnage":"systeme",
+                "texte":"Rêve - orpheline, adoptée, quelques souvenirs de sa famille biologique, une soeur elle aussi adoptée, sans lien biologique. Ne pas être réduite à son passé, protéger ses proches, taire sa peur.",
+                "condition":{
+                    "variable":"brancheReveEva",
+                    "operateur":"===",
+                    "valeur":"suivre"
+                }
+            },
+            {
+                "personnage":"narrateur",
+                "texte":"Ces mots figuraient déjà dans tes notes avant l'appel. La phrase sur le rôle qu'Eva voulait tenir auprès de sa soeur aussi.",
+                "condition":{
+                    "variable":"brancheReveEva",
+                    "operateur":"===",
+                    "valeur":"suivre"
+                }
+            },
+            {
+                "personnage":"systeme",
+                "texte":"Rêve - adoption ? orpheline ? Chanson, porte, main. Une fille plus jeune dans la même maison, adoption et lien biologique non précisés. Regard qui change, proches à protéger, peurs gardéees pour soi.",
+                "condition":{
+                    "variable":"brancheReveEva",
+                    "operateur":"===",
+                    "valeur":"refuser"
+                }
+            },
+            {
+                "personnage":"narrateur",
+                "texte":"Tu laisse les points d'interrogation sur cette première paga. e rêve n'avais pas donné les réponses que Zoé vient d'apporter.",
+                "condition":{
+                    "variable":"brancheReveEva",
+                    "operateur":"===",
+                    "valeur":"refuser"
+                }
+            },
+            {
+                "personnage":"systeme",
+                "texte":"Ajout après l'appel - Zoé confirme qu'Eva était orpheline, qu'elle a été adopté petite et que sa soeur, plus jeune, a aussi été adopté par Christophe et sa femme. Elles n'ont pas de lin biologique."
+            },
+            {
+                "personnage":"narrateur",
+                "texte":"Zoé explique qu'Eva voulait choisir à qui parler de son passé et être connue avant ses blessures. Elle cherchait à protéger les autres en cachant ses problèmes, parfois sa peur."
+            },
+            {
+                "personnage":"narrateur",
+                "texte":"Souvenir précis de la famille biologique : non confirmés par Zoé."
+            },
+            {
+                "personnage":"narrateur",
+                "texte":"Zoé a reconnu une idée très proche de la phrase entendue dans ton rêve à propos de la soeur d'Eva.",
+                "condition":{
+                    "brancheReveEva":"suivre",
+                    "zoeConnaitContenuReve":true
+                }
+            },
+            {
+                "personnage":"narrateur",
+                "texte":"Tu n'as pas révélé à Zoé que cette phrase venait du rêve. Elle a seulement évoqué la possibilité d'un souvenir oublié.",
+                "condition":{
+                    "brancheReveEva":"suivre",
+                    "joueurDissimuleOrigineInformaation":true
+                }
+            },
+            {
+                "personnage":"narrateur",
+                "texte":"Zoé n'a reconnu aucune phrase précise venant du rêve. Ses explication et les images de la nuit restent deux sources distinctes.",
+                "condition":{
+                    "variable":"brancheReveEva",
+                    "operateur":"===",
+                    "valeur":"refuser"
+                }
+            },
+            {
+                "personnage":"narrateur",
+                "texte":"Mais aucune réponse ne permet de savoir ce qui est arrivé à Eva."
+            },
+            {
+                "personnage":"narrateur",
+                "texte":"Les images de vidéosurveillance restent aux mains des enquêteur. Ni le rêve ni l'appel n'en ont révélé le contenu."
+            }
+        ],
+        "choix":[
+            {
+                "texte":"Fermer les notes",
+                "message":{
+                    "personnage":"narrateur",
+                    "texte":"Tu ferme tes notes."
+                },
+                "next":"conclusionChapitre11"
+            }
+        ]
+    },
+    "conclusionChapitre11":{
+        "dialogues":[
+            {
+                "personnage":"narrateur",
+                "texte":"Tu comprend que tu connaissais moins Eva que tu ne le pensais."
+            },
+            {
+                "personnage":"narrateur",
+                "texte":"Son absence révèle maintenant des parties d'elle que tu n'avais jamais vues."
+            },
+            {
+                "personnage":"narrateur",
+                "texte":"Les paroles évasives du rêve n'ont pas changé après l'appel. Tu sais désormais ce que Zoé t'a appris, et ce que la nuit a seulement suggéré.",
+                "condition":{
+                    "variable":"reveEvaNote",
+                    "operateur":"===",
+                    "valeur":"refuser"
+                }
+            },
+            {
+                "personnage":"narrateur",
+                "texte":"Tu ignore si ton rêve venait de souvenirs oubliés, de déductions inconscientes ou simplement de ta culpabilité."
+            },
+            {
+                "personnage":"narrateur",
+                "texte":"Une seul certitude demeure : Eva n'est toujours pas revenue."
+            },
+            {
+                "personnage":"narrateur",
+                "texte":"Chapitre 11 terminé."
+            }
+        ],
+        "choix":[
+            {
+                "texte":"continuer vers le chapitre 12",
+                "next":"chapitre12"
+            }
+        ]
+    }
+}
+}

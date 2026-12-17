@@ -1,0 +1,1933 @@
+{
+    "titre": "Chapitre 10 - la déposition",
+    "musique": "chapitre10",
+    "volumeMusique": 0.5,
+    "debut": "arriveeCommissariat",
+    "scenes": {
+        "arriveeCommissariat": {
+            "fond": "devant_commissaria",
+            "ambiance": "rue_parisienne",
+            "volumeAmbiance": 0.85,
+            "dialogues": [
+                {
+                    "personnage": "narrateur",
+                    "texte": "Le lendemain matin, tu t'arrête devant le commissariat.",
+                    "galerie": "chap10Commissariat"
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Toute la nuit tu a essayé de remettre dans l'ordre les  événements de cette fameuse soirée.",
+                    "condition": {
+                        "variable": "soireeHorreurAcceptee",
+                        "operateur": "===",
+                        "valeur": true
+                    }
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Toute la nuit tu a relu tes derniers échanges avec Eva. Tu n'étais pas chez Zoé et ne veut pas confondre ce que tu sait avec ce que tu imagine.",
+                    "condition": {
+                        "variable": "soireeHorreurAcceptee",
+                        "operateur": "!==",
+                        "valeur": true
+                    }
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Mais plus tu y pense, plus certains détails semblent confus."
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Les reproches de Christophe et les regrets de la veille te reviennent. tu redoute de transformer chaque question en accusation contre toi.",
+                    "condition": {
+                        "variable": "culpabiliteDisparitionEva",
+                        "operateur": ">=",
+                        "valeur": 4
+                    }
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Tu te demande encore si tu aurais dû chercher des nouvelles plus tôt. Ce doute ne te dit pourtant rien de ce qui  est arrivé à Eva.",
+                    "condition": {
+                        "culpabiliteDisparitionEva": {
+                            "min": 1,
+                            "max": 3
+                        }
+                    }
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Tu veux aider à comprendre ce qui s'est passé, sans prendre le silence d'Eva pour une preuve de ta propre responsabilité.",
+                    "condition": {
+                        "variable": "culpabiliteDisparitionEva",
+                        "operateur": "<=",
+                        "valeur": 0
+                    }
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Devant l'entrée, plusieur véhicules de police sont stationnés."
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "La disparition d'Eva ne concerne désormais plus  seulement ses proches. Une enquête officielle a commencé."
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Entrer dans le commissariat",
+                    "message": {
+                        "personnage": "narrateur",
+                        "texte": "Tu prend une profonde inspiration et franchit les portes."
+                    },
+                    "next": "acceuilCommissariat"
+                }
+            ],
+            "effet": {
+                "culpabiliteDeposition": 0,
+                "culpabiliteDisparitionEva": 0,
+                "naturePromesseEvaDeposition": "",
+                "directionBryanTransmisePolice": false
+            }
+        },
+        "acceuilCommissariat": {
+            "fond": "accueil_commissaria",
+            "ambiance": "accueil_commissaria",
+            "volumeAmbiance": 0.85,
+            "dialogues": [
+                {
+                    "personnage": "agent-accueil",
+                    "texte": "Bonjour. Vous êtes bien {{nomJoueur}} ?",
+                    "son": "agentaccueil",
+                    "volumeSon": 0.3
+                },
+                {
+                    "personnage": "joueur",
+                    "texte": "Oui. Je viens pour la disparition de mademoiselle Belle."
+                },
+                {
+                    "personnage": "agent-accueil",
+                    "texte": "Nous vous attendions. Un enquêteur va venir vous chercher."
+                },
+                {
+                    "personnage": "agent-accueil",
+                    "texte": "En attendant, vous pouvez vous asseoir dans le couloir."
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Rejoindre la salle d'attente",
+                    "message": {
+                        "personnage": "narrateur",
+                        "texte": "Tu avance dans le  couloir indiqué par l'agent."
+                    },
+                    "next": "salleAttente"
+                }
+            ]
+        },
+        "salleAttente": {
+            "fond": "salle_attente",
+            "ambiance": "salle_attente",
+            "volumeAmbiance": 0.85,
+            "dialogues": [
+                {
+                    "personnage": "narrateur",
+                    "texte": "Dans la salle d'attente, plusieurs visages familliers sont déjà présents.",
+                    "galerie": "chap10SalleAttente"
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Christophe discute à voix basse avec un policier."
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Zoé fixe le sol, les mais serrées autour de son téléphone."
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Émelyne reste assise un  peu plus loin, silencieuse."
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Bryan est également là. Il  évite ton regard."
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Aller voir Zoé",
+                    "next": "parlerZoeAvantDeposition"
+                },
+                {
+                    "texte": "Aller voir Émelyne",
+                    "next": "parlerEmelyneAvantDeposition"
+                },
+                {
+                    "texte": "Aller voir Bryan",
+                    "next": "parlerBryanAvantDeposition"
+                }
+            ]
+        },
+        "parlerZoeAvantDeposition": {
+            "dialogues": [
+                {
+                    "personnage": "zoe",
+                    "son": "zoe",
+                    "volumeSon": 0.3,
+                    "variantes": {
+                        "negative": "Salut",
+                        "neutre": "Salut... Tu viens aussi pour ta déposition ?",
+                        "amical": "Tu as réussi à dormir un peu ?",
+                        "proche": "{{nomJoueur}}... Je suis contente que tu sois là."
+                    }
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Zoé prend brièvement ta main, comme pour vérifier qu'elle n'est pas saule.",
+                    "condition": {
+                        "variable": "relationZoe",
+                        "operateur": ">=",
+                        "valeur": 15
+                    }
+                },
+                {
+                    "personnage": "joueur",
+                    "texte": "Tu as déjà ét entendue ?"
+                },
+                {
+                    "personnage": "zoe",
+                    "variantesConfiance": {
+                        "negative": "Je leur ai dit ce que je savais.",
+                        "faible": "Je ne sais pas si mes réponses vont les aider.",
+                        "moyenne": "Ils m'ont posé beaucoup de questions sur son comportement.",
+                        "haute": "Ils voulaient savoir si Eva avait peur de quelqu'un ou si elle cachait quelque chose."
+                    }
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Lui dire que tout va bien se passer.",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Tu as fait ce que tu pouvais. Maintenant, ils vont chercher la vérité."
+                    },
+                    "effet": {
+                        "relationZoe": 1,
+                        "confianceZoe": 1
+                    },
+                    "next": "appelPourDeposition"
+                },
+                {
+                    "texte": "Lui demander si Eva lui cachait quelque chose",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Tu crois qu'Eva pouvait cacher  quelque chose à tout le monde ?"
+                    },
+                    "effet": {
+                        "confianceZoe": 1
+                    },
+                    "next": "douteZoe"
+                }
+            ]
+        },
+        "douteZoe": {
+            "dialogues": [
+                {
+                    "personnage": "zoe",
+                    "son": "zoe",
+                    "volumeSon": 0.3,
+                    "variantesConfiance": {
+                        "negative": "Je ne sais pas.",
+                        "faible": "Peut-être. On se disait pas tout comme avant.",
+                        "moyenne": "Eva gardait souvent ses propre problèmes pour elle.",
+                        "haute": "Même avec moi, Eva faisait pafois semblant d'aller bien pour ne pas inquiéter les  autres."
+                    }
+                },
+                {
+                    "personnage": "zoe",
+                    "texte": "Elle disait toujours qu'elle parlerait quand elle serait prête. Mais parfois, elle ne parlait jamais.",
+                    "condition": {
+                        "variable": "confianceZoe",
+                        "operateur": ">=",
+                        "valeur": 15
+                    }
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Avant que tu puisse répondre, une porte s'ouvre au bout du couloir."
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Se préparer à être appelé",
+                    "next": "appelPourDeposition"
+                }
+            ]
+        },
+        "parlerEmelyneAvantDeposition": {
+            "dialogues": [
+                {
+                    "personnage": "emelyne",
+                    "son": "emelyne",
+                    "volumeSon": 0.3,
+                    "variantes": {
+                        "negative": "Bonjour.",
+                        "neutre": "Salut. Tu attends aussi ,",
+                        "amical": "Je me demandais quand tu tu arriverais.",
+                        "proche": "Viens t'assoir. Tu n'as pas besoin de rester seul."
+                    }
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Émelyne se décale pour laisser une place à coté d'elle",
+                    "condition": {
+                        "variable": "relationEmelyne",
+                        "operateur": ">=",
+                        "valeur": 15
+                    }
+                },
+                {
+                    "personnage": "joueur",
+                    "texte": "Tu as déjà parlé aux policiers ?"
+                },
+                {
+                    "personnage": "emelyne",
+                    "texte": "Pas encore. Mais ils m'ont dit qu'ils voulaient connaître tout ce que j'avais remarqué pendant la soirée.",
+                    "condition": {
+                        "variable": "emelynePresenteSoiree",
+                        "operateur": "===",
+                        "valeur": true
+                    }
+                },
+                {
+                    "personnage": "emelyne",
+                    "texte": "Pad encore. Je n'étais pas à la soirée. Ils veulent connaître mes derniers échanges avec Eva et ce que j'ai appris depuis sa disparition.",
+                    "condition": {
+                        "variable": "emelynePresenteSoiree",
+                        "operateur": "!==",
+                        "valeur": true
+                    }
+                },
+                {
+                    "personnage": "emelyne",
+                    "variantesConfiance": {
+                        "negative": "Je leur répondrai.",
+                        "faible": "Je vais essayer de rester précise.",
+                        "moyenne": "Je préfère réfléchir avant de parler. Une mauvais interprétation pourrait compliquer les choses.",
+                        "haute": "J'ai peur d'oublier un détailimportant, même si je sais que je n'aurais probablement rien pu empêcher."
+                    }
+                },
+                {
+                    "personnage": "emelyne",
+                    "texte": "Et pour ce que tu m'as raconté hier au téléphone, je préciserai que je n'ai pas assisté à votre dispute.",
+                    "condition": {
+                        "variable": "origineTemoignageBryanChapitre9",
+                        "operateur": "===",
+                        "valeur": "dispute"
+                    }
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "La rassurer",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Tu racconteras ce dont tu te souviens. Personne ne peut te demander davantage."
+                    },
+                    "effet": {
+                        "relationEmelyne": 1,
+                        "confianceEmelyne": 1
+                    },
+                    "next": "appelPourDeposition"
+                },
+                {
+                    "texte": "Avouer que tu as peur de te tromper",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "J'ai peur de mélanger mes souvenir ou doublier quelque chose d'important."
+                    },
+                    "effet": {
+                        "relationEmelyne": 1,
+                        "confianceEmelyne": 2
+                    },
+                    "next": "conseilEmelyneDeposition"
+                }
+            ]
+        },
+        "conseilEmelyneDeposition": {
+            "dialogues": [
+                {
+                    "personnage": "emelyne",
+                    "son": "emelyne",
+                    "volumeSon": 0.3,
+                    "variantesConfiance": {
+                        "negative": "Dis seulement ce que tu sais.",
+                        "faible": "Ne cherche pas à compléter les souvenir dont tu n'es pas certain.",
+                        "moyenne": "Sépare ce que tu as réellement vu de ce que tu supposes aujourd'hui.",
+                        "haute": "Raconte les faits, puis précise clairement quand tu n'es plus certain. Ils on besoin de ta mémoire, pas d'une histoire parfaite."
+                    }
+                },
+                {
+                    "personnage": "emelyne",
+                    "texte": "Et quoi qu'ils te demandent, ne transforme pas chaque question en accusation contre toi.",
+                    "condition": {
+                        "variable": "confianceEmelyne",
+                        "operateur": ">=",
+                        "valeur": 15
+                    }
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Tu acquiesce au moment où une porte s'ouvre au bout du couloir."
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "La remercier",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Merci. Je vais essayer de m'en souvenir."
+                    },
+                    "effet": {
+                        "relationEmelyne": 1,
+                        "confianceEmelyne": 1
+                    },
+                    "next": "appelPourDeposition"
+                }
+            ]
+        },
+        "parlerBryanAvantDeposition": {
+            "dialogues": [
+                {
+                    "personnage": "narrateur",
+                    "texte": "Les paroles de Bryan la veille reviennent immédiatement à ton esprit.",
+                    "condition": {
+                        "variable": "bryanSuspectAuxYeuxJoueur",
+                        "operateur": "===",
+                        "valeur": true
+                    }
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Bryan semble aussi fatigué que les autres.",
+                    "condition": {
+                        "variable": "bryanSuspectAuxYeuxJoueur",
+                        "operateur": "!==",
+                        "valeur": true
+                    }
+                },
+                {
+                    "personnage": "bryan",
+                    "texte": "J'ai raconté aux policier ce que je crois avoir vu dans le quartier.",
+                    "son": "bryan",
+                    "volumeSon": 0.3,
+                    "condition": {
+                        "variable": "origineTemoignageBryanChapitre9",
+                        "operateur": "===",
+                        "valeur": true
+                    }
+                },
+                {
+                    "personnage": "bryan",
+                    "texte": "Ne commence  pas. Je vais leur dire ce que j'ai à leur dire.",
+                    "condition": {
+                        "variable": "origineTemoignageBryanChapitre9",
+                        "operateur": "===",
+                        "valeur": "dispute"
+                    }
+                },
+                {
+                    "personnage": "bryan",
+                    "texte": "Je vais leur raconter ce que je crois avoir vu. Je ne peux pas être plus sûr que ça.",
+                    "condition": {
+                        "variable": "origineTemoignageBryanChapitre9",
+                        "operateur": "===",
+                        "valeur": "calme"
+                    }
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Garder tes questions pour le lieutenant Morel",
+                    "message": {
+                        "personnage": "narrateur",
+                        "texte": "Tu garde tes questions pour l'enquêteur."
+                    },
+                    "effet": {
+                        "relationBryan": 1,
+                        "confianceBryan": 1
+                    },
+                    "next": "appelPourDeposition"
+                }
+            ]
+        },
+        "appelPourDeposition": {
+            "dialogues": [
+                {
+                    "personnage": "lieutenant-morel",
+                    "texte": "{{nomJoueur}} ?",
+                    "fond": "arrivee_enqueteur",
+                    "son": "lieutenant-morel",
+                    "volumeSon": 0.3
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "L'enquêteur se tient devant une porte ouverte, un dossier à la main."
+                },
+                {
+                    "personnage": "lieutenant-morel",
+                    "texte": "Suivez-moi, s'il vous plaît."
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Entrer dans la salle d'audition",
+                    "message": {
+                        "personnage": "narrateur",
+                        "texte": "Tu entre dans une petite salle équipée d'une table et de deux chaises."
+                    },
+                    "next": "debutDeposition"
+                }
+            ]
+        },
+        "debutDeposition": {
+            "dialogues": [
+                {
+                    "personnage": "lieutenant-morel",
+                    "texte": "Je suis le lieutenant Morel. Nous nous sommes parlé hier au téléphone. Je vais recueillir votre témoignage concernant la disparition d'Eva Belle.",
+                    "galerie": "chap10Deposition",
+                    "son": "lieutenant-morel",
+                    "volumeSon": 0.3
+                },
+                {
+                    "personnage": "lieutenant-morel",
+                    "texte": "Vous êtes entendu comme témoin."
+                },
+                {
+                    "personnage": "lieutenant-morel",
+                    "texte": "Je vais vous demander de répondre avec précision et de me signaler chaque fois que vous n'êtes pas certain d'un souvenir."
+                },
+                {
+                    "personnage": "lieutenant-morel",
+                    "texte": "Depuis combien de temps connaissez-vous Eva ?"
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Expliquer votre rencontre",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Je l'ai rencontrée récemment à l'université. Nous avons commencé à passer de plus en plus de temps ensemble.",
+                        "son": "systeme",
+                        "volumeSon": 0.3
+                    },
+                    "next": "questionRelationEva"
+                },
+                {
+                    "texte": "Rester très factuel",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Je la connais depuis mon arrivée à l'unniversité. Nous faision partie du même groupe d'amis."
+                    },
+                    "next": "questionRelationEva"
+                }
+            ]
+        },
+        "questionRelationEva": {
+            "dialogues": [
+                {
+                    "personnage": "lieutenant-morel",
+                    "texte": "Quelle était la nature exacte de votre relation ?",
+                    "son": "lieutenant-morel",
+                    "volumeSon": 0.3
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Dire que vous étiez proches",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Nous étions proches. Je tenais beaucoup à elle, même si nous n'avions pas défini notre relation.",
+                        "son": "systeme"
+                    },
+                    "condition": {
+                        "variable": "relationEva",
+                        "operateur": ">=",
+                        "valeur": 15
+                    },
+                    "effet": {
+                        "joueurReconnaitAttachementEva": true
+                    },
+                    "next": "precisionsRelationEva"
+                },
+                {
+                    "texte": "Dire que vous appreniez à vous  connaître",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Nous apprenions encore à nous connaître. Elle comptait déjà beaucoup pour moi."
+                    },
+                    "effet": {
+                        "joueurReconnaitAttachementEva": true
+                    },
+                    "next": "precisionsRelationEva"
+                },
+                {
+                    "texte": "Présenter Eva comme Une amie",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "C'était une amie"
+                    },
+                    "effet": {
+                        "joueurReconnaitAttachementEva": true
+                    },
+                    "next": "precisionsRelationEva"
+                }
+            ]
+        },
+        "precisionsRelationEva": {
+            "dialogues": [
+                {
+                    "personnage": "lieutenant-morel",
+                    "texte": "Y avait-il quelque chose de particulier entre vous ces dernier jours ?",
+                    "son": "lieutenant-morel",
+                    "volumeSon": 0.3
+                },
+                {
+                    "personnage": "joueur",
+                    "texte": "Nous avions eu un désacord pendant un déjeuner quelque jours au paravent. A la soirée, Eva a accepté de reprendre le dialogue, en me demandant de ne rien précipiter.",
+                    "condition": {
+                        "soireeHorreurAcceptee": true,
+                        "evaReconciliationChapitre7": true
+                    }
+                },
+                {
+                    "personnage": "joueur",
+                    "texte": "Nous avions eu un désacord pendant un déjeuner quelque jours au paravent. Elle gardait ses distances à la soirée. Nous n'avions pas réglé ce désaccord.",
+                    "condition": {
+                        "soireeHorreurAcceptee": true,
+                        "evaFroideApresChapitre6": true,
+                        "evaReconciliationChapitre7": false
+                    }
+                },
+                {
+                    "personnage": "joueur",
+                    "texte": "Nous avions eu un désacord pendant un déjeuner quelque jours au paravent. Je n'étais pas à la soirée, le SMS qu'elle m'a envoyé ne signifie pas  que nous nous  étions réconsilliés.",
+                    "condition": {
+                        "soireeHorreurAcceptee": false,
+                        "evaFroideApresChapitre6": true
+                    }
+                },
+                {
+                    "personnage": "joueur",
+                    "texte": "Nous apprenions à nous connaître. Je ne veux pas donner à nos échanges un sens que je ne leur donnais pas sur le moment.",
+                    "condition": {
+                        "soireeHorreurAcceptee": true,
+                        "evaFroideApresChapitre6": false,
+                        "evaReconciliationChapitre7": false
+                    }
+                },
+                {
+                    "personnage": "lieutenant-morel",
+                    "texte": "Je prends note. Nous allons distinguer votre relation de ce que vous savez de cette soirée."
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Reprendre les événements de la qoirée",
+                    "next": "questionSoiree"
+                }
+            ]
+        },
+        "questionSoiree": {
+            "dialogues": [
+                {
+                    "personnage": "lieutenant-morel",
+                    "texte": "Racontez-moi maintenant la soirée depuis votre arrivée chez Zoé.",
+                    "son": "lieutenant-morel",
+                    "volumeSon": 0.3
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Tu décrit la discussions, le film et les  personnes présentes.",
+                    "galerie": "chap10SouvenirSoiree"
+                },
+                {
+                    "personnage": "joueur",
+                    "texte": "Émelyne était également présente.",
+                    "condition": {
+                        "variable": "emelynePresenteSoiree",
+                        "operateur": "===",
+                        "valeur": true
+                    }
+                },
+                {
+                    "personnage": "joueur",
+                    "texte": "Emelyne n'était pas à cette soirée.",
+                    "condition": {
+                        "variable": "emelynePresenteSoiree",
+                        "operateur": "!==",
+                        "valeur": true
+                    }
+                },
+                {
+                    "personnage": "lieutenant-morel",
+                    "texte": "Eva vous a-t-elle paru inquiète, distraite ou différente de son comportement habituel ?"
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Dire qu'elle semblait normale",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Non. Elle semblait normale. Je n'ai rien remarqué d'inquiétant."
+                    },
+                    "effet": {
+                        "temoignageEvaSemblaitNormale": true
+                    },
+                    "next": "questionDepartEva",
+                    "condition": {
+                        "evaFroideApresChapitre6": false,
+                        "evaReconciliationChapitre7": false
+                    }
+                },
+                {
+                    "texte": "Distinguer votre réconciliation d'un signe d'inquiétude",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Nous avions recommencé à parler. Elle voulait prendre son temps, mais je n'ai rien remarqué qui m'ait fait penser qu'elle courait un danger."
+                    },
+                    "effet": {
+                        "temoignageEvaSemblaitNormale": true
+                    },
+                    "next": "questionDepartEva",
+                    "condition": {
+                        "variable": "evaReconciliationChapitre7",
+                        "operateur": "===",
+                        "valeur": true
+                    }
+                },
+                {
+                    "texte": "Expliquer sa distance sans y voir un signe de danger",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Elle était distante avec moi à cause de notre désacord. Je ne peux pas en déduire qu'elle avait peur dde quelqu'un. Sur le moment, je n'ai rien remarqué d'autre d'inquiétant."
+                    },
+                    "effet": {
+                        "temoignageEvaSemblaitNormale": false
+                    },
+                    "next": "questionDepartEva",
+                    "condition": {
+                        "evaFroideApresChapitre6": true,
+                        "evaReconciliationChapitre7": false
+                    }
+                },
+                {
+                    "texte": "Dire que tu n'es plus certain",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Sur le moment, non. Mais depuis sa disparition, je repense à chaque détail et je ne sais plus ce qui était réellement normal."
+                    },
+                    "effet": {
+                        "temoignageEvaSemblaitNormale": false,
+                        "temoignageJoueurIncertain": true
+                    },
+                    "next": "questionDepartEva"
+                }
+            ],
+            "conditions": [
+                {
+                    "si": {
+                        "variable": "soireeHorreurAcceptee",
+                        "operateur": "!==",
+                        "valeur": true
+                    },
+                    "next": "questionSansSoiree"
+                }
+            ]
+        },
+        "questionSansSoiree": {
+            "dialogues": [
+                {
+                    "personnage": "lieutenant-morel",
+                    "texte": "Vous n'étiez pas à la soirée chez Zoé. Reprenons les échanges que vous  avez eus avec Eva.",
+                    "son": "lieutenant-morel",
+                    "volumeSon": 0.3
+                },
+                {
+                    "personnage": "joueur",
+                    "texte": "J'avais décliné l'invitation. Eva m'avait envoyé un SMS dans la soirée."
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Tu distingue ce qu'Eva t'a écrit de ce que tu a appris ensuite auprès de ses proches."
+                },
+                {
+                    "personnage": "lieutenant-morel",
+                    "texte": "Son message vous a-t-il insuiêté sur le moment ?"
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Dire que le message n'avait rien d'alarmant",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Elle disait que la soirée se terminait et qu'elle allait rentrer. Rien dans ce message ne m'a alarmé. Je ne peux pas juger de son état sur place."
+                    },
+                    "next": "questionDernierContactEva"
+                },
+                {
+                    "texte": "Dire que tu n'es plus certain",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Sur le moment, non. Maintenant, je relis chaque mot. Mais je n'étais pas là pour voir comment elle allait."
+                    },
+                    "effet": {
+                        "temoignageEvaSemblaitNormale": false,
+                        "temoignageJoueurIncertain": true
+                    },
+                    "next": "questionDernierContactEva"
+                }
+            ]
+        },
+        "questionDepartEva": {
+            "dialogues": [
+                {
+                    "personnage": "lieutenant-morel",
+                    "texte": "A quel moment l'avez-vous vue pour la dernière fois ?",
+                    "son": "lieutenant-morel",
+                    "volumeSon": 0.3
+                },
+                {
+                    "personnage": "joueur",
+                    "texte": "A la fin de la soirée, quand elle est partie de chez Zoé."
+                },
+                {
+                    "personnage": "lieutenant-morel",
+                    "texte": "Pourquoi ne l'avez-vous pas raccompagnée ?"
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Expliquer que rien ne semblait dangereux",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Elle savait rentrer seule et rien ne semblait dangereux. Je n'avais aucune raison de penser qu'elle risquait quelque chose."
+                    },
+                    "effet": {
+                        "culpabiliteDeposition": 1
+                    },
+                    "next": "preuveDernierMessage"
+                },
+                {
+                    "texte": "Avouer que tu regrette",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Je ne pensais pas qu'il pouvait lui arriver quelque chose. Maintenant, je regrette de ne pas avoir insisté.",
+                        "son": "systeme"
+                    },
+                    "effet": {
+                        "culpabiliteDeposition": 3
+                    },
+                    "next": "preuveDernierMessage"
+                },
+                {
+                    "texte": "refuser de te rendre responsable",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Elle avait décidé de rentrer seule. Je ne pouvais pas prévoir sa disparition."
+                    },
+                    "effet": {
+                        "culpabiliteDeposition": 0
+                    },
+                    "next": "preuveDernierMessage"
+                }
+            ]
+        },
+        "questionDernierContactEva": {
+            "dialogues": [
+                {
+                    "personnage": "lieutenant-morel",
+                    "texte": "Votre dernier contact ce soir-là était donc ce SMS ?",
+                    "son": "lieutenant-morel",
+                    "volumeSon": 0.3
+                },
+                {
+                    "personnage": "joueur",
+                    "texte": "Oui. Je ne l'ai pas vue partir de chez Zoé. Je sais seulement ce qu'elle m'a écrit."
+                },
+                {
+                    "personnage": "lieutenant-morel",
+                    "texte": "A quel moment l'absence de nouvelles vous a-t-elle inquiété ?"
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Expliquer que rien ne semblait alarmant",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Je pensais qu'elle pouvait avoir oublié dde m'écrire ou s'être endormie? Je ne savais pas qu'elle n'était pas rentrée."
+                    },
+                    "effet": {
+                        "culpabiliteDeposition": 1
+                    },
+                    "next": "preuveDernierMessage"
+                },
+                {
+                    "texte": "Avouer que tu regrette",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Maintenant, je regrette de ne pas avoir cherché des nouvelles plus tôt.",
+                        "son": "systeme",
+                        "volumeSon": 0.3
+                    },
+                    "effet": {
+                        "culpabiliteDeposition": 3
+                    },
+                    "next": "preuveDernierMessage"
+                },
+                {
+                    "texte": "Expliquer tu a essayer de la joindre le lendemain",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "J'ai tenté d'avoir des nouvelle le lendemain sens résultat."
+                    },
+                    "effet": {
+                        "culpabiliteDeposition": 0
+                    },
+                    "next": "preuveDernierMessage",
+                    "condition": {
+                        "variable": "messageEvaMatinEnvoye",
+                        "operateur": "===",
+                        "valeur": true
+                    }
+                }
+            ]
+        },
+        "preuveDernierMessage": {
+            "dialogues": [
+                {
+                    "personnage": "lieutenant-morel",
+                    "texte": "Son père a parlé d'un message qu'Eva vous envoyer après son retour.",
+                    "son": "lieutenant-morel",
+                    "volumeSon": 0.3,
+                    "condition": {
+                        "variable": "christopheInformePromesseEva",
+                        "operateur": "===",
+                        "valeur": true
+                    }
+                },
+                {
+                    "personnage": "lieutenant-morel",
+                    "texte": "Reprenons vos derniers échanges et ce que vous attenduiez après son départ.",
+                    "son": "lieutenant-morel",
+                    "volumeSon": 0.3,
+                    "condition": {
+                        "variable": "christopheInformePromesseEva",
+                        "operateur": "!==",
+                        "valeur": true
+                    }
+                },
+                {
+                    "personnage": "joueur",
+                    "texte": "Avant son départ, je lui avais demandé de me prévenir une fois rentrée. Elle avait accepté. Nous nous sommes dit cela de vive voix, pas par SMS.",
+                    "condition": {
+                        "soireeHorreurAcceptee": true,
+                        "demandeMessageRetourEva": true
+                    }
+                },
+                {
+                    "personnage": "joueur",
+                    "texte": "Elle m'a écrit quelle allait rentrer et qu'elle me ferait signe une fois chez elle. C'est elle qui l'a proposé dans son SMS.",
+                    "condition": {
+                        "variable": "soireeHorreurAcceptee",
+                        "operateur": "!==",
+                        "valeur": true
+                    }
+                },
+                {
+                    "personnage": "joueur",
+                    "texte": "Je ne lui avait pas demandé de m'écrire en rentrant. Je n'attendais pas un message convenu, je n'ai simplement plus eu de nouvelles après son départ.",
+                    "condition": {
+                        "soireeHorreurAcceptee": true,
+                        "demandeMessageRetourEva": false
+                    }
+                },
+                {
+                    "personnage": "lieutenant-morel",
+                    "texte": "Pouvez-vous me montrer votre conversation avec elle ?"
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Donner ton téléphone",
+                    "message": {
+                        "personnage": "narrateur",
+                        "texte": "Tu déverrouille ton téléphone et ouvre la conversation avec Eva.",
+                        "son": "systeme",
+                        "volumeSon": 0.3
+                    },
+                    "next": "lectureMessageEva",
+                    "effet": {
+                        "telephoneMontrePolice": true
+                    }
+                },
+                {
+                    "texte": "Demander ce qu'il vont en faire",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Vous allez conserver mon téléphone ?"
+                    },
+                    "next": "explicationTelephone"
+                }
+            ]
+        },
+        "explicationTelephone": {
+            "dialogues": [
+                {
+                    "personnage": "lieutenant-morel",
+                    "texte": "Pas nécessairement. Nous devons d'abord consulter la conversation et conserver une copie des éléments utiles.",
+                    "son": "lieutenant-morel",
+                    "volumeSon": 0.3
+                },
+                {
+                    "personnage": "lieutenant-morel",
+                    "texte": "Ne supprimez aucun message, même s'il vous para^t sans importance."
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Accepter",
+                    "message": {
+                        "personnage": "narrateur",
+                        "texte": "Tu déverrouille ton téléphone et ouvre la conversation avec Eva."
+                    },
+                    "effet": {
+                        "telephoneMontrePolice": true
+                    },
+                    "next": "lectureMessageEva"
+                }
+            ]
+        },
+        "lectureMessageEva": {
+            "dialogues": [
+                {
+                    "personnage": "narrateur",
+                    "texte": "Le lieutenant Morel parcourt lentement la conversation."
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Il s'arrête sur les derniers échanges de la soirée.",
+                    "condition": {
+                        "variable": "soireeHorreurAcceptee",
+                        "operateur": "!==",
+                        "valeur": true
+                    }
+                },
+                {
+                    "personnage": "systeme",
+                    "texte": "Eva : « On termine la soirée. Je rentre bientôt. Je te ferai signe quand je serai chez moi. »",
+                    "condition": {
+                        "variable": "soireeHorreurAcceptee",
+                        "operateur": "!==",
+                        "valeur": true
+                    },
+                    "effet": {
+                        "naturePromesseEvaDeposition": "sms"
+                    }
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "L'anquêteur relit le message, puis note l'heure exacte dans son dossier.",
+                    "condition": {
+                        "variable": "soireeHorreurAcceptee",
+                        "operateur": "!==",
+                        "valeur": true
+                    }
+                },
+                {
+                    "personnage": "lieutenant-morel",
+                    "texte": "Cette heure est celle du SMS. Elle ne permet pas, à elle seule, de fixer l'heure de son départ ni de sa disparition.",
+                    "condition": {
+                        "variable": "soireeHorreurAcceptee",
+                        "operateur": "!==",
+                        "valeur": true
+                    }
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "La conversation ne contient pas la promesse faite devant chez Zoé. Le lieutenant Morel relève les échanges écrits disponibles, puis revient à ce qui a été dit de vive voix.",
+                    "condition": {
+                        "soireeHorreurAcceptee": true,
+                        "demandeMessageRetourEva": true
+                    },
+                    "effet": {
+                        "naturePromesseEvaDeposition": "oral"
+                    }
+                },
+                {
+                    "personnage": "lieutenant-morel",
+                    "texte": "Je note votre souvenir de cette promesse orale. Je ne vais pas lui attribuer l'heure d'un SMS.",
+                    "condition": {
+                        "soireeHorreurAcceptee": true,
+                        "demandeMessageRetourEva": true
+                    }
+                },
+                {
+                    "personnage": "joueur",
+                    "texte": "Hier matin, je lui ai envoyé un message pour lui demander si elle était bien rentrée. Elle ne m'a pas répondu.",
+                    "condition": {
+                        "variable": "messageEvaMatinEnvoye",
+                        "operateur": "===",
+                        "valeur": true
+                    }
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Le lieutenant Morel relève aussi ce message resté sans réponse.",
+                    "condition": {
+                        "variable": "messageEvaMatinEnvoye",
+                        "operateur": "===",
+                        "valeur": true
+                    }
+                },
+                {
+                    "personnage": "lieutenant-morel",
+                    "texte": "Depuis votre dernier échange, avez-vous reçu un appel d'Eva, un message supprimé ou une notification inhabituelle ?",
+                    "son": "lieutenant-morel",
+                    "volumeSon": 0.3
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Dire que tu n'a rien reçu",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Non. Rien du tout."
+                    },
+                    "effet": {
+                        "dernierMessageEvaConfirmePolice": true
+                    },
+                    "next": "questionBryan"
+                }
+            ]
+        },
+        "questionBryan": {
+            "dialogues": [
+                {
+                    "personnage": "lieutenant-morel",
+                    "texte": "Vous m'avez déjà signalé au téléphone votre conversation avec Bryan. Nous allons maintenant la reprendre précisément.",
+                    "son": "lieutenant-morel",
+                    "volumeSon": 0.3,
+                    "condition": {
+                        "variable": "temoignageBryanSignalePolice",
+                        "operateur": "===",
+                        "valeur": true
+                    }
+                },
+                {
+                    "personnage": "lieutenant-morel",
+                    "texte": "Une personne vous a-t-elle communiqué une information concernant Eva depuis sa disparition ?",
+                    "son": "lieutenant-morel",
+                    "volumeSon": 0.3,
+                    "condition": {
+                        "variable": "temoignageBryanSignalePolice",
+                        "operateur": "!==",
+                        "valeur": true
+                    }
+                },
+                {
+                    "personnage": "lieutenant-morel",
+                    "texte": "Il vous a dit qu'il croyait avoir aperçu Eva. Distinguez ce dont il était certain de ce dont il doutait.",
+                    "condition": {
+                        "variable": "origineTemoignageBryanChapitre9",
+                        "operateur": "===",
+                        "valeur": "calme"
+                    }
+                },
+                {
+                    "personnage": "lieutenant-morel",
+                    "texte": "Vous avez eu une conversation tendue avec Bryan. Racontez-moi précisément ce qu'il a dit.",
+                    "condition": {
+                        "variable": "origineTemoignageBryanChapitre9",
+                        "operateur": "===",
+                        "valeur": "dispute"
+                    }
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Les notes prises après l'échange sont toujours dans ton téléphone.",
+                    "condition": {
+                        "variable": "temoignageBryanNote",
+                        "operateur": "===",
+                        "valeur": true
+                    }
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Répéter précisément les  paroles de Bryan",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "J'ai noté ses paroles juste après notre conversation. Il a dit : « si j'avais compris ce qui se passait quand je l'ai vue, je ne l'aurais pas laissée continuer seule. »"
+                    },
+                    "condition": {
+                        "temoignageBryanNote": true,
+                        "origineTemoignageBryanChapitre9": "dispute",
+                        "parolesBryanChapitre9": "Si j'avais compris ce qui se passait quand je l'ai vue, je ne l'aurais pas laissée continuer seule."
+                    },
+                    "effet": {
+                        "temoignageBryanTransmisPrecis": true,
+                        "temoignageBryanTransmis": true
+                    },
+                    "next": "precisionsNoteBryan"
+                },
+                {
+                    "texte": "Raconter ce dont tu te souviens",
+                    "condition": {
+                        "variable": "bryanApercuEva",
+                        "operateur": "===",
+                        "valeur": true
+                    },
+                    "effet": {
+                        "temoignageBryanTransmis": true
+                    },
+                    "next": "orientationRecitBryan"
+                },
+                {
+                    "texte": "Parler de t'es soupçons",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Il m'a accusé, puis il a laisser échapper qu'il avait vu Eva. Quand je lui ai demandé où il était, il a refusé de répondre."
+                    },
+                    "condition": {
+                        "bryanSuspectAuxYeuxJoueur": true,
+                        "origineTemoignageBryanChapitre9": "dispute"
+                    },
+                    "effet": {
+                        "soupconsBryanTransmisPolice": true,
+                        "temoignageBryanTransmis": true
+                    },
+                    "next": "precisionSoupconsBryan"
+                },
+                {
+                    "texte": "Dire que tu n'a reçu aucune information",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Non. personne ne m'a donné d'information précise."
+                    },
+                    "condition": {
+                        "origineTemoignageBryanChapitre9": "dispute",
+                        "temoignageBryanSignalePolice": false,
+                        "parolesBryanChapitre9": "Si j'avais compris ce qui se passait quand je l'ai vue, je ne l'aurais pas laissée continuer seule."
+                    },
+                    "next": "finDeposition"
+                },
+                {
+                    "texte": "Ne rien ajouter sur Bryan",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Je n’ai rien de plus à vous dire à ce sujet."
+                    },
+                    "condition": {
+                        "variable": "bryanApercuEva",
+                        "operateur": "!==",
+                        "valeur": true
+                    },
+                    "next": "finDeposition"
+                }
+            ]
+        },
+        "precisionsNoteBryan": {
+            "dialogues": [
+                {
+                    "personnage": "narrateur",
+                    "texte": "Tu montre tes notes au lieutenant. Elles indiquent le lieu de ta rencontre la veille et le refus de Bryan de préciser son récit."
+                },
+                {
+                    "personnage": "joueur",
+                    "texte": "L'endroit que j'ai noté est celuioù nous avont parlé. Bryan ne m'a pas donné ni le lieu ni l'heure auxquels il dit avoir vu Eva."
+                },
+                {
+                    "personnage": "lieutenant-morel",
+                    "texte": "Très bien. Je garde cette distinction  dans votre déposition.",
+                    "son": "lieutenant-morel",
+                    "volumeSon": 0.3
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Confirmer ces précisions",
+                    "next": "reactionEnqueteurBryan"
+                }
+            ]
+        },
+        "precisionSoupconsBryan": {
+            "dialogues": [
+                {
+                    "personnage": "joueur",
+                    "texte": "Son refus de répondre m'a fait penser qu'il retenait quelque chose. C'est mon impression, pas quelque chose que j'ai pu vérifier."
+                },
+                {
+                    "personnage": "lieutenant-morel",
+                    "texte": "Je distingue vos soupçons de ses paroles. Un refus de vous répondre ne  permet pas, à lui seul, de conclure à son implication.",
+                    "son": "lieutenant-morel",
+                    "volumeSon": 0.3
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "En rester aux faits connus",
+                    "next": "reactionEnqueteurBryan"
+                }
+            ]
+        },
+        "orientationRecitBryan": {
+            "conditions": [
+                {
+                    "si": {
+                        "variable": "origineTemoignageBryanChapitre9",
+                        "operateur": "===",
+                        "valeur": "calme"
+                    },
+                    "next": "temoignageBryanCalme"
+                },
+                {
+                    "si": {
+                        "variable": "origineTemoignageBryanChapitre9",
+                        "operateur": "===",
+                        "valeur": "dispute"
+                    },
+                    "next": "temoignageBryanDispute"
+                },
+                {
+                    "sinon": "temoignageBryanOrigineInconnue"
+                }
+            ],
+            "dialogues": [],
+            "choix": []
+        },
+        "temoignageBryanCalme": {
+            "dialogues": [
+                {
+                    "personnage": "joueur",
+                    "texte": "Il m'a dit qu'il était encore dans le quartier de Zoé et qu'il croyait avoir aperçu Eva.",
+                    "condition": {
+                        "variable": "directionEvaSelonBryan",
+                        "operateur": "!==",
+                        "valeur": "grande_avenue"
+                    }
+                },
+                {
+                    "personnage": "joueur",
+                    "texte": "Il m'a dit qu'il était encore dans le quartier de Zoé et qu'il croyait avoir vu Eva marcher vers la grande avenue.",
+                    "condition": {
+                        "variable": "directionEvaSelonBryan",
+                        "operateur": "===",
+                        "valeur": "grande_avenue"
+                    },
+                    "effet": {
+                        "directionBryanTransmisePolice": true
+                    }
+                },
+                {
+                    "personnage": "joueur",
+                    "texte": "Il a précis qu'il avait vu une fille marcher seule, qu'il faisait sombre et qu'il n'étais pas certain que c'était elle.",
+                    "condition": {
+                        "variable": "directionEvaSelonBryan",
+                        "operateur": "===",
+                        "valeur": "grande_avenue"
+                    }
+                },
+                {
+                    "personnage": "joueur",
+                    "texte": "Je ne lui ai pas demandé de préciser la direction. Il ne m'a donné ni lieu précis ni heure. Je ne peux pas compléter son récit.",
+                    "condition": {
+                        "variable": "directionEvaSelonBryan",
+                        "operateur": "!==",
+                        "valeur": "grande_avenue"
+                    }
+                },
+                {
+                    "personnage": "joueur",
+                    "texte": "Je n'ai pas assisté à cette scène. Je vous rapporte ce que Bryan m'a raconté."
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Confirmer ce témoignage",
+                    "next": "reactionEnqueteurBryan"
+                }
+            ]
+        },
+        "temoignageBryanDispute": {
+            "dialogues": [
+                {
+                    "personnage": "joueur",
+                    "texte": "Pendant notre dispute, il m'a accusé de ne pas avoir fait attention à Eva, puis il a dit l'avoir vue continuer seule."
+                },
+                {
+                    "personnage": "joueur",
+                    "texte": "Quand je lui ai demandé où il était, il a refusé de répondre. Je n'ai obtenu ni lieu, ni heure, ni direction."
+                },
+                {
+                    "personnage": "joueur",
+                    "texte": "Je me souviens de l'échange, mais je ne vais pas le présenter comme une transcription mot pour mot.",
+                    "condition": {
+                        "variable": "temoignageBryanNote",
+                        "operateur": "!==",
+                        "valeur": true
+                    }
+                },
+                {
+                    "personnage": "joueur",
+                    "texte": "J'ai  pris des notes après notre échange. Elles sont dans mon téléphone si vous voulez les consulter.",
+                    "condition": {
+                        "variable": "temoignageBryanNote",
+                        "operateur": "===",
+                        "valeur": true
+                    }
+                },
+                {
+                    "personnage": "joueur",
+                    "texte": "Je n'ai pas vu Bryan avec Eva. Je ne sais pas ce qu'il a réellement pu observer."
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Confirmer ce dont tu te souviens",
+                    "next": "reactionEnqueteurBryan"
+                },
+                {
+                    "texte": "Montrer les notes prises après la dispute",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "J'ai noté ses paroles juste après notre conversation il a dit : « si j'aivais compris ce qui se passait quand je l'ai vue, je ne l'aurais pas laissée continuer seule. »"
+                    },
+                    "effet": {
+                        "temoignageBryanTransmisPrecis": true
+                    },
+                    "next": "precisionsNoteBryan"
+                }
+            ]
+        },
+        "temoignageBryanOrigineInconnue": {
+            "dialogues": [
+                {
+                    "personnage": "joueur",
+                    "texte": "Bryan m'a parlé d'Eva, mais je ne peux pas vous restituer précisément les mots no les corconstances de cet échange."
+                },
+                {
+                    "personnage": "joueur",
+                    "texte": "Je préfère vous signaler ce qui me manqe plutôt  que de compléter ses paroles."
+                },
+                {
+                    "personnage": "lieutenant-morel",
+                    "texte": "Nous lui demanderons de préciser lui-même ce qu'il a vu.",
+                    "son": "lieutenant-morel",
+                    "volumeSon": 0.3
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Reconnaître les limites de ton souvenir",
+                    "next": "reactionEnqueteurBryan"
+                }
+            ]
+        },
+        "reactionEnqueteurBryan": {
+            "dialogues": [
+                {
+                    "personnage": "lieutenant-morel",
+                    "texte": "Très bien. Nous  vérifirons ses  horaires et son trajets.",
+                    "son": "lieutenant-morel",
+                    "volumeSon": 0.3
+                },
+                {
+                    "personnage": "lieutenant-morel",
+                    "texte": "Cela précise ce que vous m'aviez déjà déclaré au téléphone.",
+                    "condition": {
+                        "variable": "temoignageBryanSignalePolice",
+                        "operateur": "===",
+                        "valeur": true
+                    }
+                },
+                {
+                    "personnage": "lieutenant-morel",
+                    "texte": "J'ajoute cette information à votre déposition.",
+                    "condition": {
+                        "variable": "temoignageBryanSignalePolice",
+                        "operateur": "!==",
+                        "valeur": true
+                    }
+                },
+                {
+                    "personnage": "lieutenant-morel",
+                    "texte": "Le fait d'avoir noté ses mots exacts est utile.",
+                    "condition": {
+                        "variable": "temoignageBryanTransmisPrecis",
+                        "operateur": "===",
+                        "valeur": true
+                    }
+                },
+                {
+                    "personnage": "lieutenant-morel",
+                    "texte": "Ne confrontez plus Bryan vous-même. S'il détient une information, nous nous en chargerons."
+                },
+                {
+                    "personnage": "lieutenant-morel",
+                    "texte": "La direction qu'il vous a indiquée est une piste à vérifier, pas une confirmation du trajet d'Eva.",
+                    "condition": {
+                        "variable": "directionBryanTransmisePolice",
+                        "operateur": "===",
+                        "valeur": true
+                    }
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Accepter",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "D'accord"
+                    },
+                    "next": "finDeposition"
+                }
+            ]
+        },
+        "finDeposition": {
+            "dialogues": [
+                {
+                    "personnage": "lieutenant-morel",
+                    "texte": "Votre témoignage est terminé pour aujourd'hui.",
+                    "son": "lieutenant-morel",
+                    "volumeSon": 0.3
+                },
+                {
+                    "personnage": "lieutenant-morel",
+                    "texte": "Nous pourrons vous contacter de nouveau si certains éléments doivent être précisés."
+                },
+                {
+                    "personnage": "lieutenant-morel",
+                    "texte": "Gardez votre téléphone accessible et prévenez-nous immédiatement si Eva vous contacte."
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Le lieutenant Morel te rend ton téléphone."
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Quitter la  salle d'audition",
+                    "message": {
+                        "personnage": "narrateur",
+                        "texte": "Tu rejoint le couloir, épuisé d'avoir repris chacin de tes échanges."
+                    },
+                    "next": "couloirApresDeposition"
+                }
+            ]
+        },
+        "couloirApresDeposition": {
+            "dialogues": [
+                {
+                    "personnage": "narrateur",
+                    "texte": "Zoé est de nouveau dans le couloir, près d'une salle d'audition. ses yeux sont rouges.",
+                    "fond": "sortie_zoe_interogatoire"
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Émelyne attend encore son tour, le dos droit mais les mains crispées."
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Bryan n'est plus dans le couloir."
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Christophe parle toujours avec plusieurs enquêteurs."
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Parler brièvement à Zoé",
+                    "next": "zoeApresDeposition"
+                },
+                {
+                    "texte": "Faire un signe à Emelyne",
+                    "next": "emelyneApresDeposition"
+                },
+                {
+                    "texte": "Sortir sans déranger les autres",
+                    "next": "revelationVideosurveillance"
+                }
+            ]
+        },
+        "zoeApresDeposition": {
+            "dialogues": [
+                {
+                    "personnage": "zoe",
+                    "relationAvec": "zoe",
+                    "son": "zoe",
+                    "variantes": {
+                        "negative": "C'est fini pour toi aussi ?",
+                        "neutre": "Ils t'ont posé beaucoup de questions ?",
+                        "amicale": "J'ai l'impression d'avoir raconté la même scène cent fois.",
+                        "proche": "Chaque fois que je raconte son départ, j'ai l'impression de la regarder disparaître encore une fois."
+                    }
+                },
+                {
+                    "personnage": "joueur",
+                    "texte": "Ils essaient de reconstituer chaque minute."
+                },
+                {
+                    "personnage": "zoe",
+                    "texte": "J'espère qu'une de nos réponses leur donnera quelque chose."
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Lui promettre de la prévenir",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Je te préviens dès que j'apprends quoi que ce soit."
+                    },
+                    "effet": {
+                        "relationZoe": 1,
+                        "confianceZoe": 1
+                    },
+                    "next": "revelationVideosurveillance"
+                }
+            ]
+        },
+        "emelyneApresDeposition": {
+            "dialogues": [
+                {
+                    "personnage": "emelyne",
+                    "relationAvec": "emelyne",
+                    "son": "emelyne",
+                    "variantes": {
+                        "negative": "C'est terminé ?",
+                        "neutre": "Ça s'est bien passé ?",
+                        "amicale": "Tu as l'air épuisé.",
+                        "proche": "Je t'écris dès que je sors. Ne reste pas seul avec tout ça."
+                    }
+                },
+                {
+                    "personnage": "joueur",
+                    "texte": "Ils m'ont fait raconter toute la soirée et relire les derniers messages d'Eva.",
+                    "condition": {
+                        "variable": "soireeHorreurAcceptee",
+                        "operateur": "===",
+                        "valeur": true
+                    }
+                },
+                {
+                    "personnage": "joueur",
+                    "texte": "Ils m'ont demandé de reprendre mes échanges avec Eva. J'ai bien précisé que je n'étais pas à la soirée.",
+                    "condition": {
+                        "variable": "soireeHorreurAcceptee",
+                        "operateur": "!==",
+                        "valeur": true
+                    }
+                },
+                {
+                    "personnage": "emelyne",
+                    "variantesConfiance": {
+                        "negative": "Je vois.",
+                        "faible": "Ça ne devait pas être facile.",
+                        "moyenne": "Revoir ses messages a dû rendre tout ça encore plus réel.",
+                        "haute": "Tu risques de repenser à chaque mot ce soir. Essaie de ne pas rester seul si ça devient trop lourd."
+                    }
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "La remercier",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Merci. Bon courage pour ta déposition."
+                    },
+                    "effet": {
+                        "relationEmelyne": 1,
+                        "confianceEmelyne": 1
+                    },
+                    "next": "revelationVideosurveillance"
+                }
+            ]
+        },
+        "revelationVideosurveillance": {
+            "fond": "sortie_commissariat",
+            "ambiance": "accueil_commissaria",
+            "dialogues": [
+                {
+                    "personnage": "narrateur",
+                    "texte": "Alors que {{nomJoueur}} se dirige vers la sortie, deux policiers avancent rapidement dans le couloir."
+                },
+                {
+                    "personnage": "policier",
+                    "texte": "On vient enfin de récupérer les images de vidéosurveillance de la grande avenue."
+                },
+                {
+                    "personnage": "autre-policier",
+                    "texte": "Elles couvrent bien l'heure de sa disparition ?"
+                },
+                {
+                    "personnage": "policier",
+                    "texte": "Oui. Préviens immédiatement le lieutenant Morel."
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Les deux policiers s'interrompent en remarquant {{nomJoueur}}, puis disparaissent derrière une porte."
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Essayer d'en savoir plus",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Excusez-moi... Est-ce qu'on voit Eva sur ces images ?"
+                    },
+                    "next": "refusInformationPolice"
+                },
+                {
+                    "texte": "Ne pas intervenir",
+                    "message": {
+                        "personnage": "narrateur",
+                        "texte": "{{nomJoueur}} comprend qu'aucune réponse ne lui sera donnée immédiatement."
+                    },
+                    "next": "sortieCommissariat"
+                }
+            ]
+        },
+        "refusInformationPolice": {
+            "dialogues": [
+                {
+                    "personnage": "policier",
+                    "texte": "Nous ne pouvons rien confirmer tant que les images n'ont pas été analysées."
+                },
+                {
+                    "personnage": "policier",
+                    "texte": "Le père d'Eva sera informé si elles apportent un élément utile."
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Le policier rejoint son collègue sans ajouter un mot."
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Quitter le commissariat",
+                    "next": "sortieCommissariat"
+                }
+            ]
+        },
+        "sortieCommissariat": {
+            "fond": "devant_commissaria_sortie",
+            "ambiance": "rue parisienne",
+            "dialogues": [
+                {
+                    "personnage": "narrateur",
+                    "texte": "À l'extérieur, l'air paraît plus froid que le matin."
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Les images de la grande avenue pourraient montrer Eva."
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Elles pourraient aussi montrer ce qui lui est arrivé."
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Mais pour l'instant, {{nomJoueur}} ne peut qu'attendre."
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Rentrer chez toi",
+                    "message": {
+                        "personnage": "narrateur",
+                        "texte": "{{nomJoueur}} reprend le chemin de son domicile."
+                    },
+                    "next": "messageApresCommissariat"
+                }
+            ]
+        },
+        "messageApresCommissariat": {
+            "fond": "chambre_joueur",
+            "ambiance": "chambre_joueur",
+            "dialogues": [
+                {
+                    "personnage": "systeme",
+                    "condition": {
+                        "variable": "relationEmelyne",
+                        "operateur": ">=",
+                        "valeur": 15
+                    },
+                    "texte": "Nouveau message d'Émelyne."
+                },
+                {
+                    "personnage": "emelyne",
+                    "condition": {
+                        "variable": "relationEmelyne",
+                        "operateur": ">=",
+                        "valeur": 15
+                    },
+                    "texte": "Je viens de sortir. Tu es bien rentré ?",
+                    "fond": "discussion_message_emelyne"
+                },
+                {
+                    "personnage": "systeme",
+                    "condition": {
+                        "variable": "relationEmelyne",
+                        "operateur": "<",
+                        "valeur": 15
+                    },
+                    "texte": "Le téléphone de {{nomJoueur}} reste silencieux."
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "{{nomJoueur}} ouvre machinalement la conversation avec Eva."
+                },
+                {
+                    "personnage": "systeme",
+                    "texte": "Eva : « On termine la soirée. Je rentre bientôt. Je te ferai signe quand je serai chez moi. »",
+                    "condition": {
+                        "variable": "soireeHorreurAcceptee",
+                        "operateur": "!==",
+                        "valeur": true
+                    }
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Les mots paraissent différents maintenant qu'ils figurent dans un dossier de police.",
+                    "condition": {
+                        "variable": "soireeHorreurAcceptee",
+                        "operateur": "!==",
+                        "valeur": true
+                    }
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Ce n'est pas sur l'écran qu'il retrouve la promesse d'Eva : elle l'avait faite de vive voix, avant de partir.",
+                    "condition": {
+                        "soireeHorreurAcceptee": true,
+                        "demandeMessageRetourEva": true
+                    }
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Cette promesse figure maintenant dans sa déposition comme un souvenir rapporté, pas comme un SMS reçu.",
+                    "condition": {
+                        "soireeHorreurAcceptee": true,
+                        "demandeMessageRetourEva": true
+                    }
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Il n'y avait pas de promesse de message au retour. La conversation est simplement restée sans nouvelle réponse d'Eva.",
+                    "condition": {
+                        "soireeHorreurAcceptee": true,
+                        "demandeMessageRetourEva": {
+                            "different": true
+                        }
+                    }
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Sa déposition a permis de préciser ce qu'il sait. Elle ne lui a pas donné la suite de l'histoire.",
+                    "condition": {
+                        "soireeHorreurAcceptee": true,
+                        "demandeMessageRetourEva": {
+                            "different": true
+                        }
+                    }
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Répondre à Émelyne",
+                    "condition": {
+                        "variable": "relationEmelyne",
+                        "operateur": ">=",
+                        "valeur": 15
+                    },
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Oui, je suis rentré. Merci de vérifier."
+                    },
+                    "effet": {
+                        "relationEmelyne": 1,
+                        "confianceEmelyne": 1
+                    },
+                    "next": "finChapitre10"
+                },
+                {
+                    "texte": "Verrouiller le téléphone",
+                    "message": {
+                        "personnage": "narrateur",
+                        "texte": "{{nomJoueur}} éteint l'écran, mais ses derniers échanges avec Eva restent présents dans son esprit."
+                    },
+                    "next": "finChapitre10"
+                }
+            ]
+        },
+        "finChapitre10": {
+            "dialogues": [
+                {
+                    "personnage": "narrateur",
+                    "texte": "La déposition est terminée, mais les questions sont plus nombreuses qu'avant."
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Il repense à ce qu'il a dit de ses regrets. Les avoir confiés au lieutenant n'a pas effacé cette sensation d'avoir réagi trop tard.",
+                    "condition": {
+                        "variable": "culpabiliteDeposition",
+                        "operateur": ">=",
+                        "valeur": 3
+                    }
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Les reproches de la veille pèsent encore, même après avoir distingué ses souvenirs de ce qu'il ne pouvait pas savoir.",
+                    "condition": {
+                        "culpabiliteDeposition": {
+                            "max": 2
+                        },
+                        "culpabiliteDisparitionEva": {
+                            "min": 1
+                        }
+                    }
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Il s'accroche à cette limite : vouloir comprendre ne l'oblige pas à se déclarer responsable de ce qu'il ignorait.",
+                    "condition": {
+                        "culpabiliteDeposition": {
+                            "max": 2
+                        },
+                        "culpabiliteDisparitionEva": {
+                            "max": 0
+                        }
+                    }
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Cette nuit-là, {{nomJoueur}} sait déjà qu'il aura du mal à dormir."
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Chapitre 10 terminé."
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Continuer vers le chapitre 11",
+                    "message": {
+                        "personnage": "narrateur",
+                        "texte": "Les souvenirs et les questions de {{nomJoueur}} vont se mêler pendant son sommeil."
+                    },
+                    "next": "chapitre11"
+                }
+            ]
+        }
+    }
+}

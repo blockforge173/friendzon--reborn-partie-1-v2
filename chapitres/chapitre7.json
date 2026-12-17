@@ -1,0 +1,3049 @@
+{
+    "titre": "Chapitre 7 - Soirée frisson",
+    "musique": "chapitre7",
+    "volumeMusique": 0.5,
+    "debut": "debutVacances",
+    "scenes": {
+        "messageEmelyne": {
+            "dialogues": [
+                {
+                    "personnage": "narrateur",
+                    "texte": "{{nomJoueur}} ouvre sa conversation avec Emelyn.",
+                    "fond": "discussion_emelyne_message"
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "L'inviter simplement",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Salut Emelyne. Eva et Zoé organisent une soirée film d'horreur ce soir. Elles m'ont invité et je voulais savoir si tu aimerais venir avec nous."
+                    },
+                    "effet": {
+                        "relationEmelyne": 1,
+                        "confianceEmelyne": 1
+                    },
+                    "next": "reponseEmelyne"
+                },
+                {
+                    "texte": "L'inviter avec humour",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Salut Emelyne. On organise une expérience scientifique : vérifier combien de mauvaise décision peuvent prendre les personnages d'un film d'horreur. Tu veux participer ?"
+                    },
+                    "effet": {
+                        "relationEmelyne": 2,
+                        "humour": 1,
+                        "confianceEmelyne": 1
+                    },
+                    "next": "reponseEmelyne"
+                }
+            ]
+        },
+        "reponseEmelyne": {
+            "dialogues": [
+                {
+                    "personnage": "emelyne",
+                    "texte": "Une soirée  film d'horreur ? je ne sais pas trop. Qui sera là ?",
+                    "son": "emelyne",
+                    "volumeSon": 0.3
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "La rassurer",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Seulement Zoé, Eva et moi. Tu peux refuser, bein sûr."
+                    },
+                    "effet": {
+                        "confianceEmelyne": 1
+                    },
+                    "next": "routeEmelyne"
+                },
+                {
+                    "texte": "Lui laisser le choix",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Si ça te tente, tu es la bienvenue. Sinon, aucun souci."
+                    },
+                    "effet": {
+                        "relationEmelyne": 1
+                    },
+                    "next": "routeEmelyne"
+                }
+            ]
+        },
+        "emelyneAccepte": {
+            "dialogues": [
+                {
+                    "personnage": "emelyne",
+                    "texte": "D'accord. Envoie-moi l'adresse et l'heure. Je vais essayer de ne pas arriver avec un livre.",
+                    "son": "emelyne",
+                    "volumeSon": 0.3
+                },
+                {
+                    "personnage": "systeme",
+                    "texte": "Emelyne participera à la soirée.",
+                    "son": "systeme",
+                    "volumeSon": 0.3
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Préparer la soirée",
+                    "message": {
+                        "personnage": "narrateur",
+                        "texte": "{{nomJoueur}} envoie l'adresse à Emelyne, puis commence à se préparer."
+                    },
+                    "next": "preparationQuatre"
+                }
+            ],
+            "effet": {
+                "emelynePresenteSoiree": true
+            }
+        },
+        "preparationTrois": {
+            "ambiance": "rue_parisienne",
+            "volumeAmbiance": 0.85,
+            "dialogues": [
+                {
+                    "personnage": "narrateur",
+                    "texte": "A l'approche de vingt heures, {{nomJoueur}} quitte son domicile pour rejoindre Zoé et Eva."
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Le ciel s'assombrit déjà et les rues deviennent progressivement plus calmes.",
+                    "fond": "direction_maison_zoe"
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Se rendre chez Zoé",
+                    "message": {
+                        "personnage": "narrateur",
+                        "texte": "{{nomJoueur}} prend  la direction de  la maison de Zoé."
+                    },
+                    "next": "arriveeTrois"
+                }
+            ]
+        },
+        "preparationQuatre": {
+            "ambiance": "rue_parisienne",
+            "volumeAmbiance": 0.85,
+            "dialogues": [
+                {
+                    "personnage": "narrateur",
+                    "texte": "A l'approche de vingt heures, {{nomJoueur}} quitte son domicile pour rejoindre Zoé, Eva et Emelyne.",
+                    "fond": "direction_maison_zoe"
+                },
+                {
+                    "personnage": "emelyne",
+                    "texte": "Emelyne confirme qu'elle est déjà en chemin."
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Se rendre chez Zoé",
+                    "message": {
+                        "personnage": "narrateur",
+                        "texte": "{{nomJoueur}} prend  la direction de  la maison de Zoé."
+                    },
+                    "next": "arriveeQuatre"
+                }
+            ]
+        },
+        "choixFilmTrois": {
+            "dialogues": [
+                {
+                    "personnage": "zoe",
+                    "texte": "J'ai préparé trois films : fantôme, tueur masqué ou film incompréhensible.",
+                    "son": "zoe",
+                    "volumeSon": 0.3
+                },
+                {
+                    "personnage": "eva",
+                    "son": "eva",
+                    "volumeSon": 0.3,
+                    "variantes": {
+                        "negative": "Choisis rapidement.",
+                        "neutre": "Je te laisse choisir",
+                        "amicale": "{{nomJoueur}}, tu veux choisir ?",
+                        "proche": "Je préfère te laisser choisir. Zoé sélectionnera forcément le pire."
+                    }
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Choisir le film de fantômes",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "On commence par le film de fantômes."
+                    },
+                    "effet": {
+                        "filmChoisi": "fantomes"
+                    },
+                    "next": "installationTrois"
+                },
+                {
+                    "texte": "Choisir le tueur masqué",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Le tueur masqué. Au moins, on saura pourquoi les personnage  courent."
+                    },
+                    "effet": {
+                        "filmChoisi": "tueur"
+                    },
+                    "next": "installationTrois"
+                },
+                {
+                    "texte": "Laisser Zoé décider",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Je laisse Zoé choisir. je veux voir jusqu'où va son mauvais goût."
+                    },
+                    "effet": {
+                        "relationZoe": 2,
+                        "filmChoisi": "inexplicable",
+                        "confianceZoe": 1
+                    },
+                    "next": "installationTrois"
+                }
+            ]
+        },
+        "choixFilmQuatre": {
+            "dialogues": [
+                {
+                    "personnage": "zoe",
+                    "texte": "Trois possibilités : fantômes, tueur masqué ou fil inconpréhensible. ",
+                    "son": "zoe",
+                    "volumeSon": 0.3
+                },
+                {
+                    "personnage": "emelyne",
+                    "texte": "Tu présentes vraiment le troisième comme un argument positif ?",
+                    "son": "emelyne",
+                    "volumeSon": 0.3
+                },
+                {
+                    "personnage": "eva",
+                    "texte": "{{nomJoueur}}, tu devrais choisir avant qu'elles commencent à débattre pendant une heure.",
+                    "son": "eva",
+                    "volumeSon": 0.3
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Choisir le film de fantômes",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "On commence par le film de fantômes."
+                    },
+                    "effet": {
+                        "filmChoisi": "fantomes",
+                        "relationEva": 1
+                    },
+                    "next": "installationQuatre"
+                },
+                {
+                    "texte": "Choisir le tueur masqué",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Le tueur masqué. Emelyne pourra analyser toutes les mauvaises décisions."
+                    },
+                    "effet": {
+                        "filmChoisi": "tueur",
+                        "relationEmelyne": 1
+                    },
+                    "next": "installationQuatre"
+                },
+                {
+                    "texte": "Laisser Zoé décider",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Zoé a organisé la soirée. Je lui laisse la responsabilité du traumatisme collectif."
+                    },
+                    "effet": {
+                        "filmChoisi": "inexplicable",
+                        "relationZoe": 2,
+                        "humour": 1,
+                        "confianceZoe": 1
+                    },
+                    "next": "installationQuatre"
+                }
+            ]
+        },
+        "finChapitre7": {
+            "dialogues": [
+                {
+                    "personnage": "narrateur",
+                    "texte": "Tu regarde une dernière fois l'heure."
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Quelque chose ne va pas."
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Chapitre 7 terminé."
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Continuer vers le chapitre 8",
+                    "message": {
+                        "personnage": "narrateur",
+                        "texte": "L'absence de nouvelle d'eva marque le début d'une nuit inquiétante."
+                    },
+                    "next": "chapitre8"
+                }
+            ]
+        },
+        "baiserEva": {
+            "choix": [],
+            "dialogues": [],
+            "conditions": [
+                {
+                    "si": {
+                        "variable": "evaFroideApresChapitre6",
+                        "operateur": "===",
+                        "valeur": true
+                    },
+                    "next": "baiserEvaRefus"
+                },
+                {
+                    "si": {
+                        "variable": "relationEva",
+                        "operateur": "<",
+                        "valeur": 5
+                    },
+                    "next": "baiserEvaRefus"
+                },
+                {
+                    "si": {
+                        "variable": "confianceEva",
+                        "operateur": "<",
+                        "valeur": 5
+                    },
+                    "next": "baiserEvaRefus"
+                },
+                {
+                    "sinon": "baiserEvaEvaluation"
+                }
+            ]
+        },
+        "baiserEvaEvaluation": {
+            "choix": [],
+            "dialogues": [],
+            "conditions": [
+                {
+                    "si": {
+                        "variable": "relationEva",
+                        "operateur": "<",
+                        "valeur": 15
+                    },
+                    "next": "baiserEvaHesitation"
+                },
+                {
+                    "si": {
+                        "variable": "confianceEva",
+                        "operateur": "<",
+                        "valeur": 15
+                    },
+                    "next": "baiserEvaHesitation"
+                },
+                {
+                    "sinon": "baiserEvaAccepte"
+                }
+            ]
+        },
+        "baiserEvaRefus": {
+            "dialogues": [
+                {
+                    "personnage": "eva",
+                    "texte": "Non, je préfère qu'on en reste là.",
+                    "son": "eva",
+                    "volumeSon": 0.3
+                },
+                {
+                    "personnage": "joueur",
+                    "texte": "D'accord. Je restpecte ton choix."
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Lui demander de prévenir quand elle sera rentrée.",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Tu me feras signe quand tu seras rentrée ?"
+                    },
+                    "effet": {
+                        "demandeMessageRetourEva": true
+                    },
+                    "next": "promesseEva"
+                }
+            ],
+            "effet": {
+                "baiserEvaRefuse": true
+            }
+        },
+        "baiserEvaHesitation": {
+            "dialogues": [
+                {
+                    "personnage": "eva",
+                    "texte": "Je ne sais pas. Pas ce soir d'accord ?",
+                    "son": "eva",
+                    "volumeSon": 0.3
+                },
+                {
+                    "personnage": "joueur",
+                    "texte": "Vien sûr. Ne te sens pas obligée."
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Lui demander de prévenir quand elle sera rentrée.",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Tu me feras signe quand tu seras rentrée ?"
+                    },
+                    "effet": {
+                        "demandeMessageRetourEva": true
+                    },
+                    "next": "promesseEva"
+                }
+            ],
+            "effet": {
+                "baiserEvaHesitation": true
+            }
+        },
+        "baiserEvaAccepte": {
+            "dialogues": [
+                {
+                    "personnage": "eva",
+                    "texte": "Oui, tu peux.",
+                    "son": "eva",
+                    "volumeSon": 0.3
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Tu déposes doucement  un baiser sur son front."
+                },
+                {
+                    "personnage": "eva",
+                    "texte": "Bonne nuit {{nomJoueur}}."
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Lui demander de prévenir quand elle sera rentrée.",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Tu me feras signe quand tu seras rentrée ?"
+                    },
+                    "effet": {
+                        "demandeMessageRetourEva": true
+                    },
+                    "next": "promesseEva"
+                }
+            ],
+            "effet": {
+                "baiserEvaAccepte": true
+            }
+        },
+        "invitationNormale": {
+            "fond": "discussion_eva_message",
+            "ambiance": "chambre_joueur",
+            "volumeAmbiance": 0.85,
+            "dialogues": [
+                {
+                    "personnage": "systeme",
+                    "texte": "Nouveau message d'Eva.",
+                    "son": "systeme",
+                    "volumeSon": 0.3
+                },
+                {
+                    "personnage": "eva",
+                    "son": "eva",
+                    "volumeSon": 0.3,
+                    "variantes": {
+                        "negative": "Salut. Zoé organise une soirée films d'horreur ce soir. Elle m'a demandé de te proposer de venir.",
+                        "neutre": "Salut, {{nomJoueur}}. Zoé organise une soirée films d'horreur ce soir. ça te dirait de venir.",
+                        "amicale": "Salut, {{nomJoueur}}. Zoé veut organiser une soirée films d'horreur ce soir et elle aimerait que tu viennes avec nous.",
+                        "proche": "Salut? {{nomJoueur}}. Zoé organise une soirée films d'horreur ce soir. J'aimerais vraiment que tu viennes avec nous."
+                    }
+                },
+                {
+                    "personnage": "eva",
+                    "variantesConfiance": {
+                        "negative": "Tu n'est évidemment pas obligé.",
+                        "faible": "Ce sura simplement Zoé, moi et peut-être toi.",
+                        "moyenne": "Ce sera une soirée tranquille entre nous.",
+                        "haute": "Je crois que la soirée serait beaucoup plus agréable si tu étais là."
+                    }
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Accepter avec enthousiasme",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Avec plaisir. une soirée films d'horreur pour commencer les vacance, ça me va parfaitement."
+                    },
+                    "effet": {
+                        "relationEva": 2,
+                        "relationZoe": 1,
+                        "soireeHorreurAcceptee": true,
+                        "confianceZoe": 1,
+                        "confianceEva": 1
+                    },
+                    "next": "invitationAcceptee"
+                },
+                {
+                    "texte": "Accepter en plaisantant",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "D'accord, mais je refuse d'être responsable si Zoé choisit un film tellement mauvais qu'il devient vraiment terrifiant."
+                    },
+                    "effet": {
+                        "relationEva": 1,
+                        "relationZoe": 2,
+                        "humour": 1,
+                        "soireeHorreurAcceptee": true,
+                        "confianceZoe": 1
+                    },
+                    "next": "invitationAcceptee"
+                },
+                {
+                    "texte": "Demander qui sera présent",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Pourquoi pas. Qui sera là ?"
+                    },
+                    "next": "participants"
+                }
+            ]
+        },
+        "debutVacances": {
+            "dialogues": [
+                {
+                    "personnage": "narrateur",
+                    "texte": "Quelques semaines se sont écoulées depuis le déjeuner. Les vacances universitaires commencent enfin."
+                }
+            ],
+            "fond": "discussion_eva_message",
+            "ambiance": "chambre_joueur",
+            "volumeAmbiance": 0.85,
+            "next": "routeDebutVacances",
+            "effet": {
+                "soireeHorreurAcceptee": false,
+                "emelynePresenteSoiree": false,
+                "procheEvaSoiree": false,
+                "procheEmelyneSoiree": false,
+                "ideeSortieVacances": false,
+                "baiserEvaAccepte": false,
+                "baiserEvaHesitation": false,
+                "baiserEvaRefuse": false,
+                "demandeMessageRetourEva": false,
+                "evaMessageRetourNonRecu": false,
+                "filmChoisi": "",
+                "evaReconciliationChapitre7": false
+            },
+            "choix": []
+        },
+        "routeDebutVacances": {
+            "choix": [],
+            "dialogues": [],
+            "conditions": [
+                {
+                    "si": {
+                        "variable": "evaFroideApresChapitre6",
+                        "operateur": "===",
+                        "valeur": true
+                    },
+                    "next": "debutFroid"
+                },
+                {
+                    "si": {
+                        "variable": "typeRepasChapitre6",
+                        "operateur": "===",
+                        "valeur": "amical"
+                    },
+                    "next": "souvenirAmical"
+                },
+                {
+                    "si": {
+                        "variable": "typeRepasChapitre6",
+                        "operateur": "===",
+                        "valeur": "proche"
+                    },
+                    "next": "souvenirProche"
+                },
+                {
+                    "si": {
+                        "variable": "typeRepasChapitre6",
+                        "operateur": "===",
+                        "valeur": "tresProche"
+                    },
+                    "next": "souvenirTresProche"
+                },
+                {
+                    "si": {
+                        "variable": "typeRepasChapitre6",
+                        "operateur": "===",
+                        "valeur": "groupe"
+                    },
+                    "next": "souvenirGroupe"
+                },
+                {
+                    "si": {
+                        "variable": "typeRepasChapitre6",
+                        "operateur": "===",
+                        "valeur": "seul"
+                    },
+                    "next": "souvenirSeul"
+                },
+                {
+                    "sinon": "invitationNormale"
+                }
+            ]
+        },
+        "souvenirAmical": {
+            "dialogues": [
+                {
+                    "personnage": "narrateur",
+                    "texte": "Depuis le déjeuner, tu connais quelques-uns des goûts et habitudes d'Eva. Rien ne t'oblige à donner un autre sens à cette amitié."
+                }
+            ],
+            "next": "routeBilanNormal",
+            "choix": []
+        },
+        "souvenirProche": {
+            "dialogues": [
+                {
+                    "personnage": "narrateur",
+                    "texte": "Tu repenses au déjeuner à deux. Tu as appris à mieux connaître Eva, sans pour autant savoir tout ce qu'elle ressent."
+                }
+            ],
+            "next": "routeBilanNormal",
+            "choix": []
+        },
+        "souvenirTresProche": {
+            "dialogues": [
+                {
+                    "personnage": "narrateur",
+                    "texte": "Ce déjeuner à deux a compté. Tu sais pourtant qu'un moment de complicité ne constitue pas une promesse."
+                }
+            ],
+            "next": "routeBilanNormal",
+            "choix": []
+        },
+        "souvenirGroupe": {
+            "dialogues": [
+                {
+                    "personnage": "narrateur",
+                    "texte": "Le déjeuner avec  les autres t'a donné une occasion de mieux connaître le groupe."
+                }
+            ],
+            "next": "routeBilanNormal",
+            "choix": []
+        },
+        "souvenirSeul": {
+            "dialogues": [
+                {
+                    "personnage": "narrateur",
+                    "texte": "Tu avais choisie de déjeuner seul. Les vacances offrent une nouvelle occasion de retrouver les autres, si tu en as envie."
+                }
+            ],
+            "next": "routeBilanNormal",
+            "choix": []
+        },
+        "routeBilanNormal": {
+            "choix": [],
+            "dialogues": [],
+            "conditions": [
+                {
+                    "si": {
+                        "variable": "tonRepasEvaChapitre6",
+                        "operateur": "===",
+                        "valeur": "reserve"
+                    },
+                    "next": "souvenirReserve"
+                },
+                {
+                    "si": {
+                        "variable": "issueInterventionBryanChapitre6",
+                        "operateur": "===",
+                        "valeur": "excuses"
+                    },
+                    "next": "souvenirExcuse"
+                },
+                {
+                    "si": {
+                        "variable": "issueInterventionBryanChapitre6",
+                        "operateur": "===",
+                        "valeur": "limite"
+                    },
+                    "next": "souvenirLimite"
+                },
+                {
+                    "si": {
+                        "variable": "issueInterventionBryanChapitre6",
+                        "operateur": "===",
+                        "valeur": "calme"
+                    },
+                    "next": "souvenirCalme"
+                },
+                {
+                    "sinon": "invitationNormale"
+                }
+            ]
+        },
+        "souvenirReserve": {
+            "dialogues": [
+                {
+                    "personnage": "narrateur",
+                    "texte": "Eva avait préféré arréter les question personnelles. Tu peux respecter cette limite sans renoncer à la connaître."
+                }
+            ],
+            "next": "invitationNormale",
+            "choix": []
+        },
+        "souvenirExcuse": {
+            "dialogues": [
+                {
+                    "personnage": "narrateur",
+                    "texte": "Tu avais présenté tes excuses pendant le déjeuner. il reste important de ne pas reproduire le même affrontement."
+                }
+            ],
+            "next": "invitationNormale",
+            "choix": []
+        },
+        "souvenirLimite": {
+            "dialogues": [
+                {
+                    "personnage": "narrateur",
+                    "texte": "Tu avais laissé Eva décider elle-même de la suite du déjeuner. Cette liberté compte toujours."
+                }
+            ],
+            "next": "invitationNormale",
+            "choix": []
+        },
+        "souvenirCalme": {
+            "dialogues": [
+                {
+                    "personnage": "narrateur",
+                    "texte": "L'échange avec Bryan était resté calme. Tu n'as pas besoin de transformerr chaque rencontre en compétition."
+                }
+            ],
+            "next": "invitationNormale",
+            "choix": []
+        },
+        "debutFroid": {
+            "dialogues": [
+                {
+                    "personnage": "narrateur",
+                    "texte": "Depuis le déjeuner interronpu, Eva reste polie en cours, mais garde ses distances. Les semaine écoulées n'ont pas  réglé le conflit."
+                },
+                {
+                    "personnage": "systeme",
+                    "texte": "Nouveau message d'Eva.",
+                    "son": "systeme",
+                    "volumeSon": 0.3
+                },
+                {
+                    "personnage": "eva",
+                    "texte": "Salut. Zoé organise une soirée films d'horreur ce soir. Elle m'a demandé de te transmettre son invitation.",
+                    "son": "eva",
+                    "volumeSon": 0.3
+                },
+                {
+                    "personnage": "eva",
+                    "texte": "Je préfère qu'on ne revienne pas sur le déjeuner par messages."
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Reconnaître ta responsabilité",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Je comprends. Je suis désolé de ne pas avoir respecté ce que tu me demandais."
+                    },
+                    "effet": {
+                        "confianceEva": 1
+                    },
+                    "next": "excusesFroid"
+                },
+                {
+                    "texte": "Accepter sans insister",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "D'accord, merci de m'avoir prévenu."
+                    },
+                    "effet": {
+                        "soireeHorreurAcceptee": true
+                    },
+                    "next": "invitationAcceptee"
+                },
+                {
+                    "texte": "Lui reprocher de rester distante",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Tu comptes  vraiment rester fâché pour ça ?"
+                    },
+                    "effet": {
+                        "confianceEva": -2,
+                        "relationEva": -1
+                    },
+                    "next": "reprocheFroid"
+                },
+                {
+                    "texte": "Décliner poliment",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Merci pour l'invitation, je vais rester chez moi."
+                    },
+                    "effet": {
+                        "soireeHorreurAcceptee": false
+                    },
+                    "next": "refusSoiree"
+                },
+                {
+                    "texte": "Demander qui sera présent",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Pourquoi pas. Qui sera là ?"
+                    },
+                    "next": "participants"
+                }
+            ]
+        },
+        "excusesFroid": {
+            "dialogues": [
+                {
+                    "personnage": "eva",
+                    "texte": "Merci de le reconnaître. mais j'ai besoin de voir que tu as compris, pas seulement de l'entendre.",
+                    "son": "eva",
+                    "volumeSon": 0.3
+                },
+                {
+                    "personnage": "eva",
+                    "texte": "Si tu viens ce soir, j'aimerais que ce soit simplement pour passer un bon moment avec les autres."
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Accepter cette limite",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Bien sûr. Je ne te demanderai rien de plus."
+                    },
+                    "effet": {
+                        "soireeHorreurAcceptee": true
+                    },
+                    "next": "invitationAcceptee"
+                },
+                {
+                    "texte": "Décliner poliment",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Je préfère rester chez moi ce soir."
+                    },
+                    "effet": {
+                        "soireeHorreurAcceptee": false
+                    },
+                    "next": "refusSoiree"
+                }
+            ]
+        },
+        "reprocheFroid": {
+            "dialogues": [
+                {
+                    "personnage": "eva",
+                    "texte": "Ce n'est pas une question de durée. Je t'ai demandé d'arrêter et tu m'as pas écoutée.",
+                    "son": "eva",
+                    "volumeSon": 0.3
+                },
+                {
+                    "personnage": "eva",
+                    "texte": "Je ne veux pas reprendre cette dispute."
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Arrêter la diiscussion et accepter",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "D'accord. Je viendrai pour la soirée."
+                    },
+                    "effet": {
+                        "soireeHorreurAcceptee": true
+                    },
+                    "next": "invitationAcceptee"
+                },
+                {
+                    "texte": "Décliner",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Je ne viendrai pas."
+                    },
+                    "effet": {
+                        "soireeHorreurAcceptee": false
+                    },
+                    "next": "refusSoiree"
+                }
+            ]
+        },
+        "invitationAccepteeFroid": {
+            "dialogues": [
+                {
+                    "personnage": "eva",
+                    "texte": "D'accord. Je préviens Zoé.",
+                    "son": "eva",
+                    "volumeSon": 0.3
+                },
+                {
+                    "personnage": "eva",
+                    "texte": "Rendez-vous chez elle vers vingt heures."
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Proposer d'inviter Emelyne",
+                    "condition": {
+                        "variable": "relationEmelyne",
+                        "operateur": ">=",
+                        "valeur": 15
+                    },
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Est-ce que ça vous dérangerait si je proposais aussi à Emelyne de venir ?"
+                    },
+                    "next": "propositionEmelyne"
+                },
+                {
+                    "texte": "Confirmer l'heure",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "ça marche. Je serai chez Zoé à vingt heures."
+                    },
+                    "effet": {
+                        "emelynePresenteSoiree": false
+                    },
+                    "next": "preparationTrois"
+                }
+            ]
+        },
+        "participantsFroid": {
+            "dialogues": [
+                {
+                    "personnage": "eva",
+                    "texte": "Zoé et moi, pour le moment.",
+                    "son": "eva",
+                    "volumeSon": 0.3
+                },
+                {
+                    "personnage": "eva",
+                    "texte": "On fera ça chez Zoé. Ses parents sont absents pour la soirée."
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Accepter l'invitation",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Daccord. Je serai là."
+                    },
+                    "effet": {
+                        "soireeHorreurAcceptee": true
+                    },
+                    "next": "invitationAcceptee"
+                },
+                {
+                    "texte": "Proposer d'inviter Emelyne",
+                    "condition": {
+                        "variable": "relationEmelyne",
+                        "operateur": ">=",
+                        "valeur": 15
+                    },
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "ça me va. Est-ce que ça vous dérangerait si je proposais aussi à Emelyne de venir ?"
+                    },
+                    "effet": {
+                        "soireeHorreurAcceptee": true
+                    },
+                    "next": "propositionEmelyne"
+                },
+                {
+                    "texte": "Décliner l'invitation",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Merci, mais je vais rester chez moi ce soir."
+                    },
+                    "effet": {
+                        "soireeHorreurAcceptee": false
+                    },
+                    "next": "refusSoiree"
+                }
+            ]
+        },
+        "participantsNormal": {
+            "dialogues": [
+                {
+                    "personnage": "eva",
+                    "son": "eva",
+                    "volumeSon": 0.3,
+                    "variantes": {
+                        "negative": "Zoé et moi.",
+                        "neutre": "Pour le moment, Zoé et moi.",
+                        "amicale": "Pour le moment, Zoé et moi. Zoé voulait une petite soirée.",
+                        "proche": "Pour le moment, Zoé et moi. Mais j'espérais que tu accepterais de nous rejoindre."
+                    }
+                },
+                {
+                    "personnage": "eva",
+                    "texte": "On fera ça chez Zoé. Ses parents sont absents pour la soirée."
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Accepter l'invitation",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "D'accord. Je serait là."
+                    },
+                    "effet": {
+                        "relationEva": 2,
+                        "soireeHorreurAcceptee": true,
+                        "confianceEva": 1
+                    },
+                    "next": "invitationAcceptee"
+                },
+                {
+                    "texte": "Proposer d'inviter Emelyne",
+                    "condition": {
+                        "variable": "relationEmelyne",
+                        "operateur": ">=",
+                        "valeur": 15
+                    },
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "ça me va. Est-ce que ça vous dérangerait si je proposais aussi à Emelyne de venir ?"
+                    },
+                    "effet": {
+                        "soireeHorreurAcceptee": true
+                    },
+                    "next": "propositionEmelyne"
+                },
+                {
+                    "texte": "Décliner l'invitation",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Merci, mais je vais rester chez moi ce soir."
+                    },
+                    "effet": {
+                        "soireeHorreurAcceptee": false
+                    },
+                    "next": "refusSoiree"
+                }
+            ]
+        },
+        "propositionEmelyneNormal": {
+            "dialogues": [
+                {
+                    "personnage": "eva",
+                    "son": "eva",
+                    "volumeSon": 0.3,
+                    "variantes": {
+                        "negative": "Je suppose que ça pose pas de problème.",
+                        "neutre": "ça ne me dérange pas.",
+                        "amicale": "Bien sûr. Je pense que ça pourrait être sympa.",
+                        "proche": "Bien sûr. Je serais contente qu'elle vienne aussi."
+                    }
+                },
+                {
+                    "personnage": "eva",
+                    "texte": "Je vais quand même demander à Zoé"
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Queslques instants plus tard, Eva transmet la réponse de Zoé."
+                },
+                {
+                    "personnage": "eva",
+                    "texte": "Zoé a répondu : « Evidemment qu'elle peut venir. Il est temps qu'elle sorte un peu de son CDI. »"
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Ecrire à Emalyne",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Je vais lui proposer."
+                    },
+                    "next": "messageEmelyne"
+                },
+                {
+                    "texte": "Renoncer à l'inviter",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Finalement, je préfère ne pas la déranger au dernier moment."
+                    },
+                    "effet": {
+                        "emelynePresenteSoiree": false
+                    },
+                    "next": "preparationTrois"
+                }
+            ]
+        },
+        "propositionEmelyne": {
+            "choix": [],
+            "dialogues": [],
+            "conditions": [
+                {
+                    "si": {
+                        "variable": "evaFroideApresChapitre6",
+                        "operateur": "===",
+                        "valeur": true
+                    },
+                    "next": "propositionEmelyneFroid"
+                },
+                {
+                    "sinon": "propositionEmelyneNormal"
+                }
+            ]
+        },
+        "refusSoireeFroid": {
+            "dialogues": [
+                {
+                    "personnage": "eva",
+                    "texte": "D'accord. Bonne soirée.",
+                    "son": "eva",
+                    "volumeSon": 0.3
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Tu pose ton téléphone et passe finalement la soirée chez toi."
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Tu passes la soirée chez toi. Tu ne sais pas comment sa déroule la soirée chez Zoé."
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Terminer la soirée",
+                    "message": {
+                        "personnage": "narrateur",
+                        "texte": "Tu termine ta soirée a réviser."
+                    },
+                    "next": "messageRetourRefus"
+                }
+            ]
+        },
+        "refusSoireeNormal": {
+            "dialogues": [
+                {
+                    "personnage": "eva",
+                    "son": "eva",
+                    "volumeSon": 0.3,
+                    "variantes": {
+                        "negative": "D'accord.",
+                        "neutre": "D'accird. Une prochaine fois, peut-être.",
+                        "amicale": "Dommage. J'espère qu'on pourra se voir pendant les vacances.",
+                        "proche": "Dommage... J'aurais vraiment aimé que tu sois avec nous ce soir."
+                    }
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Tu pose ton téléphone et passe finalement la soirée chez toi."
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Tu passes la soirée chez toi. Tu ne sais pas comment sa déroule la soirée chez Zoé."
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Terminer la soirée",
+                    "message": {
+                        "personnage": "narrateur",
+                        "texte": "Tu termine ta soirée a réviser."
+                    },
+                    "next": "messageRetourRefus"
+                }
+            ]
+        },
+        "refusSoiree": {
+            "choix": [],
+            "dialogues": [],
+            "conditions": [
+                {
+                    "si": {
+                        "variable": "evaFroideApresChapitre6",
+                        "operateur": "===",
+                        "valeur": true
+                    },
+                    "next": "refusSoireeFroid"
+                },
+                {
+                    "sinon": "refusSoireeNormal"
+                }
+            ]
+        },
+        "messageRetourRefus": {
+            "dialogues": [
+                {
+                    "personnage": "narrateur",
+                    "texte": "Plus tard, une notification apparaît sur ton téléphone."
+                },
+                {
+                    "personnage": "eva",
+                    "texte": "On termine la soirée. Je rentre bientôt. Je te ferai signe quand je serai chez moi."
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Tu n'as pas assisté à la soirée et tu ne sais ien de ce qui s'y est passé."
+                }
+            ],
+            "fond": "discussion_eva_message",
+            "next": "attenteMessageRefus",
+            "effet": {
+                "demandeMessageRetourEva": false
+            },
+            "choix": []
+        },
+        "attenteMessageRefus": {
+            "dialogues": [
+                {
+                    "personnage": "narrateur",
+                    "texte": "Le temps passe. Aucun autre message d'Eva n'arrive."
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Terminer le chapitre 7",
+                    "message": {
+                        "personnage": "narrateur",
+                        "texte": "La soirée se termine et tu n'a toujours pas de message d'Eva."
+                    },
+                    "effet": {
+                        "evaMessageRetourNonRecu": true
+                    },
+                    "next": "finChapitre7Refus"
+                }
+            ]
+        },
+        "routeEmelyne": {
+            "choix": [],
+            "dialogues": [],
+            "conditions": [
+                {
+                    "si": {
+                        "variable": "confianceEmelyne",
+                        "operateur": "<=",
+                        "valeur": 0
+                    },
+                    "next": "emelyneDecline"
+                },
+                {
+                    "si": {
+                        "variable": "relationEmelyne",
+                        "operateur": "<=",
+                        "valeur": 0
+                    },
+                    "next": "emelyneDecline"
+                },
+                {
+                    "sinon": "emelyneAccepte"
+                }
+            ]
+        },
+        "emelyneDecline": {
+            "dialogues": [
+                {
+                    "personnage": "emelyne",
+                    "texte": "Merci de m'avoir proposé, mais je préfère rester chez moi ce soir.",
+                    "son": "emelyne",
+                    "volumeSon": 0.3
+                },
+                {
+                    "personnage": "joueur",
+                    "texte": "Pas de problème. Bonne soirée !"
+                }
+            ],
+            "next": "preparationTrois",
+            "effet": {
+                "emelynePresenteSoiree": false
+            },
+            "choix": []
+        },
+        "arriveeTroisNormal": {
+            "fond": "devant_maison_zoe",
+            "ambiance": "rue_calme_nuit",
+            "volumeAmbiance": 0.85,
+            "dialogues": [
+                {
+                    "personnage": "narrateur",
+                    "texte": "A vingt heures précises, tu arrive devant la maison de Zoé."
+                },
+                {
+                    "personnage": "zoe",
+                    "son": "zoe",
+                    "volumeSon": 0.3,
+                    "variantes": {
+                        "negative": "Tu es venu.",
+                        "neutre": "Tu es là !",
+                        "amicale": "{{nomJoueur}} ! Entre vite.",
+                        "proche": "Enfin ! J'allais commencer le film sans toi uniquement pour te faire culpabiliser."
+                    },
+                    "fond": "entrée_maison_zoe"
+                },
+                {
+                    "personnage": "eva",
+                    "son": "eva",
+                    "volumeSon": 0.3,
+                    "variantes": {
+                        "negative": "Bonsoir.",
+                        "neutre": "Salut, {{nomJoueur}}.",
+                        "amicale": "Salut. Je suis contente que tu sois venu.",
+                        "proche": "Salut, {{nomJoueur}}. Je commençais à regarder l'heure."
+                    },
+                    "fond": "salon_zoe_trois",
+                    "galerie": "chap7GroupeReuni"
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "La table du salon est couverte de boissons, de sucreries et de popcorn."
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Complimenter l'organisation",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Vous avez vraimant tout prévu."
+                    },
+                    "effet": {
+                        "relationZoe": 2,
+                        "relationEva": 1,
+                        "confianceZoe": 1
+                    },
+                    "next": "choixFilmTrois"
+                },
+                {
+                    "texte": "se moquer de la quantité de nourriture",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "On regarde un film ou on essaie de survivre enfermés ici pendant une semaine ?"
+                    },
+                    "effet": {
+                        "relationZoe": 2,
+                        "confianceZoe": 1,
+                        "humour": 1
+                    },
+                    "next": "choixFilmTrois"
+                }
+            ]
+        },
+        "arriveeTrois": {
+            "choix": [],
+            "dialogues": [],
+            "conditions": [
+                {
+                    "si": {
+                        "variable": "evaFroideApresChapitre6",
+                        "operateur": "===",
+                        "valeur": true
+                    },
+                    "next": "arriveeTroisFroid"
+                },
+                {
+                    "sinon": "arriveeTroisNormal"
+                }
+            ]
+        },
+        "installationTroisFroid": {
+            "musique": "soirée_film",
+            "volumeMusique": 0.5,
+            "dialogues": [
+                {
+                    "personnage": "narrateur",
+                    "texte": "Zoé éteint les lumières pendant qu'Eva lance le film."
+                },
+                {
+                    "personnage": "eva",
+                    "texte": "Je vais rester ici, près de Zoé. Installez-vous où vous voulez."
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "s'assoir près de Zoé",
+                    "message": {
+                        "personnage": "narrateur",
+                        "texte": "Tu t'installe à côté de Zoé.",
+                        "fond": "joueur_assis_zoe"
+                    },
+                    "effet": {
+                        "relationZoe": 3,
+                        "procheEvaSoiree": false
+                    },
+                    "next": "filmTrois"
+                }
+            ]
+        },
+        "installationTroisNormal": {
+            "musique": "soirée_film",
+            "volumeMusique": 0.5,
+            "dialogues": [
+                {
+                    "personnage": "narrateur",
+                    "texte": "Zoé éteint les lumières pendant qu'Eva lance le film."
+                },
+                {
+                    "personnage": "eva",
+                    "texte": "Installe- toi où tu veux.",
+                    "son": "eva",
+                    "volumeSon": 0.3
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "S'assoir près d' Eva",
+                    "message": {
+                        "personnage": "narrateur",
+                        "texte": "Tu t'onstalle à côté d'Eva.",
+                        "fond": "joueur_assis_eva"
+                    },
+                    "effet": {
+                        "relationEva": 3,
+                        "procheEvaSoiree": true
+                    },
+                    "next": "filmTrois",
+                    "condition": [
+                        {
+                            "variable": "confianceEva",
+                            "operateur": ">",
+                            "valeur": 0
+                        },
+                        {
+                            "variable": "relationEva",
+                            "operateur": ">",
+                            "valeur": 0
+                        }
+                    ]
+                },
+                {
+                    "texte": "s'assoir près de Zoé",
+                    "message": {
+                        "personnage": "narrateur",
+                        "texte": "Tu t'installe à côté de Zoé."
+                    },
+                    "effet": {
+                        "relationZoe": 3,
+                        "procheEvaSoiree": false
+                    },
+                    "next": "filmTrois"
+                }
+            ]
+        },
+        "installationTrois": {
+            "choix": [],
+            "dialogues": [],
+            "conditions": [
+                {
+                    "si": {
+                        "variable": "evaFroideApresChapitre6",
+                        "operateur": "===",
+                        "valeur": true
+                    },
+                    "next": "installationTroisFroid"
+                },
+                {
+                    "sinon": "installationTroisNormal"
+                }
+            ]
+        },
+        "filmTroisReaction": {
+            "dialogues": [
+                {
+                    "personnage": "narrateur",
+                    "texte": "Après quelques minutes, une scène brutal fait sursauter tout le monde.",
+                    "galerie": "chap7MomentFilm"
+                },
+                {
+                    "personnage": "zoe",
+                    "texte": "Je n'ai pas eu peur. J'ai simplement vérifié que mon coeur fonctionnait encore.",
+                    "son": "zoe",
+                    "volumeSon": 0.3
+                },
+                {
+                    "personnage": "eva",
+                    "texte": "On reprend le film ?",
+                    "son": "eva",
+                    "volumeSon": 0.3
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Taquiner Zoé",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Ton coeur fonctionne. Tes réflexes de fuite aussi."
+                    },
+                    "effet": {
+                        "relationZoe": 3,
+                        "confianceZoe": 1,
+                        "humour": 1
+                    },
+                    "next": "pauseTrois"
+                },
+                {
+                    "texte": "Demander à Eva si elle a eu peur",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Et toi, Eva ? Tu n'as même pas sursauté ?"
+                    },
+                    "effet": {
+                        "relationEva": 2,
+                        "confianceEva": 1
+                    },
+                    "next": "pauseTrois",
+                    "condition": {
+                        "variable": "evaFroideApresChapitre6",
+                        "operateur": "!==",
+                        "valeur": true
+                    }
+                }
+            ]
+        },
+        "filmTrois": {
+            "choix": [],
+            "dialogues": [],
+            "conditions": [
+                {
+                    "si": {
+                        "variable": "filmChoisi",
+                        "operateur": "===",
+                        "valeur": "fantomes"
+                    },
+                    "next": "filmTroisFantomes"
+                },
+                {
+                    "si": {
+                        "variable": "filmChoisi",
+                        "operateur": "===",
+                        "valeur": "tueur"
+                    },
+                    "next": "filmTroisTueur"
+                },
+                {
+                    "sinon": "filmTroisInexplicable"
+                }
+            ]
+        },
+        "filmTroisFantomes": {
+            "dialogues": [
+                {
+                    "personnage": "narrateur",
+                    "texte": "Dans le film, une porte s'ouvre toute seule. Un silence pesant envahit le salon."
+                },
+                {
+                    "personnage": "zoe",
+                    "texte": "Non. Les maisons hantées, c'est terminé pour moi.",
+                    "son": "zoe",
+                    "volumeSon": 0.3
+                }
+            ],
+            "next": "filmTroisReaction",
+            "choix": []
+        },
+        "filmTroisTueur": {
+            "dialogues": [
+                {
+                    "personnage": "narrateur",
+                    "texte": "Le tueur masqué disparaît derrière une porte. Zoé serre sonbol de popcorn."
+                },
+                {
+                    "personnage": "zoe",
+                    "texte": "Pourquoi est-ce qu'ils se séparent toujours ?",
+                    "son": "zoe",
+                    "volumeSon": 0.3
+                }
+            ],
+            "next": "filmTroisReaction",
+            "choix": []
+        },
+        "filmTroisInexplicable": {
+            "dialogues": [
+                {
+                    "personnage": "narrateur",
+                    "texte": "L'image se déforme. Personne ne comprend encore ce qui se passe à l'écran."
+                },
+                {
+                    "personnage": "zoe",
+                    "texte": "Je vous jure que la bande-annonce avait l'air logique.",
+                    "son": "zoe",
+                    "volumeSon": 0.3
+                }
+            ],
+            "next": "filmTroisReaction",
+            "choix": []
+        },
+        "pauseTrois": {
+            "choix": [],
+            "dialogues": [],
+            "conditions": [
+                {
+                    "si": {
+                        "variable": "evaFroideApresChapitre6",
+                        "operateur": "===",
+                        "valeur": true
+                    },
+                    "next": "pauseFroideTrois"
+                },
+                {
+                    "sinon": "pauseTroisNormal"
+                }
+            ]
+        },
+        "pauseFroideTrois": {
+            "dialogues": [
+                {
+                    "personnage": "narrateur",
+                    "texte": "Aoé met le film en pause. Eva se lève pour prendre un verre d'eau."
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Elle ne cherche pas  à se retrouver seule avec toi."
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Laisser Eva tranquille",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Je vais aider Zoé avec les boissons."
+                    },
+                    "next": "finTrois"
+                },
+                {
+                    "texte": "Demander si elle accepte  de parler du déjeuner",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Est-ce que tu serais d'accord pour qu'on parle un instant du déjeuner ?"
+                    },
+                    "next": "discussionReparationTrois"
+                }
+            ]
+        },
+        "discussionReparationTrois": {
+            "dialogues": [
+                {
+                    "personnage": "eva",
+                    "texte": "Un instant, oui. Mais je ne veux pas entendre de reproches sur Bryan.",
+                    "son": "eva",
+                    "volumeSon": 0.3
+                },
+                {
+                    "personnage": "eva",
+                    "texte": "Ce qui m'a blaissée, c'est que tu as continué alors que je t'avais demandé d'arrêter."
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Reconnaître précisément ce que tu as fait",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Tu avais le droit de décider. J'ai insisté alots que tu m'avais demandé d'arrêter. Je suis désolé."
+                    },
+                    "effet": {
+                        "confianceEva": 2
+                    },
+                    "next": "reparationTrois"
+                },
+                {
+                    "texte": "Ne pas poursuivre",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Je comprends. On peut en rester là."
+                    },
+                    "next": "finTrois"
+                },
+                {
+                    "texte": "Rejeter la faute sur Bryan",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "C'est Bryan qui a tout gâché."
+                    },
+                    "effet": {
+                        "confianceEva": -3,
+                        "relationEva": -2
+                    },
+                    "next": "echecReparationTrois"
+                }
+            ]
+        },
+        "reparationTrois": {
+            "dialogues": [
+                {
+                    "personnage": "eva",
+                    "texte": "Merci. Je veux bien qu'on recommence à se parler normalement, mais je ne veux pas qu'on précipite les choses.",
+                    "son": "eva",
+                    "volumeSon": 0.3
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Eva accepte de reprendre le dialogue. Ele ne te promet rien de plus."
+                }
+            ],
+            "next": "finTrois",
+            "effet": {
+                "evaReconciliationChapitre7": true
+            },
+            "choix": []
+        },
+        "finTroisFroid": {
+            "dialogues": [
+                {
+                    "personnage": "narrateur",
+                    "texte": "Lorsque le générique apparaît, il est déjà tard."
+                },
+                {
+                    "personnage": "zoe",
+                    "texte": "Alors ? Meilleure soirée de début de vacances ou meilleure soirée tout court ?",
+                    "son": "zoe",
+                    "volumeSon": 0.3
+                },
+                {
+                    "personnage": "eva",
+                    "texte": "Merci pour la soirée, Zoé. Bonne nuit",
+                    "son": "eva",
+                    "volumeSon": 0.3
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Dire au revoir",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Merci pour la soirée. On remet ça bientôt."
+                    },
+                    "effet": {
+                        "relationZoe": 2
+                    },
+                    "next": "demanderMessageEva"
+                }
+            ]
+        },
+        "finTroisNormal": {
+            "dialogues": [
+                {
+                    "personnage": "narrateur",
+                    "texte": "Lorsque le générique apparaît, il est déjà tard."
+                },
+                {
+                    "personnage": "zoe",
+                    "texte": "Alors ? Meilleure soirée de début de vacances ou meilleure soirée tout court ?",
+                    "son": "zoe",
+                    "volumeSon": 0.3
+                },
+                {
+                    "personnage": "eva",
+                    "son": "eva",
+                    "volumeSon": 0.3,
+                    "variantes": {
+                        "negative": "Elle était correcte.",
+                        "neutre": "C'était une bonne soirée.",
+                        "amicale": "C'était vraimant une bonne soirée.",
+                        "proche": "J'aimerais qu'on recommence avant la fin des vacances."
+                    }
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Dire au revoir",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Merci pour la soirée. On remet ça bientôt."
+                    },
+                    "effet": {
+                        "relationEva": 2,
+                        "relationZoe": 2
+                    },
+                    "next": "demanderMessageEva"
+                }
+            ]
+        },
+        "finTrois": {
+            "choix": [],
+            "dialogues": [],
+            "conditions": [
+                {
+                    "si": {
+                        "variable": "evaFroideApresChapitre6",
+                        "operateur": "===",
+                        "valeur": true
+                    },
+                    "next": "finTroisFroid"
+                },
+                {
+                    "sinon": "finTroisNormal"
+                }
+            ]
+        },
+        "arriveeQuatreFroid": {
+            "dialogues": [
+                {
+                    "personnage": "narrateur",
+                    "texte": "Tu arrive devant la maison de Zoé presque en même temps qu'Emelyne.",
+                    "galerie": "chap7SoireeHorreur",
+                    "fond": "devant_maison_zoe_a_quatre"
+                },
+                {
+                    "personnage": "emelyne",
+                    "son": "emelyne",
+                    "volumeSon": 0.3,
+                    "variantes": {
+                        "negative": "Bonsoir.",
+                        "neutre": "Salut. Au moins, je n'arrive pas seule.",
+                        "amicale": "Salut, {{nomJoueur}}. Je suis contente de te voir.",
+                        "proche": "Salut. J'espérais qu'on arriverait en même temps."
+                    }
+                },
+                {
+                    "personnage": "zoe",
+                    "texte": "Vous êtes enfin là ! Entrez avant que le premier monstre vous attrape sur le pas de la porte.",
+                    "fond": "entrée_maison_zoe_a_quatre",
+                    "son": "zoe",
+                    "volumeSon": 0.3
+                },
+                {
+                    "personnage": "emelyne",
+                    "texte": "La soirée n'a même pas commencé et je regrette déjà d'être venue."
+                },
+                {
+                    "personnage": "eva",
+                    "texte": "Bonsoir",
+                    "fond": "salon_zoe_quatre",
+                    "galerie": "chap7GroupeReuni",
+                    "son": "eva",
+                    "volumeSon": 0.3
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Rassurer Emelyne",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Ne t'inquiète pas. Le plus dangereux ici reste probablement le choix de film de Zoé."
+                    },
+                    "effet": {
+                        "relationEmelyne": 2,
+                        "relationZoe": 1,
+                        "confianceEmelyne": 1
+                    },
+                    "next": "choixFilmQuatre"
+                }
+            ]
+        },
+        "arriveeQuatreNormal": {
+            "ambiance": "rue_calme_nuit",
+            "volumeAmbiance": 0.85,
+            "dialogues": [
+                {
+                    "personnage": "narrateur",
+                    "texte": "Tu arrive devant la maison de Zoé presque en même temps qu'Emelyne.",
+                    "galerie": "chap7SoireeHorreur",
+                    "fond": "devant_maison_zoe_a_quatre"
+                },
+                {
+                    "personnage": "emelyne",
+                    "son": "emelyne",
+                    "volumeSon": 0.3,
+                    "variantes": {
+                        "negative": "Bonsoir.",
+                        "neutre": "Salut. Au moins, je n'arrive pas seule.",
+                        "amicale": "Salut, {{nomJoueur}}. Je suis contente de te voir.",
+                        "proche": "Salut. J'espérais qu'on arriverait en même temps."
+                    }
+                },
+                {
+                    "personnage": "zoe",
+                    "texte": "Vous êtes enfin là ! Entrez avant que le premier monstre vous attrape sur le pas de la porte.",
+                    "son": "zoe",
+                    "volumeSon": 0.3
+                },
+                {
+                    "personnage": "eva",
+                    "son": "eva",
+                    "volumeSon": 0.3,
+                    "variantes": {
+                        "negative": "Bonsoir.",
+                        "neutre": "Salut, vous deux.",
+                        "amicale": "Salut. Je suis contente que vous ayez accepté.",
+                        "proche": "Salut, {{nomJoueur}}. Et bienvenue, Emelyne."
+                    },
+                    "fond": "salon_zoe_quatre",
+                    "galerie": "chap7GroupeReuni"
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Rassurer Emelyne",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Ne t'inquiète pas. Le plus dangereux ici reste probablement le choix de film de Zoé."
+                    },
+                    "effet": {
+                        "relationEmelyne": 2,
+                        "relationZoe": 1,
+                        "humour": 1,
+                        "confianceEmelyne": 1
+                    },
+                    "next": "choixFilmQuatre"
+                },
+                {
+                    "texte": "Remercier Eva",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Salut Eva. Merci pour l'invitation."
+                    },
+                    "effet": {
+                        "relationEva": 2,
+                        "confianceEva": 1
+                    },
+                    "next": "choixFilmQuatre"
+                }
+            ]
+        },
+        "arriveeQuatre": {
+            "choix": [],
+            "dialogues": [],
+            "conditions": [
+                {
+                    "si": {
+                        "variable": "evaFroideApresChapitre6",
+                        "operateur": "===",
+                        "valeur": true
+                    },
+                    "next": "arriveeQuatreFroid"
+                },
+                {
+                    "sinon": "arriveeQuatreNormal"
+                }
+            ]
+        },
+        "installationQuatreFroid": {
+            "musique": "soirée_film",
+            "volumeMusique": 0.5,
+            "dialogues": [
+                {
+                    "personnage": "narrateur",
+                    "texte": "Zoé éteint les lumières pendant qu'Eva lance le film."
+                },
+                {
+                    "personnage": "eva",
+                    "texte": "Je vais rester ici, près de Zoé. Installez-vous où vous voulez.",
+                    "son": "eva",
+                    "volumeSon": 0.3
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "S'assoir près d'Emelyne",
+                    "message": {
+                        "personnage": "narrateur",
+                        "texte": "Tu choisit la place près d'Emelyne."
+                    },
+                    "effet": {
+                        "relationEmelyne": 3,
+                        "procheEmelyneSoiree": true,
+                        "procheEvaSoiree": false
+                    },
+                    "next": "filmQuatre"
+                },
+                {
+                    "texte": "s'assoir près de Zoé",
+                    "message": {
+                        "personnage": "narrateur",
+                        "texte": "Tu choisit la place près de Zoé"
+                    },
+                    "effet": {
+                        "relationZoe": 3,
+                        "procheEmelyneSoiree": false,
+                        "procheEvaSoiree": false
+                    },
+                    "next": "filmQuatre"
+                }
+            ]
+        },
+        "installationQuatreNormal": {
+            "musique": "soirée_film",
+            "volumeMusique": 0.5,
+            "dialogues": [
+                {
+                    "personnage": "narrateur",
+                    "texte": "Zoé éteint les lumières pendant qu'Eva lance le film."
+                },
+                {
+                    "personnage": "zoe",
+                    "texte": "Installez-vous. Et interdiction de changer de place dès que le film devient effrayant.",
+                    "son": "zoe",
+                    "volumeSon": 0.3
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "S'assoir près d' Eva",
+                    "message": {
+                        "personnage": "narrateur",
+                        "texte": "Tu choisit la place près d'Eva",
+                        "fond": "joueur_assis_eva"
+                    },
+                    "effet": {
+                        "relationEva": 3,
+                        "procheEvaSoiree": true,
+                        "procheEmelyneSoiree": false
+                    },
+                    "next": "filmQuatre",
+                    "condition": [
+                        {
+                            "variable": "confianceEva",
+                            "operateur": ">",
+                            "valeur": 0
+                        },
+                        {
+                            "variable": "relationEva",
+                            "operateur": ">",
+                            "valeur": true
+                        }
+                    ]
+                },
+                {
+                    "texte": "S'assoir près d'Emelyne",
+                    "message": {
+                        "personnage": "narrateur",
+                        "texte": "Tu choisit la place près de d'Emelyne",
+                        "fond": "joueur_assis_emelyne"
+                    },
+                    "effet": {
+                        "relationEmelyne": 3,
+                        "procheEmelyneSoiree": true,
+                        "procheEvaSoiree": false
+                    },
+                    "next": "filmQuatre"
+                },
+                {
+                    "texte": "s'assoir près de Zoé",
+                    "message": {
+                        "personnage": "narrateur",
+                        "texte": "Tu choisit la place près de Zoé",
+                        "fond": "joueur_assis_zoe"
+                    },
+                    "effet": {
+                        "relationZoe": 3,
+                        "procheEmelyneSoiree": false,
+                        "procheEvaSoiree": false
+                    },
+                    "next": "filmQuatre"
+                }
+            ]
+        },
+        "installationQuatre": {
+            "choix": [],
+            "dialogues": [],
+            "conditions": [
+                {
+                    "si": {
+                        "variable": "evaFroideApresChapitre6",
+                        "operateur": "===",
+                        "valeur": true
+                    },
+                    "next": "installationQuatreFroid"
+                },
+                {
+                    "sinon": "installationQuatreNormal"
+                }
+            ]
+        },
+        "filmQuatreReaction": {
+            "dialogues": [
+                {
+                    "personnage": "narrateur",
+                    "texte": "Après quelquesminutes, une scène brutale fait sursauter tout le monde.",
+                    "galerie": "chap7MomentFilm"
+                },
+                {
+                    "personnage": "zoe",
+                    "texte": "Je n'ai absolument pas eu peur.",
+                    "son": "zoe",
+                    "volumeSon": 0.3
+                },
+                {
+                    "personnage": "emelyne",
+                    "son": "emelyne",
+                    "volumeSon": 0.3,
+                    "variantes": {
+                        "negative": "Tu viens de jeter du popcorn par terre.",
+                        "neutre": "Tu as sursauté plus fort que nous tous.",
+                        "amicale": "Tu as failli utiliser {{nomJoueur}} comme bouclier.",
+                        "proche": "Tu as failli t'accrocher à {{nomJoueur}}. Je crois que la preuve est suffisante."
+                    }
+                },
+                {
+                    "personnage": "eva",
+                    "texte": "On reprend le film ?",
+                    "son": "eva",
+                    "volumeSon": 0.3
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Taquiner Zoé avec émelyne",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Le verdict est unanime. Zoé est officiellement la première victime de la soirée."
+                    },
+                    "effet": {
+                        "relationZoe": 2,
+                        "relationEmelyne": 2,
+                        "humour": 1
+                    },
+                    "next": "pauseQuatre"
+                },
+                {
+                    "texte": "Prendre la défense de Zoe",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Elle testait seulement la résistance du canapé."
+                    },
+                    "effet": {
+                        "relationZoe": 3,
+                        "relationEva": 1,
+                        "confianceZoe": 2
+                    },
+                    "next": "pauseQuatre",
+                    "condition": {
+                        "variable": "evaFroideApresChapitre6",
+                        "operateur": "!==",
+                        "valeur": true
+                    }
+                }
+            ]
+        },
+        "filmQuatre": {
+            "choix": [],
+            "dialogues": [],
+            "conditions": [
+                {
+                    "si": {
+                        "variable": "filmChoisi",
+                        "operateur": "===",
+                        "valeur": "fantomes"
+                    },
+                    "next": "filmQuatreFantomes"
+                },
+                {
+                    "si": {
+                        "variable": "filmChoisi",
+                        "operateur": "===",
+                        "valeur": "tueur"
+                    },
+                    "next": "filmQuatreTueur"
+                },
+                {
+                    "sinon": "filmQuatreInexplicable"
+                }
+            ]
+        },
+        "filmQuatreFantomes": {
+            "dialogues": [
+                {
+                    "personnage": "narrateur",
+                    "texte": "Dans le film, une porte s'ouvre toute seule. Un silence pesant envahit le salon."
+                },
+                {
+                    "personnage": "zoe",
+                    "texte": "Non. Les maisons hantées, c'est terminé pour moi.",
+                    "son": "zoe",
+                    "volumeSon": 0.3
+                }
+            ],
+            "next": "filmQuatreReaction",
+            "choix": []
+        },
+        "filmQuatreTueur": {
+            "dialogues": [
+                {
+                    "personnage": "narrateur",
+                    "texte": "Le tueur masqué disparaît derrière une porte. Zoé serre sonbol de popcorn."
+                },
+                {
+                    "personnage": "zoe",
+                    "texte": "Pourquoi est-ce qu'ils se séparent toujours ?",
+                    "son": "zoe",
+                    "volumeSon": 0.3
+                }
+            ],
+            "next": "filmQuatreReaction",
+            "choix": []
+        },
+        "filmQuatreInexplicable": {
+            "dialogues": [
+                {
+                    "personnage": "narrateur",
+                    "texte": "L'image se déforme. Personne ne comprend encore ce qui se passe à l'écran."
+                },
+                {
+                    "personnage": "zoe",
+                    "texte": "Je vous jure que la bande-annonce avait l'air logique.",
+                    "son": "zoe",
+                    "volumeSon": 0.3
+                }
+            ],
+            "next": "filmQuatreReaction",
+            "choix": []
+        },
+        "pauseQuatreNormal": {
+            "dialogues": [
+                {
+                    "personnage": "narrateur",
+                    "texte": "A la moitié du film, Zoé et la lecture en pause pour aller chercher d'autres boissons.",
+                    "fond": "départ_zoe"
+                },
+                {
+                    "personnage": "emelyne",
+                    "texte": "Je dois reconnaître que c'est moins mauvais que ce que j'imaginais.",
+                    "son": "emelyne",
+                    "volumeSon": 0.3
+                },
+                {
+                    "personnage": "eva",
+                    "texte": "Pour le film ou pour la soirée ?",
+                    "son": "eva",
+                    "volumeSon": 0.3
+                },
+                {
+                    "personnage": "emelyne",
+                    "son": "emelyne",
+                    "volumeSon": 0.3,
+                    "variantes": {
+                        "negative": "La soirée.",
+                        "neutre": "Les deux, peut-être.",
+                        "amicale": "Surtout la soirée.",
+                        "proche": "Surtout la soirée. Certaines personnes la  rendent plus agréable."
+                    }
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Dire que tu es content qu'Emelyne soit venue",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Je suis content que tu aies accepté de venir."
+                    },
+                    "effet": {
+                        "relationEmelyne": 4,
+                        "confianceEmelyne": 2
+                    },
+                    "next": "finQuatre"
+                },
+                {
+                    "texte": "Remercier Eva pour l'invitation",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Et moin je suis content qu'Eva ait pensé à m'inviter."
+                    },
+                    "effet": {
+                        "relationEva": 4,
+                        "confianceEva": 2
+                    },
+                    "next": "finQuatre"
+                },
+                {
+                    "texte": "Dire que le groupe fonctionne bien",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Je trouve qu'on forme un groupe plutôt efficace, même fac à un film d'horreur."
+                    },
+                    "effet": {
+                        "relationEva": 2,
+                        "relationEmelyne": 2,
+                        "relationZoe": 2,
+                        "confianceEmelyne": 1,
+                        "confianceEva": 1,
+                        "confianceZoe": 1
+                    },
+                    "next": "finQuatre"
+                }
+            ]
+        },
+        "pauseQuatre": {
+            "choix": [],
+            "dialogues": [],
+            "conditions": [
+                {
+                    "si": {
+                        "variable": "evaFroideApresChapitre6",
+                        "operateur": "===",
+                        "valeur": true
+                    },
+                    "next": "pauseFroideQuatre"
+                },
+                {
+                    "sinon": "pauseQuatreNormal"
+                }
+            ]
+        },
+        "pauseFroideQuatre": {
+            "dialogues": [
+                {
+                    "personnage": "narrateur",
+                    "texte": "Zoé met le film en pause. Eva se lève pour prendre un verre d'eau."
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Elle ne cherche pas  à se retrouver seule avec toi."
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Laisser Eva tranquille",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Je vais aider Zoé avec les boissons."
+                    },
+                    "next": "finQuatre"
+                },
+                {
+                    "texte": "Demander si elle accepte  de parler du déjeuner",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Est-ce que tu serais d'accord pour qu'on parle un instant du déjeuner ?"
+                    },
+                    "next": "discussionReparationQuatre"
+                }
+            ]
+        },
+        "reparationQuatre": {
+            "dialogues": [
+                {
+                    "personnage": "eva",
+                    "texte": "Merci. Je veux bien qu'on recommence à se parler normalement, mais je ne veux pas qu'on précipite les choses.",
+                    "son": "eva",
+                    "volumeSon": 0.3
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Eva accepte de reprendre le dialogue. Ele ne te promet rien de plus."
+                }
+            ],
+            "next": "finQuatre",
+            "effet": {
+                "evaReconciliationChapitre7": true
+            },
+            "choix": []
+        },
+        "echecReparationQuatre": {
+            "dialogues": [
+                {
+                    "personnage": "eva",
+                    "texte": "Tu recommences. Je préfère retourner avec les autres.",
+                    "son": "eva",
+                    "volumeSon": 0.3
+                }
+            ],
+            "next": "finQuatre",
+            "choix": []
+        },
+        "finQuatreFroid": {
+            "dialogues": [
+                {
+                    "personnage": "narrateur",
+                    "texte": "Lorsque le générique apparaît, il est déjà tard."
+                },
+                {
+                    "personnage": "zoe",
+                    "texte": "Je considère cette soirée comme une réussite totale.",
+                    "son": "zoe",
+                    "volumeSon": 0.3
+                },
+                {
+                    "personnage": "emelyne",
+                    "son": "emelyne",
+                    "volumeSon": 0.3,
+                    "variantes": {
+                        "negative": "C'était acceptable.",
+                        "neutre": "C'était plus agréable que prévu.",
+                        "amicale": "Je reconnais que j'ai passé une bonne soirée.",
+                        "proche": "je suis contente d'être venue. Merci de m'avoir invitée, {{nomJoueur}}."
+                    }
+                },
+                {
+                    "personnage": "eva",
+                    "texte": "Merci pour la soirée, Zoé. Bonne nuit",
+                    "son": "eva",
+                    "volumeSon": 0.3
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Proposer une autre sortie",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "On pourrait organiser autre chose avant la reprise."
+                    },
+                    "effet": {
+                        "relationEmelyne": 2,
+                        "relationZoe": 2,
+                        "ideeSortieVacances": true,
+                        "confianceEmelyne": 1,
+                        "confianceZoe": 1
+                    },
+                    "next": "demanderMessageEva"
+                },
+                {
+                    "texte": "Remercier tout le monde",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Merci pour la soirée. Je suis  content qu'on ait pu être tous les quatre."
+                    },
+                    "effet": {
+                        "relationEmelyne": 2,
+                        "relationZoe": 1
+                    },
+                    "next": "demanderMessageEva"
+                }
+            ]
+        },
+        "finQuatreNormal": {
+            "dialogues": [
+                {
+                    "personnage": "narrateur",
+                    "texte": "Lorsque le générique apparaît, il est déjà tard."
+                },
+                {
+                    "personnage": "zoe",
+                    "texte": "Je considère cette soirée comme une réussite totale.",
+                    "son": "zoe",
+                    "volumeSon": 0.3
+                },
+                {
+                    "personnage": "emelyne",
+                    "son": "emelyne",
+                    "volumeSon": 0.3,
+                    "variantes": {
+                        "negative": "C'était acceptable.",
+                        "neutre": "C'était plus agréable que prévu.",
+                        "amicale": "Je reconnais que j'ai passé une bonne soirée.",
+                        "proche": "je suis contente d'être venue. Merci de m'avoir invitée, {{nomJoueur}}."
+                    }
+                },
+                {
+                    "personnage": "eva",
+                    "son": "eva",
+                    "volumeSon": 0.3,
+                    "variantes": {
+                        "negative": "Bonne Nuit.",
+                        "neutre": "On devrait peut-être recommencer pendant les vacances.",
+                        "amicale": "Oui, on devrait vraimen recommencer.",
+                        "proche": "J'aimerais qu'on puisse refaire quelque chose ensemble avant la fin des vacances."
+                    }
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Proposer une autre sortie",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "On pourrait organiser autre chose avant la reprise."
+                    },
+                    "effet": {
+                        "relationEva": 2,
+                        "relationEmelyne": 2,
+                        "relationZoe": 2,
+                        "ideeSortieVacances": true,
+                        "confianceEva": 1,
+                        "confianceEmelyne": 1,
+                        "confianceZoe": 1
+                    },
+                    "next": "demanderMessageEva"
+                },
+                {
+                    "texte": "Remercier tout le monde",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Merci pour la soirée. Je suis content qu'on ai pu être tous les  quatre."
+                    },
+                    "effet": {
+                        "relationEva": 1,
+                        "relationEmelyne": 2,
+                        "relationZoe": 1
+                    },
+                    "next": "demanderMessageEva"
+                }
+            ]
+        },
+        "finQuatre": {
+            "choix": [],
+            "dialogues": [],
+            "conditions": [
+                {
+                    "si": {
+                        "variable": "evaFroideApresChapitre6",
+                        "operateur": "===",
+                        "valeur": true
+                    },
+                    "next": "finQuatreFroid"
+                },
+                {
+                    "sinon": "finQuatreNormal"
+                }
+            ]
+        },
+        "departFroid": {
+            "ambiance": "rue_calme_nuit",
+            "fond": "devant_maison_zoe",
+            "dialogues": [
+                {
+                    "personnage": "narrateur",
+                    "texte": "A la sortie, Eva salue les autres. Elle garde une certaine distance."
+                },
+                {
+                    "personnage": "eva",
+                    "texte": "Bonne nuit.",
+                    "son": "eva",
+                    "volumeSon": 0.3
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Lui demander simplement de prévenir à son retour",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Tu peux me faire signe quand tu sera rentrée ?"
+                    },
+                    "effet": {
+                        "demandeMessageRetourEva": true
+                    },
+                    "next": "promesseEva"
+                }
+            ]
+        },
+        "demanderMessageEvaNormal": {
+            "musique": "moment_seu_eva",
+            "volumeMusique": 0.5,
+            "fond": "devant_maison_zoe",
+            "ambiance": "rue_calme_nuit",
+            "volumeAmbiance": 0.85,
+            "dialogues": [
+                {
+                    "personnage": "narrateur",
+                    "texte": "Alors que chacun se prépare à rentrer, tu rejoint Eva près de la sortie.",
+                    "galerie": "chapEvaAvantDepart"
+                },
+                {
+                    "personnage": "eva",
+                    "son": "eva",
+                    "volumeSon": 0.3,
+                    "variantes": {
+                        "negative": "Tu voulais me dire quelque chose ?",
+                        "neutre": "Tu voulait me parler avant de partir ?",
+                        "amicale": "Tu voulais  me dire quelque chose, {{nomJoueur}} ?",
+                        "proche": "Tu voulais me parler avant que je parte ?"
+                    }
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Lui demander de prévenir quand elle sera rentrée.",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Envoie-moi un message Uquand tu seras rentrée chez toi, d'accord ?"
+                    },
+                    "effet": {
+                        "demandeMessageRetourEva": true
+                    },
+                    "next": "promesseEva"
+                },
+                {
+                    "texte": "Lui demander si tu peux l'embrasser sur le front",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Est-ce que je peux t'embrasser sur le front ?"
+                    },
+                    "next": "baiserEva",
+                    "condition": [
+                        {
+                            "variable": "evaFroideApresChapitre6",
+                            "operateur": "!==",
+                            "valeur": true
+                        },
+                        {
+                            "variable": "relationEva",
+                            "operateur": ">",
+                            "valeur": 0
+                        },
+                        {
+                            "variable": "confianceEva",
+                            "operateur": ">",
+                            "valeur": 0
+                        }
+                    ]
+                }
+            ]
+        },
+        "demanderMessageEva": {
+            "choix": [],
+            "dialogues": [],
+            "conditions": [
+                {
+                    "si": {
+                        "variable": "evaFroideApresChapitre6",
+                        "operateur": "===",
+                        "valeur": true
+                    },
+                    "next": "departFroid"
+                },
+                {
+                    "sinon": "demanderMessageEvaNormal"
+                }
+            ]
+        },
+        "promesseEvaFroid": {
+            "dialogues": [
+                {
+                    "personnage": "eva",
+                    "texte": "D'accord. Je t'enverrai un message quand je serai rentrée.",
+                    "fond": "devant_maison_zoe",
+                    "son": "eva",
+                    "volumeSon": 0.3
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Eva te salue brièvement avant de partir.",
+                    "fond": "depart_eva"
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Rentrer chez toi",
+                    "message": {
+                        "personnage": "narrateur",
+                        "texte": "Tu prend à ton tour le chemin de ton domicile."
+                    },
+                    "next": "attenteMessageEva"
+                }
+            ]
+        },
+        "promesseEvaNormal": {
+            "dialogues": [
+                {
+                    "personnage": "eva",
+                    "son": "eva",
+                    "volumeSon": 0.3,
+                    "variantes": {
+                        "negative": "D'accord.",
+                        "neutre": "Oui, d'accord. Je te préviendrai.",
+                        "amicale": "Oui, bien sûr. Je t'enverrai un message dès que je serai rentrée.",
+                        "proche": "Promis. Je t'écris dès que je suis chez moi."
+                    },
+                    "fond": "devant_maison_zoe"
+                },
+                {
+                    "personnage": "narrateur",
+                    "relationAvec": "eva",
+                    "variantes": {
+                        "negative": "Eva te salue brièvement avant de partir.",
+                        "neutre": "Eva te sourit légèrement avant de rejoindre lle chemin du  retour.",
+                        "amicale": "Eva te fait un dernier signe avant de s'éloigner.",
+                        "proche": "Eva garde les yeux sur toi quelques secondes avant de finalement partir."
+                    },
+                    "fond": "depart_eva"
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Rentrer chez toi",
+                    "message": {
+                        "personnage": "narrateur",
+                        "texte": "Tu prend à ton tour le chemin de ton domicile."
+                    },
+                    "next": "attenteMessageEva"
+                }
+            ]
+        },
+        "promesseEva": {
+            "choix": [],
+            "dialogues": [],
+            "conditions": [
+                {
+                    "si": {
+                        "variable": "evaFroideApresChapitre6",
+                        "operateur": "===",
+                        "valeur": true
+                    },
+                    "next": "promesseEvaFroid"
+                },
+                {
+                    "sinon": "promesseEvaNormal"
+                }
+            ]
+        },
+        "invitationAcceptee": {
+            "choix": [],
+            "dialogues": [],
+            "conditions": [
+                {
+                    "si": {
+                        "variable": "evaFroideApresChapitre6",
+                        "operateur": "===",
+                        "valeur": true
+                    },
+                    "next": "invitationAccepteeFroid"
+                },
+                {
+                    "sinon": "invitationAccepteeNormal"
+                }
+            ]
+        },
+        "invitationAccepteeNormal": {
+            "dialogues": [
+                {
+                    "personnage": "eva",
+                    "son": "eva",
+                    "volumeSon": 0.3,
+                    "variantes": {
+                        "negative": "Daccord. je previens Zoé.",
+                        "neutre": "Parfait. Je préviens Zoé.",
+                        "amicale": "Super. Je préviens Zoé que tu viens.",
+                        "proche": "Parfait. Je suis contente que tu aies accepté."
+                    }
+                },
+                {
+                    "personnage": "eva",
+                    "texte": "Rendez-vous chez elle vers vingt heures."
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Proposer d'inviter Emelyne",
+                    "condition": {
+                        "variable": "relationEmelyne",
+                        "operateur": ">=",
+                        "valeur": 15
+                    },
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Est-ce que ça vous dérangerait si je proposais aussi à Emelyne de venir ?"
+                    },
+                    "next": "propositionEmelyne"
+                },
+                {
+                    "texte": "Confirmer l'heure",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "ça marche. Je serai chez Zoé à vingt heures."
+                    },
+                    "effet": {
+                        "emelynePresenteSoiree": false
+                    },
+                    "next": "preparationTrois"
+                }
+            ]
+        },
+        "participants": {
+            "choix": [],
+            "dialogues": [],
+            "conditions": [
+                {
+                    "si": {
+                        "variable": "evaFroideApresChapitre6",
+                        "operateur": "===",
+                        "valeur": true
+                    },
+                    "next": "participantsFroid"
+                },
+                {
+                    "sinon": "participantsNormal"
+                }
+            ]
+        },
+        "propositionEmelyneFroid": {
+            "dialogues": [
+                {
+                    "personnage": "eva",
+                    "texte": "Je vais demander à Zoé.",
+                    "son": "eva",
+                    "volumeSon": 0.3
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Queslques instants plus tard, Eva transmet la réponse de Zoé."
+                },
+                {
+                    "personnage": "eva",
+                    "texte": "Zoé a répondu : « Evidemment qu'elle peut venir. Il est temps qu'elle sorte un peu de son CDI. »"
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Ecrire à Emelyne",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Je vais lui proposer."
+                    },
+                    "next": "messageEmelyne"
+                },
+                {
+                    "texte": "Renoncer à l'inviter",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Finalement, je préfère ne pas la déranger au dernier moment."
+                    },
+                    "effet": {
+                        "emelynePresenteSoiree": false
+                    },
+                    "next": "preparationTrois"
+                }
+            ]
+        },
+        "arriveeTroisFroid": {
+            "fond": "devant_maison6zoe",
+            "ambiance": "rue_calme_nuit",
+            "volumeAmbiance": 0.85,
+            "dialogues": [
+                {
+                    "personnage": "narrateur",
+                    "texte": "A vingt heures précises, tu arrive devant la maison de Zoé.",
+                    "galerie": "chap7SoireeHorreur"
+                },
+                {
+                    "personnage": "zoe",
+                    "son": "zoe",
+                    "volumeSon": 0.3,
+                    "variantes": {
+                        "negative": "Tu es venu.",
+                        "neutre": "Tu es là !",
+                        "amicale": "{{nomJoueur}} ! Entre vite.",
+                        "proche": "Enfin ! J'allais commencer le film sans toi uniquement pour te faire culpabiliser."
+                    },
+                    "fond": "entrée_maison_zoe"
+                },
+                {
+                    "personnage": "eva",
+                    "texte": "Bonsoir",
+                    "son": "eva",
+                    "volumeSon": 0.3,
+                    "fond": "salon_zoe_trois",
+                    "galerie": "chap7GroupeReuni"
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "La table du salon est couverte de boissons, de sucreries et de popcorn."
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Complimenter l'organisation",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Vous avez vraimant tout prévu."
+                    },
+                    "effet": {
+                        "relationZoe": 2,
+                        "confianceZoe": 1
+                    },
+                    "next": "choixFilmTrois"
+                },
+                {
+                    "texte": "se moquer de la quantité de nourriture",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "On regarde un film ou on essaie de survivre enfermés ici pendant une semaine ?"
+                    },
+                    "effet": {
+                        "relationZoe": 2,
+                        "confianceZoe": 1,
+                        "humour": 1
+                    },
+                    "next": "choixFilmTrois"
+                }
+            ]
+        },
+        "echecReparationTrois": {
+            "dialogues": [
+                {
+                    "personnage": "eva",
+                    "texte": "Tu recommences. Je préfère retourner avec les autres."
+                }
+            ],
+            "next": "finTrois",
+            "choix": []
+        },
+        "discussionReparationQuatre": {
+            "dialogues": [
+                {
+                    "personnage": "eva",
+                    "texte": "Un instant, oui. Mais je ne veux pas entendre de reproches sur Bryan.",
+                    "son": "eva",
+                    "volumeSon": 0.3
+                },
+                {
+                    "personnage": "eva",
+                    "texte": "Ce qui m'a blaissée, c'est que tu as continué alors que je t'avais demandé d'arrêter."
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Reconnaître précisément ce que tu as fait",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Tu avais le droit de décider. J'ai insisté alots que tu m'avais demandé d'arrêter. Je suis désolé."
+                    },
+                    "effet": {
+                        "confianceEva": 2
+                    },
+                    "next": "reparationQuatre"
+                },
+                {
+                    "texte": "Ne pas poursuivre",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Je comprends. On peut en rester là."
+                    },
+                    "next": "finQuatre"
+                },
+                {
+                    "texte": "Rejeter la faute sur Bryan",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "C'est Bryan qui a tout gâché."
+                    },
+                    "effet": {
+                        "confianceEva": -3,
+                        "relationEva": -2
+                    },
+                    "next": "echecReparationQuatre"
+                }
+            ]
+        },
+        "attenteMessageEva": {
+            "fond": "chambre_joueur",
+            "ambiance": "appartement_joueur",
+            "volumeAmbiance": 0.85,
+            "musique": "chapitre7",
+            "volumeMusique": 0.5,
+            "dialogues": [
+                {
+                    "personnage": "narrateur",
+                    "texte": "Une fois rentré, tu pose ton téléphone près de toi."
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Les minutes passent."
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Puis une demi-heure."
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Eva avait promis d'envoyer un message dès son retour."
+                },
+                {
+                    "personnage": "narrateur",
+                    "texte": "Pourtant, aucune notification n'apparaît."
+                },
+                {
+                    "personnage": "systeme",
+                    "texte": "Aucun nouveaux message d'Eva."
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Vérifier une nouvelle fois ton téléphone",
+                    "message": {
+                        "personnage": "narrateur",
+                        "texte": "L'écran reste silencieux. Eva n'a toujours pas donné de nouvelles."
+                    },
+                    "effet": {
+                        "evaMessageRetourNonRecu": true
+                    },
+                    "next": "finChapitre7"
+                }
+            ]
+        },
+        "finChapitre7Refus": {
+            "fond": "chambre_joueur",
+            "ambiance": "appartement_joueur",
+            "volumeAmbiance": 0.85,
+            "musique": "chapitre7",
+            "volumeMusique": 0.5,
+            "dialogues": [
+                {
+                    "personnage": "narrateur",
+                    "texte": "Chapitre 7 terminé."
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Continuer vers le chapitre 8",
+                    "message": {
+                        "personnage": "narrateur",
+                        "texte": "Les vacances ne font que commencer."
+                    },
+                    "next": "chapitre8"
+                }
+            ]
+        },
+        "pauseTroisNormal": {
+            "dialogues": [
+                {
+                    "personnage": "narrateur",
+                    "texte": "À la moitié du film, Zoé met la lecture en pause pour aller chercher d’autres boissons."
+                },
+                {
+                    "personnage": "eva",
+                    "son": "eva",
+                    "volumeSon": 0.3,
+                    "variantes": {
+                        "negative": "La soirée se passe mieux que prévu.",
+                        "neutre": "Je suis contente que tu sois venu.",
+                        "amicale": "Je suis vraiment contente  que tu sois venu ce soir.",
+                        "proche": "J'espérais pouvoir passer un peu de temps avec toi pendant les vacances."
+                    }
+                }
+            ],
+            "choix": [
+                {
+                    "texte": "Dire que tu voulais aussi la voir",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "Moi aussi. J'avais envie de te revoir en dehoirs  de l'école."
+                    },
+                    "effet": {
+                        "relationEva": 4,
+                        "confianceEva": 2
+                    },
+                    "next": "finTrois"
+                },
+                {
+                    "texte": "Dire que la soirée est agréable",
+                    "message": {
+                        "personnage": "joueur",
+                        "texte": "La soirée est vraiment agréable. C'était une bonne idée."
+                    },
+                    "effet": {
+                        "relationEva": 2,
+                        "relationZoe": 1,
+                        "confianceZoe": 1
+                    },
+                    "next": "finTrois"
+                }
+            ]
+        }
+    }
+}
